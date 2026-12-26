@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gt1.py [steps]: disc 2, from an empty memory card: a used car is bought, licence test B-1, one race of the Sunday Cup, the game is saved.
-steps = letters of BLRS (buy, licence, race, save), all by default. The pointer of the menus jumps from button to button, and is back on Home each time the
+steps = letters of BLRS (buy, licence, race, save), all by default; load = a second start, with the card that S wrote. The pointer of the menus jumps from button to button, and is back on Home each time the
 map opens: every way starts there. PAD=<minutes>: when a step fails, the game stays on and obeys pad.py."""
 import math, runpy, struct, sys
 from steps import *
@@ -26,15 +26,18 @@ def buy():
     if u32(MONEY) != before - 6523: fail('the car was not bought')
     go('triangle triangle triangle triangle triangle'); shot('map')
 
-def licence(tries=3):
-    """B-1: 1,000 m from a standing start, then stop just after the line. x falls from about 600 to the line at about -395."""
-    go('right cross cross cross'); wait('B-1 menu', lambda: scene() == 'carprep'); frames(200); brake = -334.0; keep('licence-before')
+def licence():
+    go('right cross cross cross'); wait('B-1 menu', lambda: scene() == 'race'); frames(200); test_b1(); leave()
+def leave():
+    go('down down down down cross'); shot('licence-list'); go('triangle triangle'); shot('map')
+def test_b1(tries=3):
+    """B-1: 1,000 m from a standing start, then stop on the painted area after the line. x falls from about 595; stopped at -406.8 was too short, -417.3 was on it.
+    Its menu is in the same code part as the race: the places of the cars say when the test runs."""
+    brake = -339.0; keep('licence-before')
     for n in range(tries):
-        go('cross'); press('CROSS', after=10); wait('licence test', lambda: scene() == 'race'); put(1, 'CROSS'); f = frame()
-        while abs(place()[0]) < 1: frames(2)
-        x0 = place()[0]
-        while abs(place()[0] - x0) < 0.5:
-            frames(1)
+        go('cross'); press('CROSS', after=10); wait('licence test', lambda: 550 < place()[0] < 650); put(1, 'CROSS'); x0 = place()[0]; f = frame()
+        while abs(place()[0] - x0) < 0.3:
+            time.sleep(0.005)
             if frame() - f > 3000: fail('the test never started')
         f1 = frame()
         while place()[0] > brake:
@@ -42,17 +45,20 @@ def licence(tries=3):
             time.sleep(0.002)
         f2 = frame(); put(1, 'SQUARE'); old = 1e9
         while abs(place()[0] - old) > 0.02: old = place()[0]; frames(10)
-        put(1); say(f'try {n + 1}: from {x0:.1f}, braked at {brake} after {(f2 - f1) / 50:.2f} s, stopped at {old:.1f} after {(frame() - f1) / 50:.2f} s')
-        for _ in range(5): frames(60); shot(f'licence-{n + 1}')
-        keep(f'licence-{n + 1}'); reach('after the test', lambda: scene() != 'race', keys='START DOWN CROSS', limit=120); frames(250); shot('record')
-        go('up right cross'); shot('licence-menu'); keep(f'licence-{n + 1}-menu'); brake += 0 if -418 < old < -398 else (-408 - old)
-        if -418 < old < -398 and n: break
-    go('down down down down cross'); shot('licence-list'); go('triangle triangle'); shot('map')
+        if old > -409.5:                                                                # short of the painted area: a little further
+            put(1, 'CROSS')
+            while place()[0] > -409.5: time.sleep(0.002)
+            put(1, 'SQUARE'); frames(60); old = place()[0]
+        put(1); say(f'try {n + 1}: from {x0:.1f}, braked at {brake:.1f} after {(f2 - f1) / 50:.2f} s, stopped at {old:.1f} after {(frame() - f1) / 50:.2f} s')
+        for _ in range(8): frames(60); shot(f'licence-{n + 1}')
+        keep(f'licence-{n + 1}'); go('cross'); press('START', after=60); go('down cross'); shot('record'); go('up right cross'); shot('licence-menu')
+        if -420 < old < -409: break
+        brake += -411 - old
 
 def race():
     go('left cross right cross up left left cross up right right right right right'); shot('sunday-cup'); press('CROSS', after=10)
-    wait('race menu', lambda: scene() == 'carprep'); frames(300); go('down down down down'); shot('race-menu'); go('cross'); press('CROSS', after=10)
-    wait('race', lambda: scene() == 'race'); wait('cars', lambda: abs(place()[0]) > 1); first = pilot.cars()[0]; k = 0
+    wait('race menu', lambda: scene() != 'gtmenu'); say('its code part:', scene()); frames(400); go('down down down down'); shot('race-menu'); go('cross'); press('CROSS', after=10)
+    wait('race', lambda: scene() == 'race' and abs(place()[0]) > 1); frames(50); first = pilot.cars()[0]; k = 0
     while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
         put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
         if k > 400: fail('the cars never started')
@@ -65,12 +71,21 @@ def race():
 
 def save():
     go('right down down right cross'); wait('title', lambda: scene() == 'title'); frames(200); go('down down down'); shot('save-entry')
-    go('cross cross left'); shot('save'); press('CROSS', after=1500); shot('saved'); go('cross'); shot('title'); say('saved with', u32(MONEY), 'credits')
+    go('cross cross left'); shot('save'); press('CROSS', after=1500); shot('saved'); go('cross'); shot('title'); say('saved with', u32(MONEY), 'credits'); open(f'{W}/logs/credits.txt', 'w').write(str(u32(MONEY)))
+def load():
+    """After a new start of the program: the saved credits must come back, then the car is looked at in the garage."""
+    want = int(open(f'{W}/logs/credits.txt').read()); say('credits before', u32(MONEY), 'wanted', want)
+    if u32(MONEY) != want: go('down down down down'); shot('load-entry'); go('cross'); shot('load'); reach('loaded', lambda: u32(MONEY) == want, keys='CROSS LEFT CROSS', limit=90); frames(300); shot('loaded'); go('cross'); shot('title')
 
 if __name__ == '__main__':
+    what = sys.argv[1] if len(sys.argv) > 1 else 'BLRS'
     try:
-        reach('title', lambda: scene() == 'title', keys='START CROSS'); reach('gtmenu', lambda: scene() == 'gtmenu', keys='CROSS'); frames(400); shot('map')
-        for k in (sys.argv[1] if len(sys.argv) > 1 else 'BLRS'): say('step', k); dict(B=buy, L=licence, R=race, S=save)[k]()
+        reach('title', lambda: scene() == 'title', keys='START CROSS')
+        if what == 'load': frames(300); load()
+        reach('gtmenu', lambda: scene() == 'gtmenu', keys='UP UP UP UP CROSS' if what == 'load' else 'CROSS'); frames(400); shot('map')
+        if what == 'load': go('cross'); shot('home'); go('cross'); shot('garage')
+        else:
+            for k in what: say('step', k); dict(B=buy, L=licence, R=race, S=save)[k]()
         report()
     except SystemExit as e:
         print(e, flush=True)

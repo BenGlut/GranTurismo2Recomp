@@ -5,7 +5,7 @@ Race part of the code (scene.py): six cars of 0xB40 bytes at 0x800A9530, the pla
 import math, os, struct, time
 from steps import call, ram, put, frame, say, W
 CARS, SIZE, N = 0x800A9530, 0xB40, 6
-SIDE = 'LEFT', 'RIGHT'
+SIDE = 'LEFT', 'RIGHT'                      # RIGHT makes the angle atan2(forward z, forward x) grow: seen in the first races
 def cars():
     d = ram(CARS, SIZE * N); out = []
     for k in range(N):
@@ -13,13 +13,16 @@ def cars():
         out.append((x / 65536, z / 65536, -m[2] / 4096, -m[8] / 4096))                      # x, z, forward x, forward z
     return out, d
 def laps(): return [struct.unpack_from('<H', d, k * SIZE + 0x7BC)[0] for d in [ram(CARS, SIZE * N)] for k in range(N)]
+def advance(to):
+    """Wait for this picture of the game. film.py puts its own in place, which makes the pictures one by one."""
+    while (f := frame()) < to: time.sleep(0.002)
+    return f
 def drive(over, limit=420, see=None, every=10, look=2, near=10):
     """Drive until over() says yes. `see(seconds, bytes of the cars)` is called every `every` seconds. Returns the seconds driven, or None.
     Time is counted in pictures of the game (50 a second), one look every `look` pictures, speeds over `near` pictures: the cars move at 25 a second."""
-    way = [[] for _ in range(N)]; f0 = last = frame(); seen = n = at = 0; mine = []; lead = None; sign = 0; tries = []; stuck = back = 0
+    way = [[] for _ in range(N)]; f0 = last = frame(); seen = n = at = 0; mine = []; lead = None; sign = 1; stuck = back = hits = 0
     while True:
-        while (f := frame()) < last + look: time.sleep(0.002)
-        last = f; t = (f - f0) / 50; c, d = cars(); n += 1
+        f = last = advance(last + look); t = (f - f0) / 50; c, d = cars(); n += 1
         if t > limit: put(1); return None
         for k in range(1, N):
             w = way[k]
@@ -48,12 +51,7 @@ def drive(over, limit=420, see=None, every=10, look=2, near=10):
         want = 0.93 * min(q[3] for q in w[at:j + 1]) if j < len(w) - 1 else max(5, w[-1][3] * 0.8)
         if t < back: put(1, 'TRIANGLE+' + SIDE[e * (sign or 1) < 0]); stuck = t; continue
         if v > 2: stuck = t
-        if t - stuck > 3: back = t + 1.5; at = min(range(len(w)), key=lambda i: math.dist(w[i][:2], (x, z))); say('stuck, goes back'); continue
-        if not sign:                                                                        # which way does RIGHT turn the nose? asked once
-            put(1, 'CROSS+RIGHT' if v > 8 else 'CROSS')
-            if v > 8: tries.append(spin)
-            if len(tries) > 12: sign = 1 if sum(tries) > 0 else -1; say('RIGHT turns', sign, round(sum(tries), 3))
-            continue
+        if t - stuck > 3: hits = hits + 1 if t - back < 15 else 1; back = t + 1 + hits; at = min(range(len(w)), key=lambda i: math.dist(w[i][:2], (x, z))); say('stuck, goes back'); continue
         keys = []
         if v < want * 0.98: keys.append('CROSS')
         elif v > want * 1.05 + 1: keys.append('SQUARE')
