@@ -1,9 +1,53 @@
-# Gran Turismo 2 Recompiled
+<h1 align="center">Gran Turismo 2 Recompiled</h1>
 
-<!-- The top of this page (pictures, links to the site, film) is made by the coordinator's generator. -->
+<p align="center">
+  <b>The 1999 PlayStation driving game, running as a native program on your computer.</b><br>
+  Both discs, Arcade Mode and Gran Turismo Mode, built from <i>your own</i> copy, in high resolution, no BIOS needed.
+</p>
 
-**The 1999 PlayStation driving game, running as a native program on your computer.** Both discs: Arcade Mode and Gran Turismo Mode.
-Built from *your own* discs.
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gran-turismo-2/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gran-turismo-2/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gran-turismo-2/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gran-turismo-2/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/GranTurismo2Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/GranTurismo2Recomp?label=version&color=93a0b8" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/GranTurismo2Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/GranTurismo2Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="A race on Tahiti Road. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/disc.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/region.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|:---:|
+| **Both discs** | **High resolution** | **Original speed** | **No BIOS to find** | **5 languages** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/gran-turismo-2/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/gran-turismo-2/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/gran-turismo-2/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/gran-turismo-2/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/gran-turismo-2/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/gran-turismo-2/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/gran-turismo-2/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/gran-turismo-2/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/gran-turismo-2/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/gran-turismo-2/">日本語</a>
+</p>
 
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data from the discs. The game is built on your
@@ -33,15 +77,15 @@ second, as on the console.</sub></p>
 
 Everything below was played by a script on an Apple M4. No person has played it yet, and a real controller is not tested.
 
-| | |
-|---|---|
-| **Arcade Mode** (disc 1) | Title, menus and whole races, one after the other for 30 minutes: two laps of Tahiti Road against five cars, the results, the replay, and back to the menu. The other courses, rally and two players are not tested yet |
-| **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, licence test B-1 passed, a Sunday Cup race driven to its results and its prize. The other races, tests and tuning are not tested yet |
-| **Memory card** | One save for both discs, as on the console. Saved in Gran Turismo Mode, then loaded after a new start: the car, the credits and the day came back. Arcade Mode's own save and moving a save from one disc to the other are not tested yet |
-| **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |
-| **BIOS** | None to find: the free OpenBIOS is built in |
-| **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
-| **Windows and Linux** | The kits are built. The Windows program starts on a clean Windows, without a disc. The game was not played there yet |
+| | | |
+|---|---|---|
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Arcade Mode** (disc 1) | Title, menus and whole races, one after the other for 30 minutes: two laps of Tahiti Road against five cars, the results, the replay, and back to the menu. The other courses, rally and two players are not tested yet |
+| <img src="docs/readme/i-stages.svg" width="24" height="24" alt=""> | **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, licence test B-1 passed, a Sunday Cup race driven to its results and its prize. The other races, tests and tuning are not tested yet |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | One save for both discs, as on the console. Saved in Gran Turismo Mode, then loaded after a new start: the car, the credits and the day came back. Arcade Mode's own save and moving a save from one disc to the other are not tested yet |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
+| <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Windows and Linux** | The kits are built. The Windows program starts on a clean Windows, without a disc. The game was not played there yet |
 
 ## Play in four steps
 
@@ -216,3 +260,15 @@ compiled for your computer. The launcher is [recomp-ui](https://github.com/Retro
 
 This is an unofficial fan project, not affiliated with or endorsed by Sony Interactive Entertainment or Polyphony Digital. Names and
 pictures belong to their owners. No game data is distributed here: use discs you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->

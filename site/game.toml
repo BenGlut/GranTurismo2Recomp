@@ -14,7 +14,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = ""
+note = "That is the Arcade Mode disc. For the Gran Turismo Mode disc (SCES-12380), open Gran_Turismo_2_GT_Mode instead in step 4. One disc is enough to play its own mode."
 
 [exe]
 macos = "Gran_Turismo_2_Arcade"
@@ -84,6 +84,9 @@ state = "30 minutes of races on one course by a script, on an Apple M4"
 [[status]]
 area = "Gran Turismo Mode"
 state = "A car bought, licence test B-1, a Sunday Cup race, saved and loaded again, by a script, on an Apple M4"
+
+[[known_issues]]
+text = "No person has played it yet: only test scripts."
 
 [[known_issues]]
 text = "Races show 25 pictures a second, as on the console."
