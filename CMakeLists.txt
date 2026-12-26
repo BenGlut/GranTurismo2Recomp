@@ -12,30 +12,33 @@ set(PSX_SETUP_WIZARD ON CACHE BOOL
     "First-run setup wizard + Generate & rebuild in the launcher" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
-# Code that the game loads later (overlays) is translated ahead of time when aot/overlays.json lists it.
-set(_overlays)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/aot/overlays.json")
-    set(_overlays GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c")
-endif()
+# Two programs from one project, one per disc: Arcade Mode (game.toml) and Gran Turismo Mode (its config is named after its program, which is how
+# the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
+function(gt2_program target exe title config out boot recipe setup)
+    set(_overlays GAME_OVERLAY_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/${recipe}" GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/${out}/overlays_static.c")
+    psxrecomp_add_game_runtime(${target}
+        PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
+        ENABLE_SETUP_WIZARD
+        WINDOW_TITLE "${title}"
+        EXE_NAME "${exe}"
+        DEFAULT_GAME_CONFIG_PATH "${config}"
+        MAX_PLAYERS 2
+        APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
+        # The overlay entries must stay before CODEGEN_SETUP_SOURCES (multi-value).
+        ${_overlays}
+        GEN_MARKER "${out}/${boot}_dispatch.c"
+        GEN_FULL_GLOB "${out}/${boot}_full_*.c"
+        CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${setup}"
+    )
+    foreach(_cfg ${config} game_options.toml)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/${_cfg}" "$<TARGET_FILE_DIR:${target}>/${_cfg}"
+            VERBATIM)
+    endforeach()
+endfunction()
 
-psxrecomp_add_game_runtime(psx-runtime
-    PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
-    ENABLE_SETUP_WIZARD
-    WINDOW_TITLE "Gran Turismo 2"
-    EXE_NAME "Gran_Turismo_2"
-    DEFAULT_GAME_CONFIG_PATH "game.toml"
-    MAX_PLAYERS 2
-    APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
-    # The overlay entry must stay before CODEGEN_SETUP_SOURCES (multi-value).
-    ${_overlays}
-    GEN_MARKER "generated/SCES_023.80_dispatch.c"
-    GEN_FULL_GLOB "generated/SCES_023.80_full_*.c"
-    CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
-)
-
-foreach(_cfg game.toml game_options.toml)
-    add_custom_command(TARGET psx-runtime POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_SOURCE_DIR}/${_cfg}" "$<TARGET_FILE_DIR:psx-runtime>/${_cfg}"
-        VERBATIM)
-endforeach()
+gt2_program(psx-runtime Gran_Turismo_2_Arcade "Gran Turismo 2 - Arcade Mode"
+    game.toml generated SCES_023.80 aot/overlays.json codegen_setup.c)
+gt2_program(psx-runtime-gt-mode Gran_Turismo_2_GT_Mode "Gran Turismo 2 - Gran Turismo Mode"
+    Gran_Turismo_2_GT_Mode.game.toml generated-disc2 SCES_123.80 aot/overlays-disc2.json codegen_setup_gt_mode.c)

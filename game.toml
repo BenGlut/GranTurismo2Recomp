@@ -5,7 +5,10 @@ name = "Gran Turismo 2"
 id = "SCES-02380"
 players = 2
 exe = "disc/SCES_023.80"
-disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+# Two discs, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"). Placeholders: the launcher stores the player's own discs.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SCES-02380", "SCES-12380"]
+program_discs = [1]
 load_address = "0x80010000"
 entry_pc = "0x8005D640"
 text_size = "0x00099000"
@@ -34,7 +37,7 @@ out_dir = "generated"
 strict = true
 
 [runtime]
-window_title = "Gran Turismo 2 Recompiled"
+window_title = "Gran Turismo 2 - Arcade Mode"
 memcard_dir = "saves"
 overlay_cache = true
 # The six code parts of GT2.OVL are unpacked at 0x80010000, over the start-up code of the boot program (loader 0x8005DB18).

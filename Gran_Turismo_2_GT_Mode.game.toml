@@ -1,0 +1,59 @@
+# The second program, disc 2 (Gran Turismo Mode): game.toml with the values of that disc (disc-facts-2.json). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Gran Turismo 2"
+id = "SCES-12380"
+players = 2
+exe = "disc2/SCES_123.80"
+# Two discs, a program on each (psxrecomp docs/config_schema.md, "Several programs in one set"). Placeholders: the launcher stores the player's own discs.
+discs = ["disc/game.cue", "disc2/game.cue"]
+disc_serials = ["SCES-02380", "SCES-12380"]
+program_discs = [2]
+load_address = "0x80010000"
+entry_pc = "0x8005D640"
+text_size = "0x00099000"
+stack_base = "0x00000000"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc2"
+bin_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 2) (Gran Turismo Mode).bin"
+cue_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 2) (Gran Turismo Mode).cue"
+boot_exe = "SCES_123.80"
+known_sizes = [710226384]
+known_md5 = [
+  "f70922148c5bbe5eda1f758de653c182",
+]
+known_sha1 = [
+  "c63a53bcf5ac6e49547a0c95b05174deff172021",
+]
+known_crc32 = [
+  "64439308",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated-disc2"
+aot_profile = "aot/overlays-disc2.json"
+strict = true
+
+[runtime]
+window_title = "Gran Turismo 2 - Gran Turismo Mode"
+memcard_dir = "saves"
+overlay_cache = true
+# The six code parts of GT2.OVL are unpacked at 0x80010000, over the start-up code of the boot program (loader 0x8005DB18).
+overlay_region_floor = "0x10000"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "93566f2cc9c6f4310a85711c243a8113b814d46aa7b5f2f5ada6e7276a9e1a3a"

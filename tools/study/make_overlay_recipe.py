@@ -42,7 +42,7 @@ recipe = {
     'checks': [{'method': 'words', 'file': BOOT, 'file_offset': '0x800', 'base': '0x80010000', 'values': values}],
     'prepared_files': prepared, 'cross_image_call_roots': True,
     'images': [{'method': 'fixed_address_extents', 'allow_missing': True, 'extents': extents}],
-    'static_output': 'generated/overlays_static.c', 'expected_records': len(extents)}
+    'static_output': f'generated{"-disc2" if N == 2 else ""}/overlays_static.c', 'expected_records': len(extents)}
 text = json.dumps(recipe, indent=1) + '\n'
 if '--check' in sys.argv:
     same = open(OUT, encoding='utf-8').read() == text; print('recipe: OK' if same else f'recipe: {OUT} differs'); sys.exit(not same)
