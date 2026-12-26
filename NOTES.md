@@ -42,6 +42,16 @@ tools/heavy_lock.sh gt2-build tools/run/build.sh
 tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run.py
 ```
 
+## Kit (trial of 2026-12-26, version 0.0.1, never given to anyone)
+
+- `tools/run/kit_build.sh <new folder>` makes the macOS kit from a clean clone, `tools/run/kit_audit.py` checks it, `tools/run/player.sh` does what a new player does.
+- On the Mac mini M4: kit of 62 MB, audit OK, from the first window to the game's own launcher 136 s for disc 1 and 105 s for disc 2 added to it, 2.1 GB on disk
+  with both. macOS's own bash 3.2 is enough to make it.
+- Disc 1 played from that kit: two laps against five cars to the results and back to the menu, no unknown code, one sound gap in 8 minutes on a very busy computer
+  (load 63). Speed and sound on a quiet computer with a real sound device are not measured.
+- The setup window said "1 of 2 located, all discs are required" with the only disc its program needs. Generate worked all the same. The setup host read the whole
+  `discs` list and not `program_discs`; corrected in the framework (branch `setup-program-discs`, 74feced6, with its test), not in our pin yet.
+
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 
 - Six cars of 0xB40 bytes at 0x800A9530, the player first. In a car: 0x7BC = lap (0 before the line; opponents reach 2 and 3 at each passage),

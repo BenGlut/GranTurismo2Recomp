@@ -9,4 +9,5 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   Apple M4. Gran Turismo disc: a used car bought, licence test B-1, a Sunday Cup race to its prize, the game saved and loaded after a new start. Speed and sound with a real device were not measured yet.
 - An icon of our own.
 - Each program builds with only its own disc read.
+- Both menus seen and the start of a race filmed on an Apple M1 (MacBook Pro).
 - The language screen no longer loses rows and words with OpenGL (a texture sent at the end of the opening film was thrown away).
