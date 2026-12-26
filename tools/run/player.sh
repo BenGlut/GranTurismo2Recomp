@@ -1,0 +1,32 @@
+#!/bin/bash
+# player.sh <kit.zip> <new folder> <setup|play|soak>: what a new player does with the kit, in a hidden window and silent. DISC=1 (default) or 2.
+# Heavy: tools/heavy_lock.sh gt2-player ...; soak measures speed and sound: start it through the shared alone.sh.
+#  setup  unzip (DISC=2: into the folder where disc 1 is already installed, or a new one), open the program, click Generate & rebuild (at SETUP_CLICK="x,y";
+#         "none" = only a picture of the window), wait until the built game opens by itself
+#  play   open the built program, press PLAY, then disc 1: one Arcade race; disc 2: tools/run/gt1.py (car, licence, race, save), then a second start and load
+#  soak   disc 1: PLAY, then SOAK_MIN (30) minutes of races at normal speed
+# The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
+source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
+export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
+R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
+port() { lsof -nP -iTCP:4376 -sTCP:LISTEN >/dev/null 2>&1; }
+game() { # <name> <script> [arguments]: PLAY in the window, the script, then stop the game
+  local n="$1"; shift; port && { echo "port 4376 is in use"; exit 1; }
+  ( cd "$B" && PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:60;shot:$L/$n.png;play" exec ./$EXE --hidden-window --debug-port 4376 --disc "$CUE" ) > "$L/$n.log" 2>&1 & R=$!
+  for _ in $(seq 120); do port && break; kill -0 $R 2>/dev/null || break; sleep 0.5; done
+  uptime; "$PY" "$@"; local c=$?; uptime; kill $R 2>/dev/null; wait $R 2>/dev/null; R=""; rm -rf "$L/$n-shots"; cp -R logs/shots "$L/$n-shots"; echo "$n: exit $c"
+  [ $c = 0 ] || { grep -v 'overflow dropped' "$L/$n.log" | tail -5 | cut -c1-300; exit 1; }
+}
+case "$3" in
+setup) Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; [ "$DISC" = 1 ] && [ -e "$K" ] && { echo "$K exists"; exit 2; }
+  [ -e "$K" ] || { mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1; }; K="$(cd "$K" && pwd)"; echo "zip $(shasum -a 256 "$Z" | cut -c1-16)"; cd "$K" || exit 1; echo "VERSION $(cat VERSION)"; T=$(date +%s)
+  S="wait:120;shot:$L/setup1.png"; [ -n "$SETUP_CLICK" ] && S="$S;click:$SETUP_CLICK;wait:600;shot:$L/setup2.png;wait:54000" || S="$S;quit"
+  env -i KIT_PATH="$KIT_PATH" PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" CUE="$CUE" EXE="$EXE" zsh -lc 'export PATH="${KIT_PATH:-$PATH}"; echo "python3: $(python3 --version)"; exec ./$EXE --disc "$CUE"' > "$L/setup.log" 2>&1 & R=$!
+  [ -z "$SETUP_CLICK" ] && { wait $R; R=""; tail -3 "$L/setup.log" | cut -c1-200; exit 0; }
+  for i in $(seq 240); do sleep 5; grep -q "game config .*build-release" "$L/setup.log" && break; kill -0 $R 2>/dev/null || break; [ $i = 36 ] && [ ! -d build-release ] && { echo "nothing is being built after 3 minutes: see $L/setup2.png"; break; }; done; sleep 10
+  grep -q "game config .*build-release" "$L/setup.log" && echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
+  head -1 "$L/setup.log"; ls -la build-release/$EXE; du -sh .; pkill -f "$K/build-release/";;
+play) if [ "$DISC" = 1 ]; then game race tools/run/race1.py; else game gt tools/run/gt1.py; game load tools/run/gt1.py load; fi; find "$K" -name "card1.mcd" -exec ls -la {} \;;;
+soak) game soak tools/run/soak.py "${SOAK_MIN:-30}";;
+*) sed -n 2,9p "$0"; exit 2;;
+esac

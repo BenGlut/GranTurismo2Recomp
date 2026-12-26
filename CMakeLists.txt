@@ -14,7 +14,14 @@ include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 # Two programs from one project, one per disc: Arcade Mode (game.toml) and Gran Turismo Mode (its config is named after its program, which is how
 # the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
+# A player may own one disc, and always builds one program at a time: that build asks for the game's C (PSXRECOMP_REQUIRE_GAME_C), so a program whose disc
+# was not read yet is left out of it. With no C at all, both stay, and the framework's own error says what is missing.
+file(GLOB _gt2_read "${CMAKE_CURRENT_SOURCE_DIR}/generated/*_dispatch.c" "${CMAKE_CURRENT_SOURCE_DIR}/generated-disc2/*_dispatch.c")
 function(gt2_program target exe title config out boot recipe setup)
+    if(PSXRECOMP_REQUIRE_GAME_C AND _gt2_read AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${out}/${boot}_dispatch.c")
+        message(STATUS "Gran Turismo 2: ${exe} is left out, its disc was not read yet")
+        return()
+    endif()
     set(_overlays GAME_OVERLAY_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/${recipe}" GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/${out}/overlays_static.c")
     psxrecomp_add_game_runtime(${target}
         PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"

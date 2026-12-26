@@ -8,4 +8,5 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - Arcade disc: title, menus and one whole race (two laps of Tahiti Road, six cars) to its results and replay, driven by a script on an
   Apple M4. Gran Turismo disc: a used car bought and licence test B-1 passed (silver). Speed and sound with a real device were not measured yet.
 - An icon of our own.
+- Each program builds with only its own disc read.
 - The language screen no longer loses rows and words with OpenGL (a texture sent at the end of the opening film was thrown away).

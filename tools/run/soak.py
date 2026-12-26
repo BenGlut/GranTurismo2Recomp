@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""soak.py <minutes>: disc 1 at normal speed for <minutes>: one Arcade race after the other, the first car on the first course, driven by pilot.py.
+Every 30 seconds: pictures a second, sound gaps, code run by the interpreter, unknown code, memory. Fails on a stop, a slow half minute, a gap or unknown code.
+Speed counts only on this Mac, alone, with a window (run.sh or player.sh open a hidden one)."""
+import subprocess, threading
+from steps import *
+from scene import scene
+import pilot
+MIN = float(sys.argv[1]); PORT = 4376; bad = []; rows = []; stop = threading.Event()
+pid = subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]
+def sound(): a = call('audio_stats'); return a['underruns'] + a['out']['underruns'], a['out']['overflow_drops'], a['taps'][0]['audible']
+def watch():
+    t0 = last = time.time(); f0 = f1 = frame(); s1 = sound(); i1 = call('dirty_ram_stats').get('insns_run', 0)
+    while not stop.wait(max(0.1, last + 30 - time.time())):
+        now = time.time(); f, s, d, i = frame(), sound(), call('dispatch_stats'), call('dirty_ram_stats').get('insns_run', 0); v = (f - f1) / (now - last)
+        rss = int(subprocess.check_output(['ps', '-o', 'rss=', '-p', pid], text=True)) // 1024; rows.append(v)
+        print(f'{now - t0:6.0f} s  {v:5.2f} a second  gaps {s[0] - s1[0]}  dropped {s[1] - s1[1]}  heard {(s[2] - s1[2]) / 44100:4.1f} s  interpreter {i - i1}  unknown {d["miss_total"]}  {rss} MB  {scene()}', flush=True)
+        if v < 49: bad.append(f'{v:.1f} pictures a second at {now - t0:.0f} s')
+        if s[0] != s1[0]: bad.append(f'{s[0] - s1[0]} sound gaps before {now - t0:.0f} s')
+        if s[2] == s1[2]: bad.append(f'silence before {now - t0:.0f} s')
+        if d['miss_total']: bad.append('unknown code')
+        last, f1, s1, i1 = now, f, s, i
+    print(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (time.time() - t0):.2f} pictures a second, slowest half minute {min(rows):.2f}', flush=True)
+print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); th = threading.Thread(target=watch); T0 = time.time(); th.start(); races = 0
+try:
+    reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS')
+    while time.time() - T0 < MIN * 60:
+        reach('race', lambda: scene() == 'race' and abs(pilot.cars()[0][0][0]) > 1, keys='CROSS', limit=300); first = pilot.cars()[0]; k = 0
+        while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
+            put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
+            if k > 400: fail('the cars never started')
+        left = MIN * 60 - (time.time() - T0)
+        t = pilot.drive(lambda: pilot.laps()[0] >= 3 or time.time() - T0 > MIN * 60, limit=480); say('race', races + 1, 'laps', pilot.laps(), 'after', t); shot(f'race-{races + 1}'); races += t is not None and pilot.laps()[0] >= 3
+        if time.time() - T0 < MIN * 60: frames(400); reach('menu', lambda: scene() != 'race', keys='START DOWN CROSS', limit=120)
+finally: stop.set(); th.join()
+print(races, 'races driven to their end'); report()
+sys.exit('FAILED: ' + '; '.join(bad[:10]) if bad else 0)
