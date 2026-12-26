@@ -64,5 +64,7 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   6,523 on days 1 and 2. The Sunday Cup is open without a licence. A licence test or a race costs a day.
 - Licence test B-1: the car starts at x 595; the painted area where it must stop is reached between x -406.8 (too short) and -412.7 (accepted).
   Full throttle to x -339, then brakes: 0:38.660, silver.
+- The Sunday Cup's race was driven to its end by the script (Tahiti Road, two laps, 6th in 6:57.702 after a late start): 200 credits won, 3,477 -> 3,677.
+  After it: Results, replay (START: Continue / Exit), RESULTS, BONUS (Save / Next), CHAMPIONSHIP (Replay / Save Replay / Continue).
 - Save and load are in the menu under the title (Start Game, Replay Theatre, Options, Save Game, Load Game, Data Transfer), not on the map.
 - `tools/run/gt1.py` plays all of it.

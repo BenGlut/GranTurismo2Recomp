@@ -12,6 +12,9 @@ def cars():
         o = k * SIZE; x, y, z = struct.unpack_from('<iii', d, o + 0x9D8); m = struct.unpack_from('<9h', d, o + 0x9C4)
         out.append((x / 65536, z / 65536, -m[2] / 4096, -m[8] / 4096))                      # x, z, forward x, forward z
     return out, d
+def placed():
+    """The player's car stands on the course. On the grid of Tahiti Road its x is almost 0: both numbers count."""
+    x, z = cars()[0][0][:2]; return abs(x) + abs(z) > 1
 def laps(): return [struct.unpack_from('<H', d, k * SIZE + 0x7BC)[0] for d in [ram(CARS, SIZE * N)] for k in range(N)]
 def advance(to):
     """Wait for this picture of the game. film.py puts its own in place, which makes the pictures one by one."""

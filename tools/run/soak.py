@@ -25,7 +25,7 @@ print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title',
 try:
     reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS')
     while time.time() - T0 < MIN * 60:
-        reach('race', lambda: scene() == 'race' and abs(pilot.cars()[0][0][0]) > 1, keys='CROSS', limit=300); first = pilot.cars()[0]; k = 0
+        reach('race', lambda: scene() == 'race' and pilot.placed(), keys='CROSS', limit=300); first = pilot.cars()[0]; k = 0
         while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
             put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
             if k > 400: fail('the cars never started')

@@ -58,14 +58,17 @@ def test_b1(tries=3):
 def race():
     go('left cross right cross up left left cross up right right right right right'); shot('sunday-cup'); press('CROSS', after=10)
     wait('race menu', lambda: scene() != 'gtmenu'); say('its code part:', scene()); frames(400); go('down down down down'); shot('race-menu'); go('cross'); press('CROSS', after=10)
-    wait('race', lambda: scene() == 'race' and abs(place()[0]) > 1); frames(50); first = pilot.cars()[0]; k = 0
+    wait('race', lambda: scene() == 'race' and pilot.placed()); frames(50); first = pilot.cars()[0]; k = 0
     while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
         put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
         if k > 400: fail('the cars never started')
     t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=420, see=lambda t, d: picture(f'{OUT}/race-{int(t):04d}.png')); say('laps', pilot.laps(), 'after', t)
     if t is None: fail('the race did not end')
     for _ in range(5): frames(100); shot('end')
-    before = u32(MONEY); reach('after the race', lambda: scene() != 'race', keys='START DOWN CROSS', limit=120); frames(300); shot('after')
+    before = u32(MONEY)
+    for key, rest, name in (('CROSS', 700, 'replay'), ('START', 100, 'pause'), ('DOWN', 40, 'exit'), ('CROSS', 700, 'results'), ('CROSS', 900, 'bonus'), ('CROSS', 400, 'championship'),
+                            ('DOWN', 40, 'down'), ('DOWN', 40, 'continue'), ('CROSS', 400, 'after')): press(key, after=rest); shot(name)
+    wait('after the race', lambda: scene() != 'race')
     if scene() != 'gtmenu': reach('gtmenu', lambda: scene() == 'gtmenu', keys='UP CROSS', limit=120)
     frames(300); say('credits', before, '->', u32(MONEY)); shot('cup-page'); go('triangle triangle triangle'); shot('map')
 

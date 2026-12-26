@@ -40,7 +40,7 @@ for k in range(12):
     press('CROSS', after=150)
     if scene() == 'arcademenu': native(f'{STILLS}/menu-{k + 1}.png')
 reach('race', lambda: scene() == 'race', keys='CROSS', limit=200)
-while abs(pilot.cars()[0][0][0]) < 1: frames(5)
+while not pilot.placed(): frames(5)
 ok(call('pause')); step(50, ''); pilot.put, pilot.advance = hold, advance
 for _ in range(VIEW): step(6, 'SELECT'); step(20, '')
 slot('save'); f0 = frame(); first = pilot.cars()[0]                                       # when do the cars start? found once, then the game goes back
