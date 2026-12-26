@@ -4,4 +4,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.0.1 - not released
 
-- Project folder and settings. Nothing was built or played.
+- Two programs from one project, one per disc: Arcade Mode and Gran Turismo Mode.
+- Arcade disc: title, menus and one whole race (two laps of Tahiti Road, six cars) to its results and replay, driven by a script on an
+  Apple M4. Gran Turismo disc: title, map and home seen. Speed and sound with a real device were not measured yet.
+- The language screen no longer loses rows and words with OpenGL (a texture sent at the end of the opening film was thrown away).

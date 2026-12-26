@@ -3,7 +3,7 @@ id = "gran-turismo-2"
 name = "Gran Turismo 2 Recompiled"
 original = "Gran Turismo 2"
 year = 1999
-serial = "SCES-02380"
+serial = "SCES-02380"   # disc 1, Arcade Mode; disc 2, Gran Turismo Mode, is SCES-12380 (its program: Gran_Turismo_2_GT_Mode)
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "es", "it"]
 summary = "Gran Turismo 2, from your own disc."
@@ -17,9 +17,9 @@ chd = false
 note = ""
 
 [exe]
-macos = "Gran_Turismo_2"
-windows = "Gran_Turismo_2.exe"
-linux = "Gran_Turismo_2"
+macos = "Gran_Turismo_2_Arcade"
+windows = "Gran_Turismo_2_Arcade.exe"
+linux = "Gran_Turismo_2_Arcade"
 
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]
@@ -37,8 +37,12 @@ windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "The whole game"
-state = "Not tested yet"
+area = "Arcade Mode"
+state = "One race driven to its results by a script, on an Apple M4"
+
+[[status]]
+area = "Gran Turismo Mode"
+state = "Title, map and home seen; no race yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "Not released yet: no kit was tested."

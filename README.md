@@ -3,7 +3,7 @@
 Gran Turismo 2 for the PlayStation (Europe (PAL), two discs: Arcade Mode SCES-02380 and Gran Turismo Mode SCES-12380), translated to native code for macOS, Windows and Linux with
 [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp).
 
-**Early work: there is nothing to download yet. The Arcade disc starts and reaches its menus and races; no race was finished yet.** [NOTES.md](NOTES.md) says what is known.
+**Early work: there is nothing to download yet. One Arcade race was driven to its results by a script, on an Apple M4.** [NOTES.md](NOTES.md) says what is known.
 
 You need your own copy of the game. No code, picture or sound from the disc is stored here: the game is built on your computer from your
 own disc image, a `.cue` file with its `.bin` file.
