@@ -79,7 +79,7 @@ action = "Pause"
 
 [[status]]
 area = "Arcade Mode"
-state = "30 minutes of races on one course by a script, on an Apple M4"
+state = "Races on three courses, two laps of a rally course and a race for two players, by a script, on an Apple M4"
 
 [[status]]
 area = "Gran Turismo Mode"
