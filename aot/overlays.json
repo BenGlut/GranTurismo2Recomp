@@ -1,0 +1,202 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SCES-02380",
+ "_comment": [
+  "Gran Turismo 2 PAL disc 1 (SCES-02380). SCES_023.80 stays resident from 0x8005D640 to 0x800A9000. GT2.OVL holds six code parts, each",
+  "a gzip member; the resident loader (0x8005DB18) unpacks one of them at 0x80010000, over the start-up code of the program itself.",
+  "Listed up to the end of their code: data follows it. Written by tools/study/make_overlay_recipe.py."
+ ],
+ "disc_hashes": {
+  "sha256": "7068e16b538d54e7db79dc470d2b26d6bab0f16d701610268cc206c9e00053b0"
+ },
+ "checks": [
+  {
+   "method": "words",
+   "file": "SCES_023.80",
+   "file_offset": "0x800",
+   "base": "0x80010000",
+   "values": {
+    "0x8005DB64": "0x3C058001",
+    "0x8005DB68": "0x24A50000",
+    "0x8005DB94": "0x3C058001",
+    "0x8005DB9C": "0x24A50000",
+    "0x8005DBA4": "0x0C020C00"
+   }
+  }
+ ],
+ "prepared_files": [
+  {
+   "name": "OVL/PART1",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x30"
+   },
+   "consumed": "0x2357B",
+   "source_sha256": "4c7d8ed1d19075e2f6faea4702323e9318261065fe0ecc94974c5c005df0ebca",
+   "size": "0x4D640",
+   "sha256": "a2c0df684233e7096243c57eb7072fe8fc9ca4f537ae1bc4e932f8fa556d98d1"
+  },
+  {
+   "name": "OVL/PART2",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x235AC"
+   },
+   "consumed": "0xAD7E",
+   "source_sha256": "19c7cf9de6bd031480eedfa9c8ddbd19ca025af23c9823e8762478aa24185821",
+   "size": "0x3C950",
+   "sha256": "258a3d63b04a8182a9b0d82d23ba7817ffd5dc7c107f04e35163fa1623db896d"
+  },
+  {
+   "name": "OVL/PART3",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x2E32C"
+   },
+   "consumed": "0xD0A3",
+   "source_sha256": "7d4b3690d954e0514829750e2c3411a51ef91e57e4922d91861b54591563c6b9",
+   "size": "0x434F0",
+   "sha256": "218d8253d0db6f02c824a642ecf912f815e2aeae7661320b6690fce17d99bac1"
+  },
+  {
+   "name": "OVL/PART4",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x3B3D0"
+   },
+   "consumed": "0x144C",
+   "source_sha256": "5b325af8ed04fb679bed9a5fd786810c0c5911b8cb39c0ee2d4e5f836f050653",
+   "size": "0x2CEC",
+   "sha256": "e2299b93cb4372539a094c3b04caa28672d156e6f7564bd1cf3ffd465115dbda"
+  },
+  {
+   "name": "OVL/PART5",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x3C81C"
+   },
+   "consumed": "0x962C",
+   "source_sha256": "944f93d540a400cfa95328d86bf012cb50dd5c5c5c741b2a0b785e187ee802c7",
+   "size": "0x429E0",
+   "sha256": "cf90979a988b60a9ae826aed42637f21529d18ed7e056dd4dbb108e4b2f725cb"
+  },
+  {
+   "name": "OVL/PART6",
+   "method": "gzip_member",
+   "source": {
+    "file": "GT2.OVL",
+    "file_offset": "0x45E48"
+   },
+   "consumed": "0xE06",
+   "source_sha256": "72214cfff3368f00fa3ab7e8acd6c02de2f4bc3c678efa7d054cc3fb99748e31",
+   "size": "0x20C4",
+   "sha256": "3e0bc54ecca997d8e0e5034e61960a2885a64592742d05f394fb5d419f9bb142"
+  }
+ ],
+ "cross_image_call_roots": true,
+ "images": [
+  {
+   "method": "fixed_address_extents",
+   "allow_missing": true,
+   "extents": [
+    {
+     "file": "OVL/PART1",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x4A7C4",
+     "sha256": "9ecf702ed6afe52fae42d699767706bb5ceec9af43afd0d564b5467641ca91a2",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911B4"
+     }
+    },
+    {
+     "file": "OVL/PART2",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x10FB8",
+     "sha256": "79b3c41c511bedeabd33ddb0b0b8da8fce1be90487e7554e0dff5582c948b3b6",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911B8"
+     }
+    },
+    {
+     "file": "OVL/PART3",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x16738",
+     "sha256": "ca5d75d36f9344e1fa2c0b4b8b95216fb588d73c23dbfa474c016ffcea46c5e6",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911BC"
+     }
+    },
+    {
+     "file": "OVL/PART4",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x2CEC",
+     "sha256": "e2299b93cb4372539a094c3b04caa28672d156e6f7564bd1cf3ffd465115dbda",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911C0"
+     }
+    },
+    {
+     "file": "OVL/PART5",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x128D0",
+     "sha256": "2be67a09b17c80630c76aa8f03dda1d84016366010b03983f73da770ced71cef",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911C4"
+     }
+    },
+    {
+     "file": "OVL/PART6",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x1550",
+     "sha256": "89fc241d4e65be6e0a1918d3f41bdb932bb08bfeaff033f50cfc5a35a125207e",
+     "load_addr": "0x80010000",
+     "entry_word": {
+      "file": "SCES_023.80",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "address": "0x800911C8"
+     }
+    }
+   ]
+  }
+ ],
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 6
+}
