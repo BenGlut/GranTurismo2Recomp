@@ -2,7 +2,7 @@
 """film.py <folder> [pictures] [view]: disc 1, the start of the Arcade race of race1.py: every guest picture at native size (f0000.png and up), the game's own
 sound of the same moment (sound.wav), stills, take.txt. Start it through run.sh with PSX_X_DEBUG_PAUSE=1. The game is held on the grid, then goes on picture
 by picture with pilot.py at the wheel; its buttons are noted and played again from the same save state, at a stretch, for the sound.
-view = how many times SELECT is pressed on the grid (another camera)."""
+view = how many times SELECT is pressed right after the start (another camera)."""
 import math, struct, wave
 from steps import *
 from scene import scene
@@ -42,7 +42,6 @@ for k in range(12):
 reach('race', lambda: scene() == 'race', keys='CROSS', limit=200)
 while not pilot.placed(): frames(5)
 ok(call('pause')); step(50, ''); pilot.put, pilot.advance = hold, advance
-for _ in range(VIEW): step(6, 'SELECT'); step(20, '')
 slot('save'); f0 = frame(); first = pilot.cars()[0]                                       # when do the cars start? found once, then the game goes back
 while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 0.3:
     step(5, 'CROSS')
@@ -50,23 +49,25 @@ while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:]
 go = frame() - f0; say('the cars start', go, 'pictures after the save state'); slot('load'); base = frame()
 before = max(go - 75, 1); held = ''
 for _ in range(before): one()
-native(f'{STILLS}/grid.png'); film = []; held = 'CROSS'
-while len(film) < 75: one()
+native(f'{STILLS}/grid.png'); film = []
+while len(film) < 82 + 20 * VIEW: j = len(film) - 82; held = 'CROSS+SELECT' if j >= 0 and j % 20 < 6 else 'CROSS'; one()      # the game takes no button before the start
 pilot.drive(lambda: len(film) >= COUNT, limit=COUNT); n = len(film); keys = list(log); end = places(); f1 = frame(); film = None
 say(n, 'pictures, guest frames', base + before + 1, 'to', f1, 'laps', pilot.laps())
 if f1 - base != len(keys): fail('pictures and guest frames differ')
-slot('load'); step(before, ''); a = tap(); i = before
-while i < len(keys):
-    j = i
-    while j < len(keys) and keys[j] == keys[i]: j += 1
-    step(j - i, keys[i]); i = j
+slot('load')
+def again(i, end):
+    while i < end:
+        j = i
+        while j < end and keys[j] == keys[i]: j += 1
+        step(j - i, keys[i]); i = j
+again(0, before); a = tap(); again(before, len(keys))
 b = tap(); same = places() == end; say('played again:', 'the same' if same else 'NOT THE SAME'); r = ok(call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a)))
 w = wave.open(f'{OUT}/sound.wav'); d = struct.unpack(f'<{w.getnframes() * 2}h', w.readframes(w.getnframes())); sec = w.getnframes() / w.getframerate()
 peaks = [max(map(abs, d[k:k + 176400])) for k in range(0, len(d) - 1000, 176400)]
-print(f'sound {sec:.3f} s for {n / 50:.3f} s of pictures at 50; loudest value every 2 s: {peaks}', flush=True)
+print(f'sound {sec:.3f} s for {n / 50:.3f} s of pictures at 50, so {n / sec:.2f} pictures a second; loudest value every 2 s: {peaks}', flush=True)
 open(f'{OUT}/take.txt', 'w').write(f'''game: Gran Turismo 2, disc 1 (Arcade Mode), Tahiti Road, Corvette Coupe '96, Easy; start of the race
-options: the game's own, original textures, 4:3, native resolution; camera: SELECT pressed {VIEW} times on the grid
-pictures: {n}, one per guest frame, f0000.png to f{n - 1:04d}.png, 50 a second
+options: the game's own, original textures, 4:3, native resolution; camera: SELECT pressed {VIEW} times from picture 82
+pictures: {n}, one per guest frame, f0000.png to f{n - 1:04d}.png, {n / sec:.2f} a second
 sound: sound.wav, {w.getnframes()} samples at {w.getframerate()}, {sec:.3f} s, samples {a} to {b} of the game's own output, {"the same buttons played again at a stretch from the same save state" if same else "NOT THE SAME PLAY AS THE PICTURES"}
 heard and seen: the cars start at picture {go - before}
 loudest value every 2 s: {peaks}
