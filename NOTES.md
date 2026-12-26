@@ -42,7 +42,7 @@ tools/heavy_lock.sh gt2-build tools/run/build.sh
 tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run.py
 ```
 
-## Kit (trial of 2026-12-26, version 0.0.1, never given to anyone)
+## Kit (trials of 2026-12-26, version 0.0.1, never given to anyone)
 
 - `tools/run/kit_build.sh <new folder>` makes the macOS kit from a clean clone, `tools/run/kit_audit.py` checks it, `tools/run/player.sh` does what a new player does.
 - On the Mac mini M4: kit of 62 MB, audit OK, from the first window to the game's own launcher 136 s for disc 1 and 105 s for disc 2 added to it, 2.1 GB on disk
@@ -54,6 +54,15 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - The setup window said "1 of 2 located, all discs are required" with the only disc its program needs. Generate worked all the same. The setup host read the whole
   `discs` list and not `program_discs`; corrected in the framework (74feced6; 385bc0d6 registers its test), in our pin since.
   A kit made with it was opened for both programs: each asks for its own disc only.
+- The macOS kit GitHub made from 5f36507 (62 MB, audit OK), set up by clicks on the Mac mini: 90 s for disc 1, 71 s for disc 2, 2.1 GB with both. Its disc 1 then played 30 minutes
+  of races, four to their end: 49.74 pictures a second, slowest half minute 49.22, no sound gap (test sound device), no unknown code, 619,989 instructions interpreted, most of them
+  in the first start. Light jobs of other projects ran on that computer at the same time. Memory as macOS counts it: 643 MB at the start, 861 MB at the end; why it grows is not
+  known. Disc 2 of GitHub's kit was set up and started, not played: its races and its save were played from the kit made on the Mac mini.
+- Real sound device, the game's volume at 0 (`tools/run/sound_job.sh`, same kit, Mac mini, light jobs beside it): 10 minutes of races, 0 gaps, 0 samples dropped, 49.75 pictures a
+  second, slowest half minute 49.72. A first run had 2 gaps in its first 30 s, right after `vmmap` had stopped the game to read its memory; without `vmmap` there was none. The samples
+  "dropped" in the other runs come from the silent test device: the real one drops none.
+- Level of the music (`tools/run/music.py`, `music_check.py`, 6 s of an Arcade race): the same samples as `MUSIC.DAT` decoded again by a second decoder (-19.13 dB both, likeness
+  1.0000), and the chip's output within 0.1 dB of voices + music at the game's own volumes. Not compared with a recording of a console.
 
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 

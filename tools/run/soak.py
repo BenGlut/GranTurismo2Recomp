@@ -2,7 +2,8 @@
 """soak.py <minutes>: disc 1 at normal speed for <minutes>: one Arcade race after the other, the first car on the first course, driven by pilot.py.
 Every 30 seconds: pictures a second, sound gaps, code run by the interpreter, unknown code, memory. Fails on a stop, a slow half minute, a gap or unknown code.
 Speed counts only when nothing else runs, with a window (run.sh or player.sh open a hidden one).
-QUIET=1: the volume is 0 in settings.toml (sound_job.sh): stops at the first sample that is not silent, and fails when the sound device drops any."""
+QUIET=1: the volume is 0 in settings.toml (sound_job.sh): stops at the first sample that is not silent, and fails when the sound device drops any.
+It then leaves memory() out: vmmap stops the game for a moment, and a real device runs dry meanwhile."""
 import subprocess, threading
 from steps import *
 from scene import scene
@@ -31,7 +32,7 @@ def watch():
         if d['miss_total']: bad.append('unknown code')
         last, f1, s1, i1 = now, f, s, i
     print(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (time.time() - t0):.2f} pictures a second, slowest half minute {min(rows):.2f}', flush=True)
-print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); silent(); th = threading.Thread(target=watch); memory('start'); T0 = time.time(); th.start(); races = 0
+print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); silent(); th = threading.Thread(target=watch); QUIET or memory('start'); T0 = time.time(); th.start(); races = 0
 try:
     reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS')
     while time.time() - T0 < MIN * 60:
@@ -42,6 +43,6 @@ try:
         left = MIN * 60 - (time.time() - T0)
         t = pilot.drive(lambda: pilot.laps()[0] >= 3 or time.time() - T0 > MIN * 60, limit=480); say('race', races + 1, 'laps', pilot.laps(), 'after', t); shot(f'race-{races + 1}'); races += t is not None and pilot.laps()[0] >= 3
         if time.time() - T0 < MIN * 60: frames(700); pilot.pages(1); frames(300)
-finally: stop.set(); th.join(); memory('end')
+finally: stop.set(); th.join(); QUIET or memory('end')
 print(races, 'races driven to their end'); report()
 sys.exit('FAILED: ' + '; '.join(bad[:10]) if bad else 0)

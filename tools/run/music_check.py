@@ -34,6 +34,7 @@ near = 16 * max(range(len(a) - len(b)), key=lambda k: dots(a, b, len(b), 1, k) /
 at = max(range(max(0, near - 40), near + 40), key=lambda k: dots(disc[0], mid[0], 40000, 1, k)); same = tuple(c[at:at + Z - A] for c in disc)
 like = sum(x * y for p, q in zip(same, mid) for x, y in zip(p, q)) / math.sqrt(sum(x * x for p in same for x in p) * sum(x * x for p in mid for x in p))
 print(f'music: on the disc {db(*same):.2f} dB, received by the game {db(*mid):.2f} dB, likeness {like:.4f}')
-g = s['spu']; pred = [[max(-32768, min(32767, (v + m * g['cd_' + c] / 32768) * g['main_' + c] / 32768)) for v, m in zip(tap(3)[k], cd[k])] for k, c in enumerate('lr')]; o, host = tap(0), tap(2)
+g = s['spu']      # main_l and main_r are shown as half of their value (spu_debug_info); the sum is cut to 16 bits before the main volume (psx-spx)
+pred = [[max(-32768, min(32767, v + m * g['cd_' + c] / 32768)) * g['main_' + c] / 16384 for v, m in zip(tap(3)[k], cd[k])] for k, c in enumerate('lr')]; o, host = tap(0), tap(2)
 print(f"volumes main {g['main_l']} {g['main_r']} music {g['cd_l']} {g['cd_r']}; voices + music x volumes {db(*pred):.2f} dB, the chip's output {db(*o):.2f} dB, to the speakers {db(*host):.2f} dB")
 sys.exit(0 if like > .95 and abs(db(*same) - db(*mid)) < .5 and abs(db(*pred) - db(*o)) < 1 and abs(db(*o) - db(*host)) < 1 else 'FAILED: more than 1 dB apart, or not the same music')

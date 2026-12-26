@@ -40,7 +40,8 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | **Memory card** | One save for both discs, as on the console. Saved in Gran Turismo Mode, then loaded after a new start: the car, the credits and the day came back. Arcade Mode's own save and moving a save from one disc to the other are not tested yet |
 | **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |
 | **BIOS** | None to find: the free OpenBIOS is built in |
-| **Speed and sound** | Not measured yet |
+| **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
+| **Windows and Linux** | The kits are built. The Windows program starts on a clean Windows, without a disc. The game was not played there yet |
 
 ## Play in four steps
 
