@@ -8,11 +8,12 @@ contains no game data. The two passes are explained in dualpass.py; pass 2 (--ai
 
 Files read by psxrecomp: Hashes.ini + gt2-texture-replacements/TTTTTTTT-*.png, T = CRC-32 of the picture that the game uploads.
   T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette).
-  T-index.png     red = palette index: one picture follows every palette. For pictures that the disc gives without a palette. Pass 1 only."""
+  T-index.png     red = palette index: one picture follows every palette. For the cars (up to 30 colours each), and for pictures that the disc gives
+                  without a palette: these are pass 1 only."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dualpass as d, gt2_survey as s, gt2_vol as g
-VERSION = 1      # raise it when the pictures change: the launcher then makes the pack again
+import dualpass as d, gt2_cars as cars, gt2_survey as s, gt2_vol as g
+VERSION = 2      # raise it when the pictures change: the launcher then makes the pack again
 SQUARE = 256     # a larger picture is cut in squares, each with what lies around it: the AI's page holds 488 at most
 APART = tuple(1 + (n * 7 & 31 | (n * 13 + 5 & 31) << 5 | (n * 19 + 11 & 31) << 10) % 32767 for n in range(256))   # no palette known: colours that never look alike
 
@@ -96,8 +97,23 @@ def strips(pack, b, w, tall, columns, mode):
         data = b''.join(b[(k * columns + c) * size:(k * columns + c + 1) * size] for k in range(n))
         for k in range(n): pack.whole(w, n * tall, data, mode, None, top=k * tall, tall=tall)
 
+def bodies(pack, disc, only, say):
+    """the skins of the cars, one picture each for all their colours; what two skins share is drawn once"""
+    W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
+    bases, skins = cars.skins(disc, names, lambda i, n: say(.06 + .05 * i / n, 'Reading the cars')); first = len(pack.arts); pack.arts += [d.Art(W, H, px, pal, follow=16) for px, pal in bases]
+    for data, k, diff, px, pal in skins:
+        put = {(0, 0, W, H): first + k}
+        for x, y, w, h in diff:
+            box = x, y, w, h, px, pal; cut = lambda x, y, w, h: px[y * W + x:y * W + x + w]
+            near = [[[pal[px[r * W + x - 1 - q]] for r in range(y, y + h)] for q in R] if x else None, [[pal[px[r * W + x + w + q]] for r in range(y, y + h)] for q in R] if x + w < W else None,
+                    [[pal[v] for v in cut(x, y - 1 - q, w, 1)] for q in R] if y else None, [[pal[v] for v in cut(x, y + h + q, w, 1)] for q in R] if y + h < H else None]
+            put[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, b''.join(cut(x, r, w, 1) for r in range(y, y + h)), pal, near, follow=16, flat=False))
+        pack.sheet(W // 4, H, data)['index'] = 0, put
+
 def read(source, only, say):
-    disc = g.Disc(source); pack = Pack(); scenery(pack, disc, only and only.split(',')); left = 0
+    disc = g.Disc(source); pack = Pack(); left = 0
+    if not only or not only.startswith('cars:'): scenery(pack, disc, only and only.split(','))
+    if not only or only.startswith('cars:'): bodies(pack, disc, only and only[5:].split(','), say)
     if not only:
         for n in sorted(disc.files):
             if n.startswith(('arcade/', 'carlogo/', 'carwheel/', 'crsmap/')) or n == 'crstim.arc':
@@ -109,4 +125,4 @@ def read(source, only, say):
     return pack.arts, pack.sheets
 
 if __name__ == '__main__':
-    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--courses', 'only these courses and the skies, for a test: tahiti_t,parma')))
+    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--courses', 'only these courses and the skies, for a test: tahiti_t,parma; or only these cars: cars:ccrcn,t002n')))
