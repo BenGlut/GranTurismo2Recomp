@@ -85,6 +85,10 @@ state = "Races on three courses, two laps of a rally course and a race for two p
 area = "Gran Turismo Mode"
 state = "A car bought, licence test B-1, a Sunday Cup race, saved and loaded again, by a script, on an Apple M4"
 
+[[status]]
+area = "Languages"
+state = "English played; French, German, Spanish and Italian: menus seen up to the choice of the car, by a script, on an Apple M4"
+
 [[known_issues]]
 text = "No person has played it yet: only test scripts."
 

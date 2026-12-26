@@ -133,7 +133,7 @@ Longer, on the player's program with engine edd0ae72 (Mac mini, seven races of t
 
 One race on each, so differences this small say nothing yet: the second round is to come.
 
-## What was driven by script after 0.1.0 (disc 1, Mac mini, macOS, 2026-12-26)
+## What was driven by script after 0.1.0 (both discs, Mac mini, macOS, 2026-12-26)
 
 | Case (`tools/run/cover.sh`) | Result | Code that nobody translated | Interpreter |
 |---|---|---|---|
@@ -143,10 +143,11 @@ One race on each, so differences this small say nothing yet: the second round is
 | `road:3` High Speed Ring | two laps to the finish, results, back to the menu | 0 | 318 |
 | `road:4` | the list has three courses at the start and begins again: Tahiti Road, to the finish | not counted | 396 |
 | `lang:2` French, `lang:3` Italian, `lang:4` German, `lang:5` Spanish | title, options and menus right up to the choice of the car | 0 | 85 to 88 |
+| disc 2 (`tools/run/gt1.py`, then `gt1.py load`) | a used car bought, licence test B-1 passed at the first try, a Sunday Cup race on Tahiti Road to its results (6th, 3,677 credits), saved; after a new start the credits, the day and the car are back | 0 | 616,192, then 49 |
 
 The German level menu says "Nornal": it is one picture of the whole word, so most likely the disc's own; not compared with a console.
 
-"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). `road:2`, `road:3`, `two:1` and `lang:3` to `lang:5` were played again on edd0ae72, with the true count. No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
+"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). `road:2`, `road:3`, `two:1` and `lang:3` to `lang:5` were played again on edd0ae72, with the true count, and disc 2 was played on it. No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
 
 ## 50 pictures a second in races: study, no code yet (disc 1, read in memory during a race on Tahiti Road, 2026-12-26)
 
