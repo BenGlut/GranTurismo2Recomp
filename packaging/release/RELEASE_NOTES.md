@@ -1,7 +1,8 @@
 Gran Turismo 2 Recompiled 0.1.1: a correction of the memory, for the two European discs, Arcade Mode (SCES-02380) and Gran Turismo Mode (SCES-12380).
 
 **What changes:** the memory no longer grows race after race. In the same test, at the console's resolution, 0.1.0 went from 503 MB in the menu to 705 MB
-after three races; 0.1.1 stays between 194 and 198 MB over seven races.
+after three races; 0.1.1 stays between 194 and 198 MB over seven races. The macOS kit, at its own setting of four times the resolution, took 335 MB after four
+races on three courses, and 391 MB at the highest moment.
 
 **Install:** one kit serves both discs. Unpack it, start the program of your disc, choose your own `.cue` in the setup window, then "Generate &
 rebuild": about 2 minutes on an M4 Mac. Do the same with the other program for the other disc; one disc is enough to play its own mode. No game data

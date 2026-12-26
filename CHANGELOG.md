@@ -8,6 +8,7 @@ Corrections, and more of the Arcade disc played. By test scripts on an Apple M4,
 
 - The memory no longer grows race after race. In the same test, at the console's resolution, 0.1.0 went from 503 MB in the menu to 705 MB after three
   races; this version stays between 194 and 198 MB over seven. 0.1.0 kept the engine's test histories, which filled up little by little.
+  The macOS kit, at its own setting of four times the resolution: 310 MB in the menu, 335 MB after four races on three courses, 391 MB at the highest.
 - Two more courses driven to the finish, Midfield Raceway and High Speed Ring; two laps of a rally course, Tahiti Dirt Route 3; a race for two players
   on a split screen, to its result.
 - French, Italian, German and Spanish: title, options and menus seen up to the choice of the car.
