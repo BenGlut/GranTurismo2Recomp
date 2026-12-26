@@ -9,6 +9,10 @@ import pilot
 MIN = float(sys.argv[1]); PORT = 4376; bad = []; rows = []; stop = threading.Event()
 pid = subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]
 def sound(): a = call('audio_stats'); return a['underruns'] + a['out']['underruns'], a['out']['overflow_drops'], a['taps'][0]['audible']
+def memory(name):
+    """What macOS counts, by kind; it stops the game for a moment, so never inside the measure."""
+    v = subprocess.run(['vmmap', '-summary', pid], capture_output=True, text=True).stdout; open(f'{W}/logs/memory-{name}.txt', 'w').write(v)
+    print(f'memory, {name}:', *[' '.join(l.split()) for l in v.splitlines() if l.startswith(('Physical footprint', 'MALLOC_', 'IOKit', 'IOAccelerator', '__DATA ', 'TOTAL '))], sep='\n   ', flush=True)
 def watch():
     t0 = last = time.time(); f0 = f1 = frame(); s1 = sound(); i1 = call('dirty_ram_stats').get('insns_run', 0)
     while not stop.wait(max(0.1, last + 30 - time.time())):
@@ -21,7 +25,7 @@ def watch():
         if d['miss_total']: bad.append('unknown code')
         last, f1, s1, i1 = now, f, s, i
     print(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (time.time() - t0):.2f} pictures a second, slowest half minute {min(rows):.2f}', flush=True)
-print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); th = threading.Thread(target=watch); T0 = time.time(); th.start(); races = 0
+print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); th = threading.Thread(target=watch); memory('start'); T0 = time.time(); th.start(); races = 0
 try:
     reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS')
     while time.time() - T0 < MIN * 60:
@@ -31,7 +35,7 @@ try:
             if k > 400: fail('the cars never started')
         left = MIN * 60 - (time.time() - T0)
         t = pilot.drive(lambda: pilot.laps()[0] >= 3 or time.time() - T0 > MIN * 60, limit=480); say('race', races + 1, 'laps', pilot.laps(), 'after', t); shot(f'race-{races + 1}'); races += t is not None and pilot.laps()[0] >= 3
-        if time.time() - T0 < MIN * 60: frames(500); pilot.pages(1); frames(300)
-finally: stop.set(); th.join()
+        if time.time() - T0 < MIN * 60: frames(700); pilot.pages(1); frames(300)
+finally: stop.set(); th.join(); memory('end')
 print(races, 'races driven to their end'); report()
 sys.exit('FAILED: ' + '; '.join(bad[:10]) if bad else 0)

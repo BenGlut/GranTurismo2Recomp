@@ -21,6 +21,6 @@ def see(t, d):
 t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=float(sys.argv[1] if len(sys.argv) > 1 else 420), see=see)
 say('laps', pilot.laps(), 'after', t)
 if t is None: fail('the race did not end')
-for k in range(4): frames(100); shot('end')
+for k in range(7): frames(100); shot('end')
 pilot.pages(3); reach('menu again', lambda: scene() != 'race', keys='CROSS', limit=30)
 shot('after'); report()
