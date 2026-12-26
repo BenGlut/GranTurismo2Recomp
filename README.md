@@ -27,7 +27,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 
 | | |
 |---|---|
-| **Arcade Mode** (disc 1) | Title, menus and one whole race: two laps of Tahiti Road against five cars, then its results and its replay. The other courses, rally and two players are not tested yet |
+| **Arcade Mode** (disc 1) | Title, menus and whole races, one after the other for 30 minutes: two laps of Tahiti Road against five cars, the results, the replay, and back to the menu. The other courses, rally and two players are not tested yet |
 | **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, licence test B-1 passed, a Sunday Cup race driven to its results and its prize. The other races, tests and tuning are not tested yet |
 | **Memory card** | One save for both discs, as on the console. Saved in Gran Turismo Mode, then loaded after a new start: the car, the credits and the day came back. Arcade Mode's own save and moving a save from one disc to the other are not tested yet |
 | **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |

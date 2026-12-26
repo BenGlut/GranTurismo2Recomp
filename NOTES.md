@@ -56,6 +56,11 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   0xD000 (the BIOS in memory) and 0x86000 are not in the recipes. The runtime compiles them meanwhile and keeps them in `build-release/cache`: the next
   start interpreted 79 up to the map of disc 2.
 
+- After an Arcade race: Results (wait for the whole list), replay (START: Continue / Exit), RESULTS, then Replay / Try Again / Save Replay / Exit.
+- 30 minutes of races (`tools/run/soak.py`, five races to their end, Mac mini M4, test sound device, other jobs running beside it): 49.73 pictures a second for
+  49.75 wanted, one slow half minute (48.56, 4 sound gaps) while three games and two builds ran on that computer, no unknown code. Memory 541 MB after 30 s, 565 MB
+  at the end. An earlier 13 minutes had no slow half minute and no gap. Not measured on a computer that does nothing else.
+
 ## Gran Turismo Mode (disc 2, seen in the running game, Mac mini, 2026-12-26)
 
 - The cars, their places and their laps are at the same addresses as on disc 1. The menus of a licence test and of a single race belong to the race's
