@@ -64,6 +64,10 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   1.0000), and the chip's output within 0.1 dB of voices + music at the game's own volumes. Not compared with a recording of a console.
 - 0.1.0's kit on a MacBook with an M1, the computer's real sound device at volume 0, 10 minutes of races: 49.75 pictures a second, 49.72 in the slowest part, no sound gap, nothing dropped. Music against the disc: -22.71 dB
   on both sides, likeness 1.0000, within 0.14 dB.
+- **0.1.1's macOS kit, made by GitHub from e80e322** (run 51994613523, 62 MB, audit OK, zip 832cf574...), set up by clicks on the Mac mini, a busy computer: 106 s for disc 1, 86 s for disc 2 added to it,
+  2.1 GB with both. Disc 1 then played four races of two laps in one session at the kit's own setting (4x): Tahiti Road, Midfield Raceway twice, High Speed Ring. Memory as macOS counts it: 309.7 MB in the
+  menu, then 307.8, 334.9, 337.2 and 334.6 MB after each race; the highest moment 390.6 MB. No unknown code, no sound gap (silent test device), 621,948 instructions interpreted in 28 minutes. 0.1.0's kit went from 643
+  to 861 MB in 30 minutes on one course. Disc 2 of this kit was set up and its window opened, not played: its way (car, licence, race, save, load) was played on the same engine and configuration, built on the Mac mini.
 
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 
@@ -133,7 +137,7 @@ Longer, on the player's program with engine edd0ae72 (Mac mini, seven races of t
 
 One race on each, so differences this small say nothing yet: the second round is to come.
 
-## What was driven by script after 0.1.0 (disc 1, Mac mini, macOS, 2026-12-26)
+## What was driven by script after 0.1.0 (both discs, Mac mini, macOS, 2026-12-26)
 
 | Case (`tools/run/cover.sh`) | Result | Code that nobody translated | Interpreter |
 |---|---|---|---|
@@ -143,10 +147,11 @@ One race on each, so differences this small say nothing yet: the second round is
 | `road:3` High Speed Ring | two laps to the finish, results, back to the menu | 0 | 318 |
 | `road:4` | the list has three courses at the start and begins again: Tahiti Road, to the finish | not counted | 396 |
 | `lang:2` French, `lang:3` Italian, `lang:4` German, `lang:5` Spanish | title, options and menus right up to the choice of the car | 0 | 85 to 88 |
+| disc 2 (`tools/run/gt1.py`, then `gt1.py load`) | a used car bought, licence test B-1 passed at the first try, a Sunday Cup race on Tahiti Road to its results (6th, 3,677 credits), saved; after a new start the credits, the day and the car are back | 0 | 616,192, then 49 |
 
 The German level menu says "Nornal": it is one picture of the whole word, so most likely the disc's own; not compared with a console.
 
-"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). `road:2`, `road:3`, `two:1` and `lang:3` to `lang:5` were played again on edd0ae72, with the true count. No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
+"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). `road:2`, `road:3`, `two:1` and `lang:3` to `lang:5` were played again on edd0ae72, with the true count, and disc 2 was played on it. No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
 
 ## 50 pictures a second in races: study, no code yet (disc 1, read in memory during a race on Tahiti Road, 2026-12-26)
 
