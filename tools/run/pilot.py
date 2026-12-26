@@ -5,6 +5,7 @@ Race part of the code (scene.py): six cars of 0xB40 bytes at 0x800A9530, the pla
 import math, os, struct, time
 from steps import call, ram, put, frame, say, W
 CARS, SIZE, N = 0x800A9530, 0xB40, 6
+BRAKE = 6.0                                 # metres a second lost each second when it slows down
 SIDE = 'LEFT', 'RIGHT'                      # RIGHT makes the angle atan2(forward z, forward x) grow: seen in the first races
 def cars():
     d = ram(CARS, SIZE * N); out = []
@@ -16,6 +17,9 @@ def placed():
     """The player's car stands on the course. On the grid of Tahiti Road its x is almost 0: both numbers count."""
     x, z = cars()[0][0][:2]; return abs(x) + abs(z) > 1
 def laps(): return [struct.unpack_from('<H', d, k * SIZE + 0x7BC)[0] for d in [ram(CARS, SIZE * N)] for k in range(N)]
+def way_speed(w, t):
+    """The speed now of the car that left the way w."""
+    o = next((q for q in reversed(w) if t - q[2] >= 0.3), w[0]); return math.dist(o[:2], w[-1][:2]) / max(t - o[2], 0.1)
 def advance(to):
     """Wait for this picture of the game. film.py puts its own in place, which makes the pictures one by one."""
     while (f := frame()) < to: time.sleep(0.002)
@@ -23,7 +27,7 @@ def advance(to):
 def drive(over, limit=420, see=None, every=10, look=2, near=10):
     """Drive until over() says yes. `see(seconds, bytes of the cars)` is called every `every` seconds. Returns the seconds driven, or None.
     Time is counted in pictures of the game (50 a second), one look every `look` pictures, speeds over `near` pictures: the cars move at 25 a second."""
-    way = [[] for _ in range(N)]; f0 = last = frame(); seen = n = at = 0; mine = []; lead = None; sign = 1; stuck = back = hits = 0
+    way = [[] for _ in range(N)]; f0 = last = frame(); seen = n = at = 0; mine = []; peak = [0] * N; lead = None; sign = 1; stuck = back = hits = 0
     while True:
         f = last = advance(last + look); t = (f - f0) / 50; c, d = cars(); n += 1
         if t > limit: put(1); return None
@@ -31,7 +35,10 @@ def drive(over, limit=420, see=None, every=10, look=2, near=10):
             w = way[k]
             if not w or math.dist(w[-1][:2], c[k][:2]) > 1:
                 o = next((q for q in reversed(w[-12:]) if t - q[2] >= near / 50), None)
-                s = math.dist(o[:2], c[k][:2]) / (t - o[2]) if o and w[0][2] + 12 < t else 99  # 99: the standing start says nothing about speed
+                s = math.dist(o[:2], c[k][:2]) / (t - o[2]) if o else 0
+                if peak[k] is not None:                                                     # until it slows for the first time, its speed is only that of a standing start
+                    if s < 0.93 * peak[k] and peak[k] > 8: peak[k] = None
+                    else: peak[k] = max(peak[k], s); s = 1.3 * s + 8
                 w.append((c[k][0], c[k][1], t, s))
         x, z, fx, fz = c[0]; mine = [q for q in mine if t - q[2] <= 0.5] + [(x, z, t, math.atan2(fz, fx))]
         o = next((q for q in reversed(mine) if t - q[2] >= near / 50), mine[0]); dt = max(t - o[2], 0.02)
@@ -49,9 +56,8 @@ def drive(over, limit=420, see=None, every=10, look=2, near=10):
         far = 6 + 0.45 * v; i = at                                                          # look further when faster
         while i < len(w) - 1 and math.dist(w[i][:2], (x, z)) < far: i += 1
         gx, gz = w[i][0] - x, w[i][1] - z; e = math.atan2(fx * gz - fz * gx, fx * gx + fz * gz)
-        j = i
-        while j < len(w) - 1 and math.dist(w[j][:2], (x, z)) < 6 + 1.3 * v: j += 1
-        want = 0.93 * min(q[3] for q in w[at:j + 1]) if j < len(w) - 1 else max(5, w[-1][3] * 0.8)
+        want = min(math.sqrt((0.95 * w[j][3]) ** 2 + 2 * BRAKE * max(0, j - at - 0.2 * v)) for j in range(at, min(len(w), at + 200)))      # a point is about a metre
+        if len(w) - at < 200: want = max(5, min(want, math.sqrt(way_speed(w, t) ** 2 + 2 * BRAKE * max(0, len(w) - at - 12))))              # not into its back
         if t < back: put(1, 'TRIANGLE+' + SIDE[e * (sign or 1) < 0]); stuck = t; continue
         if v > 2: stuck = t
         if t - stuck > 3: hits = hits + 1 if t - back < 15 else 1; back = t + 1 + hits; at = min(range(len(w)), key=lambda i: math.dist(w[i][:2], (x, z))); say('stuck, goes back'); continue

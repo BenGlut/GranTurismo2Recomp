@@ -67,4 +67,5 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - The Sunday Cup's race was driven to its end by the script (Tahiti Road, two laps, 6th in 6:57.702 after a late start): 200 credits won, 3,477 -> 3,677.
   After it: Results, replay (START: Continue / Exit), RESULTS, BONUS (Save / Next), CHAMPIONSHIP (Replay / Save Replay / Continue).
 - Save and load are in the menu under the title (Start Game, Replay Theatre, Options, Save Game, Load Game, Data Transfer), not on the map.
-- `tools/run/gt1.py` plays all of it.
+- `tools/run/gt1.py` plays all of it. Its whole run: B-1, 6th in the Sunday Cup (6:17.883), saved with 3,677 credits; after a new start of the program, Load Game gave
+  back the 3,677 credits, day 3 and the RX-7 in the garage. No unknown code.
