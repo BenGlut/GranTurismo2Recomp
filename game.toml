@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Gran Turismo 2"
+id = "SCES-02380"
+players = 2
+exe = "disc/SCES_023.80"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x8005D640"
+text_size = "0x00099000"
+stack_base = "0x00000000"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).bin"
+cue_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).cue"
+boot_exe = "SCES_023.80"
+known_sizes = [667965648]
+known_md5 = [
+  "fb8bb09bd8d8bb1eaf517ee8587305c1",
+]
+known_sha1 = [
+  "a04cec5a45c4b3e4667e08df895f0018b83cb2d2",
+]
+known_crc32 = [
+  "e894a117",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Gran Turismo 2 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "7cb1c6d72113d3bead293f3dc3fa3109180307ef4323ba96d774faa9c0f74aab"

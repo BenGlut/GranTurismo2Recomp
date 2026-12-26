@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Gran Turismo 2",
+    "id": "SCES-02380",
+    "boot_exe": "SCES_023.80"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "1999",
+    "region": "Europe",
+    "players": 2
+  },
+  "rom_identity": {
+    "cue_name": "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).cue",
+    "bin_name": "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 667965648,
+      "md5": "fb8bb09bd8d8bb1eaf517ee8587305c1",
+      "sha1": "a04cec5a45c4b3e4667e08df895f0018b83cb2d2",
+      "crc32": "e894a117"
+    },
+    "disc_fp": "7cb1c6d72113d3bead293f3dc3fa3109180307ef4323ba96d774faa9c0f74aab"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x8005D640",
+    "text_size": "0x00099000",
+    "stack_base": "0x00000000"
+  },
+  "seeds": {
+    "count": 668,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
