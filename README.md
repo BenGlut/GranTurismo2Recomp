@@ -109,7 +109,9 @@ The buttons of the original pad, on the keyboard:
 | Square | `Z` | Brake |
 | Triangle | `A` | Reverse; go back in the menus |
 | Circle | `S` | |
-| L1, R1, L2, R2 | `Q`, `W`, `E`, `R` | |
+| R1 | `W` | Change the view: from the driver's seat, or behind the car |
+| L1 | `Q` | Look behind |
+| L2, R2 | `E`, `R` | |
 | Start | `Enter` | Pause |
 
 Every key can be changed in the launcher's **Controller** page.

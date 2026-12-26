@@ -47,6 +47,7 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - Six cars of 0xB40 bytes at 0x800A9530, the player first. In a car: 0x7BC = lap (0 before the line; opponents reach 2 and 3 at each passage),
   0x9D8, 0x9DC, 0x9E0 = place in 1/65536, 0x9C4 = turn matrix (nine signed halves, 4096 = 1; forward = minus the third column).
 - The race clock runs at real speed at 50 pictures a second: 65.55 s of game for 3277 VBlanks.
+- In a race: CROSS throttle, SQUARE brake, TRIANGLE reverse, R1 changes the view (driver or behind the car), L1 looks behind; CIRCLE, SELECT, L2, R2 showed nothing.
 - `tools/run/pilot.py` drives with the pad only, on the line of an opponent; `tools/run/race1.py` goes from the start to the end of an Arcade race.
 - The opening film uses two buffers, at x 0 and x 480 (320x256, 24-bit). The game sends the language screen's texture (176x480 at x 384) before it
   leaves 24-bit: psxrecomp took it for a film picture and dropped it. Corrected in the framework, seen right with OpenGL.

@@ -2,7 +2,7 @@
 """film.py <folder> [pictures] [view]: disc 1, the start of the Arcade race of race1.py: every guest picture at native size (f0000.png and up), the game's own
 sound of the same moment (sound.wav), stills, take.txt. Start it through run.sh with PSX_X_DEBUG_PAUSE=1. The game is held on the grid, then goes on picture
 by picture with pilot.py at the wheel; its buttons are noted and played again from the same save state, at a stretch, for the sound.
-view = how many times SELECT is pressed right after the start (another camera)."""
+view = how many times R1 is pressed right after the start (another camera)."""
 import math, struct, wave
 from steps import *
 from scene import scene
@@ -50,7 +50,7 @@ go = frame() - f0; say('the cars start', go, 'pictures after the save state'); s
 before = max(go - 75, 1); held = ''
 for _ in range(before): one()
 native(f'{STILLS}/grid.png'); film = []
-while len(film) < 82 + 20 * VIEW: j = len(film) - 82; held = 'CROSS+SELECT' if j >= 0 and j % 20 < 6 else 'CROSS'; one()      # the game takes no button before the start
+while len(film) < 82 + 20 * VIEW: j = len(film) - 82; held = 'CROSS+R1' if j >= 0 and j % 20 < 6 else 'CROSS'; one()      # the game takes no button before the start
 pilot.drive(lambda: len(film) >= COUNT, limit=COUNT); n = len(film); keys = list(log); end = places(); f1 = frame(); film = None
 say(n, 'pictures, guest frames', base + before + 1, 'to', f1, 'laps', pilot.laps())
 if f1 - base != len(keys): fail('pictures and guest frames differ')
@@ -66,7 +66,7 @@ w = wave.open(f'{OUT}/sound.wav'); d = struct.unpack(f'<{w.getnframes() * 2}h', 
 peaks = [max(map(abs, d[k:k + 176400])) for k in range(0, len(d) - 1000, 176400)]
 print(f'sound {sec:.3f} s for {n / 50:.3f} s of pictures at 50, so {n / sec:.2f} pictures a second; loudest value every 2 s: {peaks}', flush=True)
 open(f'{OUT}/take.txt', 'w').write(f'''game: Gran Turismo 2, disc 1 (Arcade Mode), Tahiti Road, Corvette Coupe '96, Easy; start of the race
-options: the game's own, original textures, 4:3, native resolution; camera: SELECT pressed {VIEW} times from picture 82
+options: the game's own, original textures, 4:3, native resolution; camera: R1 pressed {VIEW} times from picture 82
 pictures: {n}, one per guest frame, f0000.png to f{n - 1:04d}.png, {n / sec:.2f} a second
 sound: sound.wav, {w.getnframes()} samples at {w.getframerate()}, {sec:.3f} s, samples {a} to {b} of the game's own output, {"the same buttons played again at a stretch from the same save state" if same else "NOT THE SAME PLAY AS THE PICTURES"}
 heard and seen: the cars start at picture {go - before}
