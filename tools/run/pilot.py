@@ -1,7 +1,7 @@
 """pilot.py: drives the player's car with the pad only, for the routes that must finish a race. Nothing is written in the game's memory.
 It reads where the cars are, keeps the way and the speed of each opponent, and follows the way of one that is ahead.
 Race part of the code (scene.py): six cars of 0xB40 bytes at 0x800A9530, the player first; in a car: 0x9D8, 0x9DC, 0x9E0 = place (x, height, z),
-0x9C4 = its turn matrix, nine signed halves of 4096; forward = minus the third column. Read in the running game, disc 1."""
+0x9C4 = its turn matrix, nine signed halves of 4096; forward = minus the third column; 0x7BC = its lap (0 before the line, 3 once a race of two laps is done). Read in the running game, disc 1."""
 import math, os, struct, time
 from steps import call, ram, put, frame, say, W
 CARS, SIZE, N = 0x800A9530, 0xB40, 6
@@ -12,9 +12,10 @@ def cars():
         o = k * SIZE; x, y, z = struct.unpack_from('<iii', d, o + 0x9D8); m = struct.unpack_from('<9h', d, o + 0x9C4)
         out.append((x / 65536, z / 65536, -m[2] / 4096, -m[8] / 4096))                      # x, z, forward x, forward z
     return out, d
+def laps(): return [struct.unpack_from('<H', d, k * SIZE + 0x7BC)[0] for d in [ram(CARS, SIZE * N)] for k in range(N)]
 def drive(over, limit=420, see=None, every=10):
     """Drive until over() says yes. `see(seconds, bytes of the cars)` is called every `every` seconds. Returns the seconds driven, or None."""
-    way = [[] for _ in range(N)]; t0 = time.time(); seen = 0; old = None; v = 0.0; at = 0; lead = None; sign = 0; tries = []; stuck = back = t0; n = 0
+    way = [[] for _ in range(N)]; t0 = time.time(); seen = 0; old = None; v = 0.0; at = 0; lead = None; sign = 0; tries = []; stuck = back = 0; n = 0
     while time.time() - t0 < limit:
         c, d = cars(); t = time.time() - t0; n += 1
         for k in range(1, N):
@@ -29,7 +30,7 @@ def drive(over, limit=420, see=None, every=10):
         if t - seen > every:
             seen = t
             if see: see(t, d)
-            if over(): put(1); return t
+        if n % 10 == 0 and over(): put(1); return t
         if lead is None:
             put(1, 'CROSS')
             if min(len(w) for w in way[1:]) > 25: lead = min(range(1, N), key=lambda k: math.dist(way[k][0][:2], (x, z))); say('follows car', lead)
@@ -51,8 +52,8 @@ def drive(over, limit=420, see=None, every=10):
             if len(tries) > 12: sign = 1 if sum(tries) > 0 else -1; say('RIGHT turns', sign, round(sum(tries), 3))
             continue
         keys = []
-        if v < want * 1.02: keys.append('CROSS')
-        elif v > want * 1.12 + 2: keys.append('SQUARE')
+        if v < want * 0.96: keys.append('CROSS')
+        elif v > want * 1.05 + 1: keys.append('SQUARE')
         if abs(e) > 0.14 or abs(e) > 0.03 and n % 2: keys.append(SIDE[e * sign > 0])
         put(1, '+'.join(keys))
         if n % 100 == 0: say(f'speed {v:.1f} wanted {want:.1f} angle {e:+.2f} off {math.dist(w[at][:2], (x, z)):.1f} way {at}/{len(w)}')

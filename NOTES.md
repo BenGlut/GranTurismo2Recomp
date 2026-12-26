@@ -41,3 +41,11 @@ tools/heavy_lock.sh gt2-gen tools/run/generate.sh          # DISC=2 before a com
 tools/heavy_lock.sh gt2-build tools/run/build.sh
 tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
+
+- Six cars of 0xB40 bytes at 0x800A9530, the player first. In a car: 0x7BC = lap (0 before the line; opponents reach 2 and 3 at each passage),
+  0x9D8, 0x9DC, 0x9E0 = place in 1/65536, 0x9C4 = turn matrix (nine signed halves, 4096 = 1; forward = minus the third column).
+- The race clock runs at real speed at 50 pictures a second: 65.55 s of game for 3277 VBlanks.
+- `tools/run/pilot.py` drives with the pad only, on the line of an opponent; `tools/run/race1.py` goes from the start to the end of an Arcade race.
+- Open fault: the language screen (first start) has wide flat areas of wrong colour and lacks some words; the title, menus and races are right.
