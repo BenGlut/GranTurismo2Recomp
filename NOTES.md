@@ -113,7 +113,7 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 Not a leak: with the histories, the memory asked for stays level (744.2 to 745.4 MB) while the game's fixed tables, reserved at the start (579 MB more than without), are written little by little: `__DATA` goes from
 111 to 236 MB, the large blocks from 248 to 305. macOS counts a page when it is first written. The growth stops at the latest when the tables are full; no run was long enough to see that. Players' programs now leave these tables out.
 
-Longer, on the player's program with engine edd0ae72 (Mac mini, seven races of three laps one after the other, 44 minutes; ten were planned, the queue of that computer stops a job after 45 minutes):
+Longer, on the player's program with engine edd0ae72 (Mac mini, seven races of three laps one after the other, 44 minutes):
 
 | What macOS counts, MB | menu | race 1 | race 2 | race 3 | race 4 | race 5 | race 6 | race 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -122,6 +122,16 @@ Longer, on the player's program with engine edd0ae72 (Mac mini, seven races of t
 | number of blocks held | 40,544 | 44,849 | 44,669 | 44,663 | 44,854 | 44,854 | 44,855 | 44,854 |
 
 1.5 MB more from race 1 to race 7, with nothing more held: the same number of blocks from race 4 on. What still grows, 0.1 MB a race, is large blocks (`MALLOC_LARGE`, 0.1 to 0.8 MB) written for the first time. No leak seen.
+
+## Speed: 0.1.0 and the engine of 0.1.1 (this Mac, disc 1, one race on Tahiti Road each, `tools/run/cost.py`, alone on the computer, first round)
+
+| Program | Time of the processor for a picture | Worst 5 seconds | Pictures a second | Sound gaps |
+|---|---|---|---|---|
+| 0.1.0 | 5.86 ms | 6.74 ms | 49.75 | 1 |
+| engine edd0ae72 | 5.90 ms | 6.81 ms | 49.75 | 0 |
+| engine edd0ae72, four times the resolution | 5.71 ms | 7.36 ms | 49.75 | 0 |
+
+One race on each, so differences this small say nothing yet: the second round is to come.
 
 ## What was driven by script after 0.1.0 (disc 1, Mac mini, macOS, 2026-12-26)
 
