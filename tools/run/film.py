@@ -2,12 +2,15 @@
 """film.py <folder> [pictures] [view]: disc 1, the start of the Arcade race of race1.py: every guest picture at native size (f0000.png and up), the game's own
 sound of the same moment (sound.wav), stills, take.txt. Start it through run.sh with PSX_X_DEBUG_PAUSE=1. The game is held on the grid, then goes on picture
 by picture with pilot.py at the wheel; its buttons are noted and played again from the same save state, at a stretch, for the sound.
-view = how many times R1 is pressed right after the start (another camera)."""
-import math, struct, wave
+view = how many times R1 is pressed right after the start (another camera).
+The buttons are kept in inputs.json. With IR=4x in front of run.sh, film.py <folder> of=<take>: the same buttons from the save state that take left (same program,
+same saves-test folder), the same numbers, at 4x; it fails when the cars do not end at the same places."""
+import json, math, struct, wave
+from concurrent.futures import ThreadPoolExecutor
 from steps import *
 from scene import scene
 import pilot
-OUT = os.path.abspath(sys.argv[1]); COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 1500; VIEW = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+OUT = os.path.abspath(sys.argv[1]); OF = next((a[3:] for a in sys.argv[2:] if a.startswith('of=')), ''); COUNT = int(sys.argv[2]) if len(sys.argv) > 2 and not OF else 1500; VIEW = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 STILLS = f'{OUT}/stills'; os.makedirs(STILLS, exist_ok=True); held = ''; log = []; film = None
 def ok(r):
     if not r.get('ok'): fail(r)
@@ -18,7 +21,12 @@ def bits(keys):
     return hex(b)
 def step(n, keys):
     while n > 0: k = min(n, 250); ok(call('step', frames=k, buttons=bits(keys), wait=True)); n -= k
-def native(path): ok(call('screenshot_file', path=path))
+POOL = ThreadPoolExecutor(3); JOBS = []
+def native(path):
+    ok(call('screenshot_file' if IR == 'native' else 'screenshot_hires', path=path))
+    if IR != 'native':
+        JOBS.append(POOL.submit(small, path))
+        if len(JOBS) > 12: JOBS.pop(0).result()
 def one():
     """One picture of the game with the buttons held now."""
     step(1, held); log.append(held)
@@ -41,6 +49,16 @@ for k in range(12):
     if scene() == 'arcademenu': native(f'{STILLS}/menu-{k + 1}.png')
 reach('race', lambda: scene() == 'race', keys='CROSS', limit=200)
 while not pilot.placed(): frames(5)
+if OF:
+    t = json.load(open(f'{OF}/inputs.json')); keys, before = t['keys'], t['before']; ok(call('pause')); step(50, '')
+    slot('load'); step(100, ''); slot('load')                                             # the first load of a run does not always play the same
+    for i, k in enumerate(keys):
+        step(1, k)
+        if i == before - 1: native(f'{STILLS}/grid.png')
+        if i >= before: native(f'{OUT}/f{i - before:04d}.png')
+    [j.result() for j in JOBS]; end = [list(c) for c in places()]; say(len(keys) - before, 'pictures at', IR, '; end', end[0], 'wanted', t['end'][0]); report()
+    if end != t['end']: fail('not the same play')
+    print('the same play'); sys.exit(0)
 ok(call('pause')); step(50, ''); pilot.put, pilot.advance = hold, advance
 slot('save'); f0 = frame(); first = pilot.cars()[0]                                       # when do the cars start? found once, then the game goes back
 while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 0.3:
@@ -64,6 +82,7 @@ again(0, before); a = tap(); again(before, len(keys))
 b = tap(); same = places() == end; say('played again:', 'the same' if same else 'NOT THE SAME'); r = ok(call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a)))
 w = wave.open(f'{OUT}/sound.wav'); d = struct.unpack(f'<{w.getnframes() * 2}h', w.readframes(w.getnframes())); sec = w.getnframes() / w.getframerate()
 peaks = [max(map(abs, d[k:k + 176400])) for k in range(0, len(d) - 1000, 176400)]
+json.dump(dict(before=before, keys=keys, end=[list(c) for c in end]), open(f'{OUT}/inputs.json', 'w'))
 print(f'sound {sec:.3f} s for {n / 50:.3f} s of pictures at 50, so {n / sec:.2f} pictures a second; loudest value every 2 s: {peaks}', flush=True)
 open(f'{OUT}/take.txt', 'w').write(f'''game: Gran Turismo 2, disc 1 (Arcade Mode), Tahiti Road, Corvette Coupe '96, Easy; start of the race
 options: the game's own, original textures, 4:3, native resolution; camera: R1 pressed {VIEW} times from picture 82

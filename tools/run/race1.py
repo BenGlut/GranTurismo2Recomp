@@ -17,7 +17,7 @@ while not moving():
     if k > 400: fail('the cars never started')
 say('the cars run')
 def see(t, d):
-    open(f'{W}/logs/race/snap-{int(t):04d}.bin', 'wb').write(ram(0x800A8000, 0x10000) + ram(0x801C8000, 0x10000)); picture(f'{OUT}/race-{int(t):04d}.png')
+    open(f'{W}/logs/race/snap-{int(t):04d}.bin', 'wb').write(ram(0x800A8000, 0x10000) + ram(0x801C8000, 0x10000)); picture(f'{OUT}/race-{int(t):04d}.png'); big(f'race-{int(t):04d}')
 t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=float(sys.argv[1] if len(sys.argv) > 1 else 420), see=see)
 say('laps', pilot.laps(), 'after', t)
 if t is None: fail('the race did not end')

@@ -9,6 +9,7 @@ from dbg import call, frames, picture
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = f'{W}/logs/shots'; os.makedirs(OUT, exist_ok=True)
 BIT = dict(SELECT=0, START=3, UP=4, RIGHT=5, DOWN=6, LEFT=7, L2=8, R2=9, L1=10, R1=11, TRIANGLE=12, CIRCLE=13, CROSS=14, SQUARE=15)
+IR = os.environ.get('IR', 'native')                          # run.sh: the internal resolution
 NONE = 0xFFFF; T0 = time.time(); _n = 0
 
 def ram(a, n):
@@ -26,9 +27,26 @@ def shot(name):
     if os.path.exists(p): os.remove(p)
     picture(p); end = time.time() + 30                                                   # the game writes it with its next picture; a loading can hold it
     while time.time() < end:
-        if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
+        if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND':
+            if name != 'look': big(f'{_n:03d}-{name}')
+            return p
         time.sleep(0.02)
     sys.exit(f'FAILED: no picture {p}')
+def small(path):
+    """The debug server writes a PNG without compression: 4 MB at 4x."""
+    d = open(path, 'rb').read(); i, z, head = 8, b'', b''
+    while i < len(d):
+        n, k = struct.unpack('>I4s', d[i:i + 8]); c = d[i + 8:i + 8 + n]; i += 12 + n
+        if k == b'IHDR': head = c
+        elif k == b'IDAT': z += c
+    part = lambda k, c: struct.pack('>I', len(c)) + k + c + struct.pack('>I', zlib.crc32(k + c))
+    with open(path + '.new', 'wb') as f: f.write(d[:8] + part(b'IHDR', head) + part(b'IDAT', zlib.compress(zlib.decompress(z), 4)) + part(b'IEND', b''))
+    os.replace(path + '.new', path)
+def big(name):
+    """With IR=4x: the picture at that resolution too, in logs/shots/4x. A black screen or a film has none."""
+    if IR == 'native': return
+    os.makedirs(f'{OUT}/4x', exist_ok=True); p = f'{OUT}/4x/{name}.png'
+    if call('screenshot_hires', path=p).get('ok'): small(p)
 def fail(why):
     try: shot('failed'); print(call('dispatch_stats'))
     except (OSError, ValueError, SystemExit) as e: print('no answer from the game:', e)
