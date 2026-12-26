@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """soak.py <minutes>: disc 1 at normal speed for <minutes>: one Arcade race after the other, the first car on the first course, driven by pilot.py.
 Every 30 seconds: pictures a second, sound gaps, code run by the interpreter, unknown code, memory. Fails on a stop, a slow half minute, a gap or unknown code.
-Speed counts only on this Mac, alone, with a window (run.sh or player.sh open a hidden one)."""
+Speed counts only when nothing else runs, with a window (run.sh or player.sh open a hidden one).
+QUIET=1: the volume is 0 in settings.toml (sound_job.sh): stops at the first sample that is not silent, and fails when the sound device drops any."""
 import subprocess, threading
 from steps import *
 from scene import scene
@@ -13,6 +14,9 @@ def memory(name):
     """What macOS counts, by kind; it stops the game for a moment, so never inside the measure."""
     v = subprocess.run(['vmmap', '-summary', pid], capture_output=True, text=True).stdout; open(f'{W}/logs/memory-{name}.txt', 'w').write(v)
     print(f'memory, {name}:', *[' '.join(l.split()) for l in v.splitlines() if l.startswith(('Physical footprint', 'MALLOC_', 'IOKit', 'IOAccelerator', '__DATA ', 'TOTAL '))], sep='\n   ', flush=True)
+QUIET = os.environ.get('QUIET') == '1'
+def silent():
+    if QUIET and call('audio_stats')['taps'][2]['nonzero']: print('FAILED: the sound is not silent', flush=True); os._exit(1)
 def watch():
     t0 = last = time.time(); f0 = f1 = frame(); s1 = sound(); i1 = call('dirty_ram_stats').get('insns_run', 0)
     while not stop.wait(max(0.1, last + 30 - time.time())):
@@ -22,10 +26,12 @@ def watch():
         if v < 49: bad.append(f'{v:.1f} pictures a second at {now - t0:.0f} s')
         if s[0] != s1[0]: bad.append(f'{s[0] - s1[0]} sound gaps before {now - t0:.0f} s')
         if s[2] == s1[2]: bad.append(f'silence before {now - t0:.0f} s')
+        silent()
+        if QUIET and s[1] != s1[1]: bad.append(f'{s[1] - s1[1]} samples dropped before {now - t0:.0f} s')
         if d['miss_total']: bad.append('unknown code')
         last, f1, s1, i1 = now, f, s, i
     print(f'{(time.time() - t0) / 60:.1f} minutes, {(frame() - f0) / (time.time() - t0):.2f} pictures a second, slowest half minute {min(rows):.2f}', flush=True)
-print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); th = threading.Thread(target=watch); memory('start'); T0 = time.time(); th.start(); races = 0
+print('video:', call('vblank_rate')); reach('title', lambda: scene() == 'title', keys='START CROSS'); silent(); th = threading.Thread(target=watch); memory('start'); T0 = time.time(); th.start(); races = 0
 try:
     reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS')
     while time.time() - T0 < MIN * 60:

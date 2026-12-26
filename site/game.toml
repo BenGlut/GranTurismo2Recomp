@@ -6,7 +6,7 @@ year = 1999
 serial = "SCES-02380"   # disc 1, Arcade Mode; disc 2, Gran Turismo Mode, is SCES-12380 (its program: Gran_Turismo_2_GT_Mode)
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "es", "it"]
-summary = "Gran Turismo 2, from your own disc."
+summary = "Both discs of the driving game, Arcade Mode and Gran Turismo Mode, from your own copy."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -27,14 +27,55 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "about 2 minutes for each disc"
+memory = "up to 2.3 GB"
+measured_on = "Apple Silicon Mac (M4)"
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "played"
+windows = "built"
+linux = "built"
+
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []
+
+[[adds]]
+id = "disc"
+text = "One kit for both discs, and the free OpenBIOS is in it: no BIOS file to look for"
+
+[[controls]]
+pad = "D-pad"
+action = "Steer; move the pointer on the map"
+
+[[controls]]
+pad = "Cross"
+action = "Accelerate; choose in the menus"
+
+[[controls]]
+pad = "Square"
+action = "Brake"
+
+[[controls]]
+pad = "Triangle"
+action = "Reverse; go back in the menus"
+
+[[controls]]
+pad = "R1"
+action = "Change the view"
+
+[[controls]]
+pad = "L1"
+action = "Look behind"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
 
 [[status]]
 area = "Arcade Mode"
@@ -45,4 +86,4 @@ area = "Gran Turismo Mode"
 state = "A car bought, licence test B-1, a Sunday Cup race, saved and loaded again, by a script, on an Apple M4"
 
 [[known_issues]]
-text = "Not released yet. A trial macOS kit was played on one Mac; no Windows or Linux kit exists yet."
+text = "Races show 25 pictures a second, as on the console."

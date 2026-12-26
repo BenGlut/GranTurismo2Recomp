@@ -9,17 +9,25 @@ Built from *your own* discs.
 > **You need your own copy of the game.** This project contains no game code or data from the discs. The game is built on your
 > computer from your disc images.
 
-> [!NOTE]
-> **Not released yet: there is nothing to download.** The steps below describe the first version.
-
 ## Contents
 
+- [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
 - [Other work on this game](#other-work-on-this-game), [credits](#credits), [license](#license) and [legal](#legal)
+
+## What it looks like
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/title.jpg" alt="The title of the Gran Turismo disc"> | <img src="docs/screenshots/menu.jpg" alt="The map of Gran Turismo Mode"> | <img src="docs/screenshots/car.jpg" alt="A used car at the dealer, with its price"> |
+| <img src="docs/screenshots/race1.jpg" alt="The start of an Arcade race on Tahiti Road, five cars in view"> | <img src="docs/screenshots/race2.jpg" alt="The same race, on the way up the hill"> | <img src="docs/screenshots/replay.jpg" alt="The replay of a Sunday Cup race"> |
+
+<p align="center"><sub>Pictures from this port at 4x, the kit's own setting: four times the resolution of the console, in 4:3. Races show 25 pictures a
+second, as on the console.</sub></p>
 
 ## What works
 
@@ -43,7 +51,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
 
-There is one download for both discs. Unzip it into a folder of its own, for example `Documents/GranTurismo2`.
+All three are on the **[latest release page](https://github.com/BenGlut/GranTurismo2Recomp/releases/latest)**, one download for both discs. Unzip it into a folder of its own, for example `Documents/GranTurismo2`.
 
 ### 2. Have your disc images ready
 
@@ -80,7 +88,7 @@ brew install cmake ninja python
 1. In the folder you unzipped, open the program of your disc: **`Gran_Turismo_2_Arcade`** or **`Gran_Turismo_2_GT_Mode`** (with
    `.exe` on Windows).
 2. In the setup window, click **Browse Disc** and choose the `.cue` file of that disc. Leave the BIOS as it is.
-3. Click **Generate & rebuild…** and wait: it takes a few minutes.
+3. Click **Generate & rebuild…** and wait: about **2 minutes** on an M4 Mac. The folder grows to about 1.2 GB, 2.1 GB with both discs.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
 Do the same once with the other program to play the other disc.
@@ -136,6 +144,13 @@ Python is too old: it must be 3.11 or newer, and the one that comes with macOS i
 <summary><b>The first menu does not answer</b></summary>
 
 Use **Cross** (`X` on the keyboard) to choose the language. Start does nothing in that menu.
+</details>
+
+<details>
+<summary><b>Still stuck?</b></summary>
+
+[Open an issue](https://github.com/BenGlut/GranTurismo2Recomp/issues) with your system, the step where it stops and the last lines
+shown in the terminal.
 </details>
 
 ## Build from source
