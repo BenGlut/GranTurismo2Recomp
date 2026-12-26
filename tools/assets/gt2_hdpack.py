@@ -90,13 +90,6 @@ def framed(pack, b):
         for pal in pals[:16] or [None]: pack.whole(w, h, b[q + 12:q + 12 + 2 * w * h], kind & 1, pal and tuple(pal))
     return left
 
-def strips(pack, b, w, tall, columns, mode):
-    """a file without a header: `columns` pictures side by side, cut in strips of `tall` lines; the game uploads one strip after the other"""
-    size = w * 2 * tall; n = len(b) // (size * columns)
-    for c in range(columns):
-        data = b''.join(b[(k * columns + c) * size:(k * columns + c + 1) * size] for k in range(n))
-        for k in range(n): pack.whole(w, n * tall, data, mode, None, top=k * tall, tall=tall)
-
 def bodies(pack, disc, only, say):
     """the skins of the cars, one picture each for all their colours; what two skins share is drawn once"""
     W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
@@ -115,15 +108,14 @@ def read(source, only, say):
     want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; some = [v for v in want if not v.startswith('car:') and v != 'menus']
     if not only or some: scenery(pack, disc, some)
     if not only or few: bodies(pack, disc, few, say)
-    if not only or 'menus' in want or 'race' in want:
+    if not only or 'menus' in want:
         for n in sorted(disc.files):
             if n == 'crstim.arc' or n.startswith(('arcade/', 'carlogo/', 'carwheel/', 'crsmap/')) and (not only or 'menus' in want):
                 b = disc.read(n); left += framed(pack, b)
                 if n.startswith(('arcade/', 'crstim')):
                     for q in s.packed(b, 0): left += framed(pack, q)
-        if 'font/racefont.dat' in disc.files: strips(pack, disc.read('font/racefont.dat'), 128, 8, 4, 0)
     say(.11, '%d drawings; %d in direct colour are left as they are' % (len(pack.arts), left), True)
     return pack.arts, pack.sheets
 
 if __name__ == '__main__':
-    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the figures of the race, the menus: tahiti_t,parma,car:ccrcn,car:t002n,race,menus')))
+    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the menus: tahiti_t,parma,car:ccrcn,car:t002n,menus')))

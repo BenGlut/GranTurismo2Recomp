@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """hdcars.py <colour> <day|night> [seconds]: with GAME_HD=<pack> IR=4x: the cars of one Arcade race seen in the running game: which of their skins are in the pack, pictures at 4x, memory.
-colour = how many times RIGHT is pressed on the page of the colour. night: the list of courses has three by day at the start, so the test puts Rome-Night in the place of Tahiti Road, in the memory
-of the running game only (the entry of .crsinfo; bit 0 of its flags is the night). Names no file of the game, writes only checksums and pictures of the game."""
+colour = how many times RIGHT is pressed on the page of the colour. night: the list of courses has only days at the start, so the test sets the night flag of Tahiti Road, in the memory of the
+running game only (its entry of .crsinfo; bit 0 of the flags): the game then takes the cars' pictures and models of the night, on the same course. Names no file of the game, writes only checksums and pictures of the game."""
 import ctypes, json, re, subprocess
 from steps import *
 from scene import scene
 import pilot
 TIMES = int(sys.argv[1]); NIGHT = sys.argv[2] == 'night'; LONG = float(sys.argv[3]) if len(sys.argv) > 3 else 40; PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0])
-ROAD, ROME = bytes.fromhex('5e7ed86a00001b00'), bytes.fromhex('9c449b4c01001300000099050000330300000008')
+ROAD = bytes.fromhex('5e7ed86a00001b00')                         # its checksum, its flags, its sky
 def memory(name):
     b = (ctypes.c_uint64 * 64)(); ctypes.CDLL(None).proc_pid_rusage(PID, 0, b); v = subprocess.run(['vmmap', '-summary', str(PID)], capture_output=True, text=True).stdout
     peak = re.search(r'Physical footprint \(peak\): +(\S+)', v); print(f'{name}: footprint {b[9] / 1048576:.1f} MB, highest so far {peak[1] if peak else "?"}', flush=True)
@@ -26,7 +26,7 @@ for k in range(7):
 if NIGHT:
     m = b''.join(ram(0x80000000 + a, 0x10000) for a in range(0, 0x200000, 0x10000)); at = [i.start() for i in re.finditer(re.escape(ROAD), m)]; print('entries of Tahiti Road in memory:', [hex(a) for a in at])
     if not at: fail('the table of the courses is not in memory')
-    for a in at: print(call('write_bulk', addr=hex(0x80000000 + a), hex=ROME.hex()))
+    for a in at: print(call('write_ram', addr=hex(0x80000000 + a + 4), val='0x1'))
 reach('race', lambda: scene() == 'race' and pilot.placed(), keys='CROSS', limit=300); print('skins on the grid', skins(), 'course of', len(pilot.outline()), 'metres'); big('grid'); first = pilot.cars()[0]; k = 0
 while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
     put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
