@@ -1,25 +1,200 @@
 # Gran Turismo 2 Recompiled
 
-Gran Turismo 2 for the PlayStation (Europe (PAL), two discs: Arcade Mode SCES-02380 and Gran Turismo Mode SCES-12380), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp).
+<!-- The top of this page (pictures, links to the site, film) is made by the coordinator's generator. -->
 
-**Early work: there is nothing to download yet. One Arcade race was driven to its results by a script, on an Apple M4.** [NOTES.md](NOTES.md) says what is known.
+**The 1999 PlayStation driving game, running as a native program on your computer.** Both discs: Arcade Mode and Gran Turismo Mode.
+Built from *your own* discs.
 
-You need your own copy of the game. No code, picture or sound from the disc is stored here: the game is built on your computer from your
-own disc image, a `.cue` file with its `.bin` file.
+> [!IMPORTANT]
+> **You need your own copy of the game.** This project contains no game code or data from the discs. The game is built on your
+> computer from your disc images.
 
-## Build from source (not tested yet)
+> [!NOTE]
+> **Not released yet: there is nothing to download.** The steps below describe the first version.
+
+## Contents
+
+- [What works](#what-works)
+- [Play in four steps](#play-in-four-steps)
+- [Controls](#controls)
+- [Troubleshooting](#troubleshooting)
+- For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
+- [Other work on this game](#other-work-on-this-game), [credits](#credits), [license](#license) and [legal](#legal)
+
+## What works
+
+Everything below was played by a script on an Apple M4. No person has played it yet, and a real controller is not tested.
+
+| | |
+|---|---|
+| **Arcade Mode** (disc 1) | Title, menus and one whole race: two laps of Tahiti Road against five cars, then its results and its replay. The other courses, rally and two players are not tested yet |
+| **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, a licence test driven, the start of a Sunday Cup race. No licence was passed and no race finished yet |
+| **Memory card** | One save for both discs, as on the console. The game saves; loading is not tested yet |
+| **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |
+| **BIOS** | None to find: the free OpenBIOS is built in |
+| **Speed and sound** | Not measured yet |
+
+## Play in four steps
+
+### 1. Download the game for your system
+
+| macOS | Windows | Linux |
+|:---:|:---:|:---:|
+| Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
+| `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
+
+There is one download for both discs. Unzip it into a folder of its own, for example `Documents/GranTurismo2`.
+
+### 2. Have your disc images ready
+
+You need the **European (PAL) discs**, each as a `.cue` file with its one `.bin` file beside it:
+
+| Disc | Serial | Program that plays it |
+|---|---|---|
+| Arcade Mode | SCES-02380 | `Gran_Turismo_2_Arcade` |
+| Gran Turismo Mode | SCES-12380 | `Gran_Turismo_2_GT_Mode` |
+
+One disc is enough to play its own mode. To make an image from your own disc, use [redumper](https://github.com/superg/redumper)
+with a CD drive.
+
+### 3. Install the build tools (once)
+
+The game is compiled on your computer, so it needs a C compiler and a few tools.
+
+| System | What to do |
+|---|---|
+| **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
+| **Windows** | Nothing: the kit fetches its own tools. |
+| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
 
 ```bash
-git clone --recursive <this repository>
-# Arcade Mode disc
+xcode-select --install
+```
+
+```bash
+brew install cmake ninja python
+```
+
+### 4. Start the game and let it build itself
+
+1. In the folder you unzipped, open the program of your disc: **`Gran_Turismo_2_Arcade`** or **`Gran_Turismo_2_GT_Mode`** (with
+   `.exe` on Windows).
+2. In the setup window, click **Browse Disc** and choose the `.cue` file of that disc. Leave the BIOS as it is.
+3. Click **Generate & rebuild…** and wait: it takes a few minutes.
+4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
+
+Do the same once with the other program to play the other disc.
+
+In the first menu of the game, choose the language with **Cross** (`X` on the keyboard); Start does nothing there. To save, go back
+to the title screen and choose **Save Game**: the menu under the title has more lines than the screen shows, press Down to see them.
+
+Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
+settings in the setup window. Keep a copy of them before you change version.
+
+> [!TIP]
+> **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
+> on the folder you unzipped (adjust the path), then open the game again:
+> ```bash
+> xattr -dr com.apple.quarantine ~/Documents/GranTurismo2
+> ```
+
+## Controls
+
+The buttons of the original pad, on the keyboard:
+
+| Pad | Key | In the game |
+|:---:|:---:|---|
+| D-pad | Arrow keys | Steer; move the pointer on the map |
+| Cross | `X` | Accelerate; choose in the menus |
+| Square | `Z` | Brake |
+| Triangle | `A` | Reverse; go back in the menus |
+| Circle | `S` | |
+| L1, R1, L2, R2 | `Q`, `W`, `E`, `R` | |
+| Start | `Enter` | Pause |
+
+Every key can be changed in the launcher's **Controller** page.
+
+## Troubleshooting
+
+<details>
+<summary><b>The build does not accept my disc</b></summary>
+
+Only the European discs are supported: SCES-02380 and SCES-12380. Open the program that belongs to the disc (see step 2), choose the
+`.cue` file, not the `.bin`, and keep the `.bin` file in the same folder with its name unchanged.
+</details>
+
+<details>
+<summary><b>"No module named 'tomllib'", or the setup stops at once</b></summary>
+
+Python is too old: it must be 3.11 or newer, and the one that comes with macOS is not. Install a newer one with
+`brew install python`, then open the game from a new Terminal window. `python3 --version` shows which one is used.
+</details>
+
+<details>
+<summary><b>The first menu does not answer</b></summary>
+
+Use **Cross** (`X` on the keyboard) to choose the language. Start does nothing in that menu.
+</details>
+
+## Build from source
+
+With the tools of step 3, from a clone made with `--recursive`. First the Arcade Mode disc:
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . --disc "path/to/disc 1.cue"
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --exe-basename Gran_Turismo_2_Arcade
-# Gran Turismo Mode disc
+```
+
+Then the Gran Turismo Mode disc:
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py generate --config Gran_Turismo_2_GT_Mode.game.toml --project-root . --disc "path/to/disc 2.cue"
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py rebuild --config Gran_Turismo_2_GT_Mode.game.toml --project-root . --build-dir build-release --target psx-runtime-gt-mode --exe-basename Gran_Turismo_2_GT_Mode
 ```
 
-It needs a C and C++ compiler, CMake, Ninja and Python 3.11 or newer.
+## Framework
 
-Unofficial fan project. Gran Turismo 2 belongs to its owners. Licence: [LICENSE](LICENSE).
+The game's MIPS code is translated to C ahead of time by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp), then
+compiled for your computer. The launcher is [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+[NOTES.md](NOTES.md) explains how the discs, the code parts and a race work.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `game.toml`, `Gran_Turismo_2_GT_Mode.game.toml` | Configuration of the two programs, one per disc |
+| `aot/`, `seeds/` | Where the game's code parts are; no code |
+| `tools/` | Checks, the scripts that play the game, measures |
+| `packaging/`, `scripts/` | How the kits are made |
+| `psxrecomp/`, `recomp-ui/` | Framework submodules |
+| [`NOTES.md`](NOTES.md), [`CHANGELOG.md`](CHANGELOG.md) | How the game works; what each version brought |
+
+## Other work on this game
+
+- [ginryuoku/gt2-reversing](https://github.com/ginryuoku/gt2-reversing): a study of the American Simulation disc (CC0). Nothing was copied
+  from it.
+- [virtualonno/turismo2](https://github.com/virtualonno/turismo2): a decompilation of all the discs. Its README names the six parts of the
+  game's code; nothing else was used, and nothing was copied.
+- [VuloB1/GranTurismo2Recomp](https://github.com/VuloB1/GranTurismo2Recomp) and
+  [VuloB1/GranTurismo2SimRecomp](https://github.com/VuloB1/GranTurismo2SimRecomp): ports of the American discs with psxrecomp.
+  Nothing was copied from them.
+
+## Credits
+
+- **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
+- **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) for this project's own work. The submodules keep their own licenses.
+
+## Legal
+
+This is an unofficial fan project, not affiliated with or endorsed by Sony Interactive Entertainment or Polyphony Digital. Names and
+pictures belong to their owners. No game data is distributed here: use discs you own, and keep the built game for yourself.

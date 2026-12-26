@@ -1,9 +1,17 @@
 Gran Turismo 2 Recompiled @VERSION@
 
-1. Open Gran_Turismo_2 (Gran_Turismo_2.exe on Windows).
-2. In the setup window, click "Browse Disc" and choose the .cue file of your own
-   Gran Turismo 2 disc, SCES-02380.
+There are two programs, one for each disc of your own European copy:
+  Gran_Turismo_2_Arcade     Arcade Mode disc, SCES-02380
+  Gran_Turismo_2_GT_Mode    Gran Turismo Mode disc, SCES-12380
+(with .exe on Windows). One disc is enough to play its own mode.
+
+1. Open the program of your disc.
+2. In the setup window, click "Browse Disc" and choose the .cue file of that disc.
 3. Click "Generate & rebuild" and wait. The game is built on your computer.
+4. Do the same with the other program to play the other disc.
+
+In the game: Cross (X on the keyboard) chooses the language. "Save Game" is in the
+menu under the title: press Down to reach it.
 
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
 Your memory cards are inside this folder, in saves or in build-release/saves.
