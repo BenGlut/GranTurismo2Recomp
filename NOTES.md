@@ -52,7 +52,7 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - Disc 2 played from the same kit: a used car bought, licence B-1 passed, a Sunday Cup race, the game saved; after a new start 3677 credits and the car in the
   garage. No unknown code; one sound gap in 13 minutes, the first of them with load 63.
 - The setup window said "1 of 2 located, all discs are required" with the only disc its program needs. Generate worked all the same. The setup host read the whole
-  `discs` list and not `program_discs`; corrected in the framework (branch `setup-program-discs`, 74feced6, with its test), in our pin since.
+  `discs` list and not `program_discs`; corrected in the framework (74feced6; 385bc0d6 registers its test), in our pin since.
   A kit made with it was opened for both programs: each asks for its own disc only.
 
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
