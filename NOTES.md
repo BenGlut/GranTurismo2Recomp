@@ -56,21 +56,26 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   A kit made with it was opened for both programs: each asks for its own disc only.
 - The macOS kit GitHub made from 5f36507 (62 MB, audit OK), set up by clicks on the Mac mini: 90 s for disc 1, 71 s for disc 2, 2.1 GB with both. Its disc 1 then played 30 minutes
   of races, four to their end: 49.74 pictures a second, slowest half minute 49.22, no sound gap (test sound device), no unknown code, 619,989 instructions interpreted, most of them
-  in the first start. Light jobs of other projects ran on that computer at the same time. Memory as macOS counts it: 643 MB at the start, 861 MB at the end; why it grows is not
-  known. Disc 2 of GitHub's kit was set up and started, not played: its races and its save were played from the kit made on the Mac mini.
+  in the first start. Light jobs of other projects ran on that computer at the same time. Memory as macOS counts it: 643 MB at the start, 861 MB at the end. Disc 2 of GitHub's kit was set up and started, not played: its races and its save were played from the kit made on the Mac mini.
 - Real sound device, the game's volume at 0 (`tools/run/sound_job.sh`, same kit, Mac mini, light jobs beside it): 10 minutes of races, 0 gaps, 0 samples dropped, 49.75 pictures a
   second, slowest half minute 49.72. A first run had 2 gaps in its first 30 s, right after `vmmap` had stopped the game to read its memory; without `vmmap` there was none. The samples
   "dropped" in the other runs come from the silent test device: the real one drops none.
 - Level of the music (`tools/run/music.py`, `music_check.py`, 6 s of an Arcade race): the same samples as `MUSIC.DAT` decoded again by a second decoder (-19.13 dB both, likeness
   1.0000), and the chip's output within 0.1 dB of voices + music at the game's own volumes. Not compared with a recording of a console.
+- 0.1.0's kit on a MacBook with an M1, the computer's real sound device at volume 0, 10 minutes of races: 49.75 pictures a second, 49.72 in the slowest part, no sound gap, nothing dropped. Music against the disc: -22.71 dB
+  on both sides, likeness 1.0000, within 0.14 dB.
 
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 
 - Six cars of 0xB40 bytes at 0x800A9530, the player first. In a car: 0x7BC = lap (0 before the line; opponents reach 2 and 3 at each passage),
+  0x7B8 = metres along the course from its line, in 1/65536 (starts near the course's length),
   0x9D8, 0x9DC, 0x9E0 = place in 1/65536, 0x9C4 = turn matrix (nine signed halves, 4096 = 1; forward = minus the third column).
 - The race clock runs at real speed at 50 pictures a second: 65.55 s of game for 3277 VBlanks.
 - In a race: CROSS throttle, SQUARE brake, TRIANGLE reverse, R1 changes the view (driver or behind the car), L1 looks behind; CIRCLE, SELECT, L2, R2 showed nothing.
-- `tools/run/pilot.py` drives with the pad only, on the line of an opponent; `tools/run/race1.py` goes from the start to the end of an Arcade race.
+- The loaded course: the word at 0x800B4A84 points to its outline block; the first of the six pointers at +12 that is not 0 leads to a count, then ten words a
+  piece: kind, x, -z (4096 a metre), height, a word not understood, metres from the line (65536), radius (4096, 0 = straight, its sign = the side it turns to). Rebuilt as a line, no piece's length differs by
+  more than 8.3 m from what the game holds (heights left out), and the five opponents drive 3 m from it (Tahiti Road, middle value). On the disc: the end of `crsobj/<course>.tro.gz`.
+- `tools/run/pilot.py` drives with the pad only, on the line of an opponent or along that outline (rally, two players); `tools/run/race1.py` goes from the start to the end of an Arcade race.
 - The opening film uses two buffers, at x 0 and x 480 (320x256, 24-bit). The game sends the language screen's texture (176x480 at x 384) before it
   leaves 24-bit: psxrecomp took it for a film picture and dropped it. Corrected in the framework, seen right with OpenGL.
 
@@ -97,3 +102,49 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - Save and load are in the menu under the title (Start Game, Replay Theatre, Options, Save Game, Load Game, Data Transfer), not on the map.
 - `tools/run/gt1.py` plays all of it. Its whole run: B-1, 6th in the Sunday Cup (6:17.883), saved with 3,677 credits; after a new start of the program, Load Game gave
   back the 3,677 credits, day 3 and the RX-7 in the garage. No unknown code.
+
+## Memory: why 0.1.0 grew (2026-12-26, Mac mini, disc 1, one race after the other, `tools/run/memory.py`)
+
+| What macOS counts, MB | menu | race 1 | race 2 | race 3 | race 4 |
+|---|---|---|---|---|---|
+| with the engine's diagnostic histories (as in 0.1.0) | 502.7 | 666.3 | 687.7 | 705.0 | not run |
+| without them (`PSX_BUILD_MODE release`) | 194.8 | 191.8 | 192.9 | 192.6 | 193.8 |
+
+Not a leak: with the histories, the memory asked for stays level (744.2 to 745.4 MB) while the game's fixed tables, reserved at the start (579 MB more than without), are written little by little: `__DATA` goes from
+111 to 236 MB, the large blocks from 248 to 305. macOS counts a page when it is first written. The growth stops at the latest when the tables are full; no run was long enough to see that. Players' programs now leave these tables out.
+
+## What was driven by script after 0.1.0 (disc 1, Mac mini, macOS, 2026-12-26)
+
+| Case (`tools/run/cover.sh`) | Result | Code that nobody translated | Interpreter |
+|---|---|---|---|
+| `road:2` Midfield Raceway | two laps to the finish, results, back to the menu | 0 | 243 instructions |
+| `two:1` 2 Player Battle, Tahiti Road, one car for each pad | two laps to the finish in split screen, "Player 1 wins", results, then the replay | 0 | 179 |
+| `rally:1` Tahiti Dirt Route 3 | two whole laps (3:03.5 and 3:02.4), best lap kept; this mode shows no total of laps and no finish came. Leaving by the pause menu was not tried to its end | 0 | 153 |
+| `road:3` High Speed Ring | two laps to the finish, results, back to the menu | not counted | 321 |
+| `road:4` | the list has three courses at the start and begins again: Tahiti Road, to the finish | not counted | 396 |
+| `lang:2` French, `lang:3` Italian, `lang:4` German, `lang:5` Spanish | title, options and menus right up to the choice of the car | 0 in French, not counted in the others | 85 to 88 |
+
+The German level menu says "Nornal": it is one picture of the whole word, so most likely the disc's own; not compared with a console.
+
+"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
+
+## 50 pictures a second in races: study, no code yet (disc 1, read in memory during a race on Tahiti Road, 2026-12-26)
+
+**What the game does.** A race makes one new picture every 2 VBlanks: 25 a second. Each picture is one step of the race and one drawing, in two separate functions of the same object.
+`0x80083470` runs any scene: start, then "one picture" and "end of picture" until the first says stop. The race object is at 0x801FF8C0 (pointer at 0x8002F524), its table of functions at 0x8002EFC8:
+
+| Place in the table | Function | What it is |
+|---|---|---|
+| +0x14 | 0x80080A6C | one picture: calls +0x20, +0x28, +0x24, +0x2C, +0x30 in this order |
+| +0x24 | 0x80015B60 | **the step**: pads (0x80014BB4), picture count +1 (object +0x2E4), cars and opponents (0x8003EBCC), camera of each view (0x800100F4), pause menu (0x8002E580), engine sounds (0x80014E6C) |
+| +0x2C | 0x80015ED4 | **the drawing**: 0x8002929C, one view (0x80029728) or two (0x800297F0), then the course and the cars (0x80029938) |
+| +0x18 | 0x80080B58 | end of picture: turns the two buffers, `VSync(n)` with n = the object's word at +0x18 = **2**, sends the drawing list |
+
+**What it counts per picture.** The object's own count goes up by 1 at each picture, 1 for 2 VBlanks, in 8 copies of the memory over 177 VBlanks. The word at 0x800A8CA0 counts the VBlanks. The step takes no length
+of time as far as it was read: writing 1 in place of 2 would make the whole race twice as fast. Not tried.
+
+**What it means.** The game never computes two steps for one picture, so "draw after every step" cannot work. The second method, the game draws again between two steps, fits well: the step and the drawing are already
+two calls with nothing between them. The added picture would call +0x28, +0x2C, +0x30 and the end of picture with n = 1, without +0x24, with the cameras and the cars placed half-way between their last two steps.
+
+**Not known, to answer before any code:** whether the drawing changes something the step reads (copy the memory before and after one drawing); where the wheels, the smoke, the rear mirror and the display's clock get their
+places; how much of the 2 VBlanks a full grid of six cars leaves for a second drawing on the emulated processor; two players, who are drawn in two halves with a wait between them; menus and replays, not read.

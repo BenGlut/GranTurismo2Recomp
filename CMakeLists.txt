@@ -12,6 +12,12 @@ set(PSX_SETUP_WIZARD ON CACHE BOOL
     "First-run setup wizard + Generate & rebuild in the launcher" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
+# A program for players leaves out the engine's diagnostic histories: up to 600 MB of memory, filled little by little while the game runs.
+# Set after runtime.cmake, whose release mode wants every BIOS translated already, which a setup kit cannot have. For development: -DPSX_BUILD_MODE=quick.
+if(NOT PSX_BUILD_MODE AND NOT PSX_DEBUG_TOOLS)
+    set(PSX_BUILD_MODE release)
+endif()
+
 # Two programs from one project, one per disc: Arcade Mode (game.toml) and Gran Turismo Mode (its config is named after its program, which is how
 # the runtime finds it). They share the build folder, the settings and the saves: psxrecomp docs/config_schema.md, "Several programs in one set".
 # A player may own one disc, and always builds one program at a time: that build asks for the game's C (PSXRECOMP_REQUIRE_GAME_C), so a program whose disc
@@ -26,6 +32,7 @@ function(gt2_program target exe title config out boot recipe setup)
     psxrecomp_add_game_runtime(${target}
         PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
         ENABLE_SETUP_WIZARD
+        TCP_DEBUG_RELEASE       # opens no port by itself: only PSX_DEBUG_SERVER=1 or the TCP Debug Server mod, for the tests of a kit
         WINDOW_TITLE "${title}"
         EXE_NAME "${exe}"
         DEFAULT_GAME_CONFIG_PATH "${config}"
