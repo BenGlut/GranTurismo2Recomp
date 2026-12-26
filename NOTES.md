@@ -22,6 +22,15 @@ Read on both discs; an address without a disc number is the same on both. How: `
 - **Sound**: no CD audio track; `MUSIC.DAT` is streamed.
 - To be measured in the running game: steps for one picture in the menus and in a race.
 
+## Who studied this game before
+
+Licences read on 2026-12-26. Nothing below was copied into this repository.
+
+- [ginryuoku/gt2-reversing](https://github.com/ginryuoku/gt2-reversing): study of the USA Simulation disc, CC0-1.0: may be used, with credit.
+- [virtualonno/turismo2](https://github.com/virtualonno/turismo2): matching decompilation of all six discs, both European ones included. Its licence (VPL) passes to any work
+  that uses its contents, so nothing is taken from it. Its README names the six parts: race, title, arcade menu, car preparation, Gran Turismo menu, film.
+- [VuloB1/GranTurismo2Recomp](https://github.com/VuloB1/GranTurismo2Recomp) and [VuloB1/GranTurismo2SimRecomp](https://github.com/VuloB1/GranTurismo2SimRecomp): USA discs on psxrecomp, early, no licence: nothing taken.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4376. The disc is read from `ISO/`, which git ignores.
