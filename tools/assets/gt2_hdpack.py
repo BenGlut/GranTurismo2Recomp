@@ -112,11 +112,12 @@ def bodies(pack, disc, only, say):
 
 def read(source, only, say):
     disc = g.Disc(source); pack = Pack(); left = 0
-    if not only or not only.startswith('cars:'): scenery(pack, disc, only and only.split(','))
-    if not only or only.startswith('cars:'): bodies(pack, disc, only and only[5:].split(','), say)
-    if not only:
+    want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; some = [v for v in want if not v.startswith('car:') and v != 'menus']
+    if not only or some: scenery(pack, disc, some)
+    if not only or few: bodies(pack, disc, few, say)
+    if not only or 'menus' in want or 'race' in want:
         for n in sorted(disc.files):
-            if n.startswith(('arcade/', 'carlogo/', 'carwheel/', 'crsmap/')) or n == 'crstim.arc':
+            if n == 'crstim.arc' or n.startswith(('arcade/', 'carlogo/', 'carwheel/', 'crsmap/')) and (not only or 'menus' in want):
                 b = disc.read(n); left += framed(pack, b)
                 if n.startswith(('arcade/', 'crstim')):
                     for q in s.packed(b, 0): left += framed(pack, q)
@@ -125,4 +126,4 @@ def read(source, only, say):
     return pack.arts, pack.sheets
 
 if __name__ == '__main__':
-    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--courses', 'only these courses and the skies, for a test: tahiti_t,parma; or only these cars: cars:ccrcn,t002n')))
+    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the figures of the race, the menus: tahiti_t,parma,car:ccrcn,car:t002n,race,menus')))
