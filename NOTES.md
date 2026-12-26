@@ -50,3 +50,15 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - `tools/run/pilot.py` drives with the pad only, on the line of an opponent; `tools/run/race1.py` goes from the start to the end of an Arcade race.
 - The opening film uses two buffers, at x 0 and x 480 (320x256, 24-bit). The game sends the language screen's texture (176x480 at x 384) before it
   leaves 24-bit: psxrecomp took it for a film picture and dropped it. Corrected in the framework, seen right with OpenGL.
+
+## Gran Turismo Mode (disc 2, seen in the running game, Mac mini, 2026-12-26)
+
+- The cars, their places and their laps are at the same addresses as on disc 1. The menus of a licence test and of a single race belong to the race's
+  code part (part 1): the fourth word of the slot does not tell them from a race, the places of the cars do.
+- 0x801D1598: the player's credits, one word (10,000 at the start).
+- The pointer jumps from button to button; it is back on Home each time the map opens. East City, Mazda, used cars: an RX-7 GT-X '90 (202 hp) for
+  6,523 on days 1 and 2. The Sunday Cup is open without a licence. A licence test or a race costs a day.
+- Licence test B-1: the car starts at x 595; the painted area where it must stop is reached between x -406.8 (too short) and -412.7 (accepted).
+  Full throttle to x -339, then brakes: 0:38.660, silver.
+- Save and load are in the menu under the title (Start Game, Replay Theatre, Options, Save Game, Load Game, Data Transfer), not on the map.
+- `tools/run/gt1.py` plays all of it.

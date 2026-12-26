@@ -28,7 +28,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | | |
 |---|---|
 | **Arcade Mode** (disc 1) | Title, menus and one whole race: two laps of Tahiti Road against five cars, then its results and its replay. The other courses, rally and two players are not tested yet |
-| **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, a licence test driven, the start of a Sunday Cup race. No licence was passed and no race finished yet |
+| **Gran Turismo Mode** (disc 2) | Title, map, dealers, a used car bought, licence test B-1 passed (silver), most of a Sunday Cup race. No race was finished yet |
 | **Memory card** | One save for both discs, as on the console. The game saves; loading is not tested yet |
 | **Languages** | English was played. French, Italian, German and Spanish are in the first menu, not tested yet |
 | **BIOS** | None to find: the free OpenBIOS is built in |
