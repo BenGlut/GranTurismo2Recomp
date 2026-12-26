@@ -22,12 +22,6 @@ if [[ -d generated || -d generated-disc2 ]]; then
 fi
 host_cmake_args=()
 if [[ "$(uname -s)" == Darwin ]]; then
-  # The framework packaging scripts need bash 4+; macOS ships bash 3.2.
-  if (( BASH_VERSINFO[0] < 4 )); then
-    echo "error: bash 4+ needed (macOS ships 3.2): brew install bash, then run" >&2
-    echo "  \"\$(brew --prefix)/bin/bash\" $0 $*" >&2
-    exit 1
-  fi
   # The kit must start on a Mac without Homebrew: link SDL3 in from the
   # pinned source, and leave out the optional Homebrew OpenSSL (a portable
   # SHA-256 is used instead) and FreeType/HarfBuzz (colour emoji only).
