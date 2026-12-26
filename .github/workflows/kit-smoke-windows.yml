@@ -46,12 +46,14 @@ jobs:
       - name: Setup host starts (DLLs load, mod catalog audit)
         working-directory: kit
         run: |
-          $p = Start-Process -FilePath .\Gran_Turismo_2.exe -ArgumentList "--audit-mod-plugins","mods" `
-               -NoNewWindow -PassThru -RedirectStandardOutput audit.txt -RedirectStandardError audit-err.txt
-          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "setup host did not exit within 120 s" }
-          Get-Content audit.txt, audit-err.txt
-          "exit code: $($p.ExitCode)"
-          if ($p.ExitCode -ne 0) { throw "setup host exited with $($p.ExitCode)" }
+          foreach ($e in "Gran_Turismo_2_Arcade", "Gran_Turismo_2_GT_Mode") {
+            $p = Start-Process -FilePath ".\$e.exe" -ArgumentList "--audit-mod-plugins","mods" `
+                 -NoNewWindow -PassThru -RedirectStandardOutput audit.txt -RedirectStandardError audit-err.txt
+            if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "$e did not exit within 120 s" }
+            Get-Content audit.txt, audit-err.txt
+            "$e exit code: $($p.ExitCode)"
+            if ($p.ExitCode -ne 0) { throw "$e exited with $($p.ExitCode)" }
+          }
 
       - name: Emitters run (the ones generate and rebuild use)
         working-directory: kit

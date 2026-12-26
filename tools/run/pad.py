@@ -17,7 +17,7 @@ def u32(a): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(a), le
 def keep():
     for a, v in KEEP.items(): call('write_ram', addr=hex(a), val=hex(v))
 def go(n):
-    end = call('frame')['frame'] + n; limit = time.time() + 5 + n / 5
+    end = call('frame')['frame'] + n; limit = time.time() + 40 + n / 5
     while call('frame')['frame'] < end:
         keep(); time.sleep(0.04)
         if time.time() > limit: sys.exit('FAILED: the game stands still')

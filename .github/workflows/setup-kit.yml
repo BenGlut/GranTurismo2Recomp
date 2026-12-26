@@ -83,11 +83,13 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Gran_Turismo_2$' kit-files.txt
+          grep -q '^Gran_Turismo_2_Arcade$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode.game.toml$' kit-files.txt
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -178,11 +180,13 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           python -c "import sys, zipfile; print(chr(10).join(zipfile.ZipFile(sys.argv[1]).namelist()))" "${Z}" | tr -d '\r' > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Gran_Turismo_2.exe$' kit-files.txt
+          grep -q '^Gran_Turismo_2_Arcade.exe$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode.exe$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode.game.toml$' kit-files.txt
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 
@@ -252,11 +256,13 @@ jobs:
           set -euo pipefail
           Z="$(ls dist/*.zip)"
           unzip -Z1 "${Z}" > kit-files.txt
-          if grep -E -i '^generated/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
+          if grep -E -i '^generated(-disc2)?/|\.(cue|iso|chd)$|\.(sbi|str|xa)$|(^|/)Gran Turismo 2 \(Europe\).*\.(bin|cue)$|(^|/)(FAULTY\.PSX|GT2\.OVL|GT2\.VOL|MUSIC\.DAT|SCES_[01]23\.80|STREAM\.DAT)$|-texture-replacements/|Hashes\.ini$|mods/state\.toml$|overlay_captures\.json$|^saves/|^psxrecomp/overlay_toolchain/psxrecomp-(game|bios)' kit-files.txt; then
             echo "::error::kit contains disc-derived or per-user files"
             exit 1
           fi
-          grep -q '^Gran_Turismo_2$' kit-files.txt
+          grep -q '^Gran_Turismo_2_Arcade$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode$' kit-files.txt
+          grep -q '^Gran_Turismo_2_GT_Mode.game.toml$' kit-files.txt
           # The first-run page asks for a retail BIOS when this file is missing.
           grep -q '^bios/openbios.bin$' kit-files.txt
 

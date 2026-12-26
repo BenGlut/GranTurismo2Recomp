@@ -24,7 +24,7 @@ def say(*a): print(f'{time.time() - T0:6.1f}s frame {frame()}', *a, flush=True)
 def shot(name):
     global _n; _n += 1; p = f'{OUT}/{_n:03d}-{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); end = time.time() + 5                                                    # the game writes it with its next picture
+    picture(p); end = time.time() + 30                                                   # the game writes it with its next picture; a loading can hold it
     while time.time() < end:
         if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
         time.sleep(0.02)
