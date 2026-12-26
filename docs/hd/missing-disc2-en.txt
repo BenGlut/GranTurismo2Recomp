@@ -1,0 +1,43 @@
+41 pictures or palettes not in the pack; 10 have a header on the disc, 31 are searched as raw bytes
+23641 files and parts, 1106 MB, code 0
+aa8911c5   32x480 raw    DISC:GT2.OVL#gz1@81712 DISC:GT2.OVL#gz1@81716 and 132293 more | start and intro, title
+1aa2a926   64x256 raw    gtmenu/eng/iconimg.dat.gz@0 | home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+330ce7ee  128x40  raw    gtmenu/eng/gtmenudat.dat#gz0@2472 | home menu
+d5b092f3  128x152 raw    gtmenu/eng/gtmenudat.dat#gz924@5228 | menu after RIGHT CROSS, menu after TRIANGLE
+2d9fae1b  128x160 raw    gtmenu/eng/gtmenudat.dat#gz919@7684 | menu after CROSS
+078cb556  256x8   raw    gtmenu/commonpic.dat@43757568 | home menu
+788ab2c9  256x8   raw    gtmenu/commonpic.dat@43773952 | home menu
+303bd3bf  256x8   raw    gtmenu/commonpic.dat@43790336 | home menu
+dc3b9a17  256x8   raw    gtmenu/commonpic.dat@43806720 | home menu
+b43a432f  256x8   raw    gtmenu/commonpic.dat@43823104 | home menu
+b567dc36  256x8   raw    gtmenu/commonpic.dat@43839488 | home menu
+ce8b7e93  256x8   raw    gtmenu/commonpic.dat@43855872 | home menu
+85df33d3  256x8   raw    gtmenu/commonpic.dat@43872256 | home menu
+b7a34b97  256x8   raw    gtmenu/commonpic.dat@43888640 | home menu
+26fe9681  256x8   raw    gtmenu/commonpic.dat@43905024 | home menu
+6c9ef847  256x8   raw    gtmenu/commonpic.dat@4456448 | menu after RIGHT CROSS, menu after TRIANGLE
+eb368314  256x8   raw    gtmenu/commonpic.dat@4472832 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+68ca9e7d  256x8   raw    gtmenu/commonpic.dat@4489216 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+8ac84e68  256x8   raw    gtmenu/commonpic.dat@4505600 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+3cf8d90a  256x8   raw    gtmenu/commonpic.dat@4521984 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+ed55bfd5  256x8   raw    gtmenu/commonpic.dat@4538368 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+3eac606f  256x8   raw    gtmenu/commonpic.dat@4554752 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+1970a6dd  256x8   raw    gtmenu/commonpic.dat@4571136 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+d155254b  256x8   raw    gtmenu/commonpic.dat@4587520 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+dc8d4957  256x8   raw    gtmenu/commonpic.dat@4603904 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+1da0c00c  256x8   raw    gtmenu/commonpic.dat@4620288 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+3bcf5966  256x8   raw    gtmenu/commonpic.dat@4636672 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+82887b44  256x8   raw    gtmenu/commonpic.dat@4653056 gtmenu/ita/gtmenudat.dat#gz207@36188 | menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+2b767f75  256x8   raw    gtmenu/commonpic.dat@6701056 gtmenu/commonpic.dat@9351168 and 1 more | menu after CROSS
+9a44ff6f  320x511 raw    DISC:SCES_123.80#gz0@544 | start and intro, title, home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+011ffca6 1024x16  raw    DISC:GT2.OVL#gz1@81712 DISC:GT2.OVL#gz1@81716 and 129733 more | start and intro
+306a1bc2   64x52  header arcade/langsel.tim.gz | start and intro, title
+b8a1fbef   64x129 header arcade/arc_key_config.tim | start and intro, title, home menu
+b4986ef4   64x156 header arcade/gt_cur_uk.tim | home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+5423f75f   64x157 header arcade/gt_items.tim | home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+e935bc83   64x247 header arcade/gtmode_font.tim | home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+3102943d  128x253 header arcade/topmenu_panels_uk.tim | title
+90bad399  128x254 header arcade/title_item.tim.gz | title
+f39ac1d4  128x256 header arcade/arc_font.tim | start and intro, title, home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE
+00116639  176x480 header arcade/l-sel.tim.gz | start and intro
+ec676079  176x480 header arcade/title_gtmode.tim.gz | title, home menu, menu after RIGHT CROSS, menu after CROSS, menu after TRIANGLE

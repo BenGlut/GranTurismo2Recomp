@@ -148,3 +148,52 @@ two calls with nothing between them. The added picture would call +0x28, +0x2C, 
 
 **Not known, to answer before any code:** whether the drawing changes something the step reads (copy the memory before and after one drawing); where the wheels, the smoke, the rear mirror and the display's clock get their
 places; how much of the 2 VBlanks a full grid of six cars leaves for a second drawing on the emulated processor; two players, who are drawn in two halves with a wait between them; menus and replays, not read.
+
+## Pictures of the courses, for an HD pack: study (disc 1, 2026-12-26)
+
+- `GT2.VOL` holds, for each course, `crsobj/<course>.trp.gz`: small pictures with 16 colours, each with its own palette and its place in the video memory. The names of the cars' pictures are `carobj/<car>.cdp.gz`
+  (day) and `.cnp.gz` (night).
+- **They reach the video memory as they are on the disc.** Read back during the race: Tahiti Road 97 of its 113 pictures, byte for byte, 96 at the place the file gives; Tahiti Dirt Route 3, 112 of 121, 109 in place.
+  The missing ones are all in one zone (x 640 to 706, y 0 to 256), which something else writes over: not explained yet.
+- **Palettes: one for each picture.** Of the shapes in the game's drawing lists, Tahiti Road used 43 pictures, 40 of them with one palette and 3 with two; the dirt course 48 of 49 with one. Not compared yet with the engine's own
+  texture counters.
+- **First pack, in the game:** `tools/assets/gt2_hdpack.py` (the two passes of the shared `dualpass.py`; a study, in no kit) made Tahiti Road and every sky, 707 pictures and 41 MB, in 30 seconds on a Mac mini.
+  With the engine's own mod "HD Texture Packs" and four times the resolution, 8,565 of the 61,108 shapes looked up in one second on the grid took a picture of the pack (cars and figures on the screen are in that total);
+  the crowd, the trees and the barriers are visibly finer. `GAME_HD=<pack> IR=4x tools/run/run.sh <build> tools/run/hd.py` takes the pair. The debug command that turns the pack off forgets which pictures
+  the game has sent: on again, nothing matches until the next loading. So one pair for each start. Not looked at yet: joints between neighbours, moving pictures, speed.
+- **A palette is not its picture's own.** Several pictures of a course load their palette at the same place (113 pictures, 74 places on Tahiti Road): the last one loaded stays, and all of them are shown with it. Checked
+  against the video memory at every place of two courses, those of the boards aside. 17 of the 113 pictures, the near road and its verge among them, had another palette in the file: the first pack named them
+  after it, and the engine did not know them. The tool now takes the one that stays.
+- **The 16 pictures that were "missing"** (x 640 to 706, y 0 to 256) are advertising boards, drawn by lot for each race from one file of 95, `.crstims.tsd.gz`, over the course's own. All 33 seen in two races are in it or in
+  the course's file. They are in the pack since then.
+- **Every file of both discs** (`tools/assets/gt2_survey.py`, counts only): 11,298 files on disc 1, 11,583 on disc 2; 3,873 on each hold pictures in the console's usual form (TIM), packed parts opened. The pack tool reads 161
+  of them: courses (126 files), skies (34), boards (1). Not read yet, TIM: names of the cars `carlogo` (3,346), wheels `carwheel` (192), small maps `crsmap` (120), Arcade menus `arcade` (52), `crstim.arc`, the program (2 inside).
+  The large maps of the course page, `arcade/course_map` (78, 51 different), are packed in a form of the game's own, "GT-ZIP", now read by `gt2_vol.gtzip`; checked against a map the game drew. Without a header: cars
+  `carobj/*.cdp` and `*.cnp` (2,220), `font/racefont.dat`; on disc 2 the menus: `gtmenu/commonpic.dat` (45 MB, strips of 8 lines), `gtmenudat.dat` and `iconimg.dat.gz` of each language.
+  The full-screen picture inside the program has a header; the game sends it without its last line. To be looked at: `dirt` (81), `license` (180), `arcade/*.gmr` (5), films in `STREAM.DAT`.
+- **From the drawn pictures back to the disc** (`gt2_missing.py`, `gt2_rawfind.c`: the CRC-32 of each picture the engine names, tried at every byte of the 6,622 different files and unpacked parts of disc 1, 485 MB; music
+  and `FAULTY.PSX` left out). Disc 1 in English, start to a race on Tahiti Road: 79 uploads that were not in the pack. 20 have a header (menus, `crstim.arc`, name of the car, map). Without a header: 14 of the cars (`carobj/*.cdp`:
+  palettes at 32 + 576 n, the picture of 256x224 dots in 4 bits at 17312), 7 of the race's figures (`font/racefont.dat`, 8 strips of 8 lines, one of them empty), 4 palettes of the sky, 1 of a car's name, 1 picture in `crstim.arc`; 4 are empty areas; 25
+  are strips of a film (24 words wide, 232 lines). Three of 16x96 words are one small view of the
+  course in direct colour (48x96 dots, looked at in captures of Tahiti Road and of the dirt route), cut in strips 16 wide as the console's film decoder gives them: so also from a film. All 79 are explained. In the four
+  other languages 36 more uploads appear, all found on the disc: their own menu pages (`topmenu_panels`, `arc_panels`, `arc_goodies`), six more of cars, 18 strips of films. No header-less picture after a normal one was drawn on this way.
+  A place found by CRC-32 alone can be chance (about once in 9 for one picture): only places that are a multiple of 4 count.
+- **Share of the shapes with a picture of the pack, scene by scene** (Mac mini, build-dev, disc 1, pack of courses, skies and boards): start, title, options, Arcade menu, choice of the car: 0 of 4,116, 7,156, 184,930, 26,388
+  and 332,866 in English, 0 too in the four other languages. Tahiti Road: 62.9 % on the grid with the cars in view, 79.0 % and 81.3 % over 40 s of race (two runs). A first count of a "second course" was Tahiti Road
+  again: the script was one page early.
+- **Second course and disc 2** (same machine): Midfield Raceway (`parma`, its pictures in the pack, 952 in all): 72.0 % on the grid, 80.0 % over 40 s, 0 of 347,289 on the page where the course is chosen. Disc 2 in English on
+  the player's build: 0 on the start, the title, the map of the town and the licence page. All 41 uploads seen there are found on the disc, 28 of them pictures without a header; all of the Midfield run too (its course page
+  shows a small film, 128x96). Other pages of disc 2 and its four other languages were not opened.
+- **After both corrections (Mac mini, build-dev, disc 1):** 787 pictures, 47 MB, 0 damaged. At two places of Tahiti Road 38,379 of 42,129 and 37,617 of 41,367 shapes looked up in a second used the pack (91 %);
+  it was 33 % and 55 %. The rest was not looked into; cars and the figures on the screen are not in the pack.
+- **Does the engine miss pictures that are in the pack?** (from the runs above, no new one) Found but not drawn: none, `applied_draws` is equal to `matched_draws` in all four readings (10,617, 5,354, and 38,379 and 37,617 in a
+  second). Not found: at the two standing places, 1,100 m apart, exactly 3,750 shapes a second have no picture (42,129 - 38,379 and 41,367 - 37,617), 150 for each of the 25 pictures the game draws, while the scenery changes.
+  So what is left there looks like things that do not depend on the place (own car, figures on the screen), not scenery; this is deduced, the shapes were not named one by one. While driving (79 to 81 %) the totals
+  cannot tell a missed picture from another car in view. `MaxVRAMWriteSplits` does nothing here: only packs in the hashed form (`config.yaml`) read it, and a pack in our form keeps the untouched parts of a rewritten picture without limit.
+- **In movement:** the same buttons from the same save state, 502 pictures at 4x, without and with the pack, both ended at the same place. Mean change from one picture to the next: 5.2 without and 5.0 with on the
+  road, 8.9 and 9.0 on the trees, so no added flicker by this figure. By eye on pictures of it: no joint that the disc's pictures do not show; the thin line along the road is there without the pack too. Letters
+  of a board seen from very near have a grey edge. 12 sound gaps were counted with the pack in this run, which steps picture by picture: to be looked at in the speed runs.
+- **Joints (Tahiti Road, figures from the pack, `tools/assets/joints.py`):** the game's shapes stop before the last texel of a picture, and the two halves of the road (64x64 each, at x 912 and 928, y 336) follow each
+  other both ways. Each picture is now enlarged beside its best neighbour of the same course, often itself; a plain border (the frame of a sign) is left alone. The worst steps where one picture follows another
+  fall from 39, 37, 26, 26 levels (of 255) to 24, 16, 18, 16; the average colour of a border moves by 2.5 (middle value), 11.1 at worst. To be judged by eye in the game.
+- All courses and skies together: 2,320 different pictures, 5.8 million points. Cars: 2,036 different pictures with up to 16 colours each, about 9,250 sets of colours: another idea is needed for them.

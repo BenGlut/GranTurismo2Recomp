@@ -1,0 +1,62 @@
+--- a/runtime/src/hd_texture_pack.cpp
++++ b/runtime/src/hd_texture_pack.cpp
+@@ -1463,7 +1463,7 @@
+     return pack ? pack->uploads.size() : 0;
+ }
+ 
+-int hd_texture_pack_match(HdTexturePack* pack,
++static int hd_match_inner(HdTexturePack* pack,
+                           const HdTextureDrawQuery* query,
+                           HdTextureMatch* out_match) {
+     if (out_match) std::memset(out_match, 0, sizeof(*out_match));
+@@ -1583,6 +1583,50 @@
+         }
+     }
+     return HD_TEXTURE_LOOKUP_FOUND;
++}
++
++int hd_texture_pack_match(HdTexturePack* pack, const HdTextureDrawQuery* query, HdTextureMatch* out_match) {
++    const int r = hd_match_inner(pack, query, out_match);
++    static unsigned long long total, found, none, not_in_pack, palette, cut, crosses, ambiguous, other;
++    static std::unordered_map<std::string, unsigned long long> top;
++    ++total;
++    if (r == HD_TEXTURE_LOOKUP_FOUND) ++found;
++    else if (r == HD_TEXTURE_LOOKUP_AMBIGUOUS) ++ambiguous;
++    else if (r != HD_TEXTURE_LOOKUP_NONE || !pack || !query) ++other;
++    else {
++        const std::vector<Rect> wanted = query_rectangles(*query);
++        std::vector<uint64_t> serials; upload_index_collect(pack, wanted, &serials);
++        const uint32_t pal = hd_texture_hash_clut(query->vram, query->vram_word_count, query->clut_x, query->clut_y, query->depth);
++        int best = 0; const Upload* u = nullptr;
++        for (uint64_t serial : serials) {
++            const auto at = pack->upload_by_serial.find(serial); if (at == pack->upload_by_serial.end()) continue;
++            const Upload& o = *at->second; int level = 1;
++            if (pack->texture_hashes.count(o.hash)) {
++                level = 2;
++                if (pack->entries.count(make_key(o.hash, pal))) {
++                    size_t area = 0; for (const Fragment& f : o.fragments) area += size_t(f.rect.width) * f.rect.height;
++                    level = area < size_t(o.width) * o.height ? 4 : 3;
++                }
++            }
++            if (level > best) { best = level; u = &o; }
++        }
++        const char* name = "no upload known";
++        if (best == 0) ++none; else if (best == 1) { ++not_in_pack; name = "not in pack"; } else if (best == 2) { ++palette; name = "other palette"; }
++        else if (best == 3) { ++crosses; name = "crosses the border"; } else { ++cut; name = "partly rewritten"; }
++        char key[200];
++        std::snprintf(key, sizeof key, "%s | upload %08x at %u,%u %ux%u pieces %zu | palette %08x at %u,%u depth %u", name, u ? u->hash : 0u, u ? unsigned(u->bounds.x) : unsigned(query->page_x),
++                      u ? unsigned(u->bounds.y) : unsigned(query->page_y), u ? unsigned(u->width) : 0u, u ? unsigned(u->height) : 0u, u ? u->fragments.size() : size_t(0), pal, unsigned(query->clut_x), unsigned(query->clut_y), unsigned(query->depth));
++        ++top[key];
++    }
++    if ((total & 0xFFFF) == 0) {
++        std::fprintf(stderr, "HDWHY total %llu found %llu no_upload %llu not_in_pack %llu other_palette %llu crosses %llu partly_rewritten %llu ambiguous %llu other %llu\n",
++                     total, found, none, not_in_pack, palette, crosses, cut, ambiguous, other);
++        std::vector<std::pair<unsigned long long, std::string>> v; for (const auto& t : top) v.push_back({t.second, t.first});
++        std::sort(v.rbegin(), v.rend());
++        for (size_t i = 0; i < v.size() && i < 400; ++i) std::fprintf(stderr, "HDTOP %llu %s\n", v[i].first, v[i].second.c_str());
++        std::fflush(stderr); total = found = none = not_in_pack = palette = cut = crosses = ambiguous = other = 0; top.clear();
++    }
++    return r;
+ }
+ 
+ int hd_texture_pack_match_draw(HdTexturePack* pack,

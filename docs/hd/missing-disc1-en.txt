@@ -1,0 +1,81 @@
+79 pictures or palettes not in the pack; 20 have a header on the disc, 59 are searched as raw bytes
+6622 files and parts, 485 MB, code 0
+7dbfcf66   16x96  NOWHERE | loading, course 1 grid, course 1 race
+682790a3   16x96  NOWHERE | loading, course 1 grid, course 1 race
+d496ac7a   24x232 NOWHERE | start and intro, title, options, arcade menu, choice of the car, choice of the course
+0ebea196   24x232 NOWHERE | start and intro, title
+d7abf71f   24x232 NOWHERE | start and intro, title
+8a5a5a1a   24x232 NOWHERE | start and intro, title
+de79e9a9   24x232 NOWHERE | start and intro, title
+ad148107   24x232 NOWHERE | start and intro, title
+8b9bb4e3   24x232 NOWHERE | start and intro, title, options, arcade menu, choice of the car, choice of the course
+e9472636   24x232 NOWHERE | start and intro, title, options, arcade menu, choice of the car, choice of the course
+f3bc0b18   24x232 NOWHERE | start and intro, title, options
+0c4734d7   24x232 NOWHERE | start and intro, title, options
+14a1f036   24x232 NOWHERE | start and intro, title, options
+c63f9ff3   24x232 NOWHERE | start and intro, title, options
+1ed8304b   24x232 NOWHERE | start and intro, title, options
+3adc4058   24x232 NOWHERE | start and intro, title, options
+95a4ee28   24x232 NOWHERE | start and intro, title, options
+bfbb110f   24x232 NOWHERE | start and intro, title, options
+2498e7e0   24x232 NOWHERE | start and intro
+51e31282   24x232 NOWHERE | start and intro
+caa4aa56   24x232 NOWHERE | start and intro
+69368212   24x232 NOWHERE | start and intro
+ff6cae8c   24x232 NOWHERE | start and intro
+3bdd5623   24x232 NOWHERE | start and intro
+b62e7e3d   24x232 NOWHERE | start and intro
+d1b488c4   16x1   raw    arcade/arc_carlogo@276 carlogo/ccrcnm--.tim@20 | choice of the car, choice of the course
+4106d031   16x1   raw    bgsobj/t_sky.bsp.gz@8344 | loading, course 1 grid, course 1 race
+59d6aaab   16x1   raw    bgsobj/t_sky.bsp.gz@12504 | loading, course 1 grid, course 1 race
+692bd607   16x1   raw    bgsobj/t_sky.bsp.gz@24 | loading, course 1 grid, course 1 race
+07316a4c   16x1   raw    bgsobj/t_sky.bsp.gz@4184 | loading, course 1 grid, course 1 race
+85952d20   16x64  raw    DISC:STREAM.DAT@203758485 crstim.arc@152 | loading, course 1 grid, course 1 race
+41c7f21b   16x96  raw    carobj/h2a0n.cdp.gz@3160 | loading, course 1 grid, course 1 race
+a5b151db   24x232 raw    DISC:STREAM.DAT@230621587 | start and intro, title, options
+7f8909b8   24x232 raw    crsobj/rev_short.tro.gz@212790 | start and intro
+aa8911c5   32x480 raw    DISC:GT2.OVL#gz1@81741 DISC:GT2.OVL#gz1@81742 and 529184 more | start and intro, title, options, arcade menu, choice of the car, choice of the course
+d7d3f10b   64x4   raw    carobj/ccrcn.cdp.gz@32 | choice of the car, choice of the course, loading, course 1 grid, course 1 race
+4ce644bf   64x4   raw    carobj/t002n.cdp.gz@32 | loading, course 1 grid, course 1 race
+ca306a37   64x4   raw    carobj/n24rn.cdp.gz@608 carobj/n24vn.cdp.gz@608 | loading, course 1 grid, course 1 race
+78a68fcf   64x4   raw    carobj/k2zzn.cdp.gz@608 | loading, course 1 grid, course 1 race
+d72a691a   64x4   raw    carobj/io19n.cdp.gz@1760 | loading, course 1 grid, course 1 race
+8503489b   64x4   raw    carobj/a28sn.cdp.gz@1760 | loading, course 1 grid, course 1 race
+58e4aef4   64x4   raw    carobj/m2g6n.cdp.gz@1760 | loading, course 1 grid, course 1 race
+b9b83e2f   64x224 raw    carobj/ccrcn.cdp.gz@17312 | choice of the car, choice of the course, loading, course 1 grid, course 1 race
+20013d75   64x224 raw    carobj/t002n.cdp.gz@17312 | loading, course 1 grid, course 1 race
+6ac2db7a   64x224 raw    carobj/n24vn.cdp.gz@17312 | loading, course 1 grid, course 1 race
+2979a8e5   64x224 raw    carobj/k2zzn.cdp.gz@17312 | loading, course 1 grid, course 1 race
+10c71753   64x224 raw    carobj/io19n.cdp.gz@17312 | loading, course 1 grid, course 1 race
+f7f695ac   64x224 raw    carobj/a28sn.cdp.gz@17312 | loading, course 1 grid, course 1 race
+3e0ceef4   64x224 raw    carobj/m2g6n.cdp.gz@17312 | loading, course 1 grid, course 1 race
+5e1021f6  128x8   raw    font/racefont.dat@0 | loading, course 1 grid, course 1 race
+96737628  128x8   raw    font/racefont.dat@8192 | loading, course 1 grid, course 1 race
+80e9945c  128x8   raw    crsobj/bill_checker.tro.gz@63613 engine/21203_n1.es@30055 and 7 more | loading, course 1 grid, course 1 race
+5e429fca  128x8   raw    font/racefont.dat@24576 | loading, course 1 grid, course 1 race
+860d1f8a  128x8   raw    font/racefont.dat@32768 | loading, course 1 grid, course 1 race
+a42878dc  128x8   raw    font/racefont.dat@40960 | loading, course 1 grid, course 1 race
+a2392a8e  128x8   raw    font/racefont.dat@49152 | loading, course 1 grid, course 1 race
+a875d19c  128x8   raw    font/racefont.dat@57344 | loading, course 1 grid, course 1 race
+9cc080fe  960x8   raw    DISC:GT2.OVL#gz1@81741 DISC:GT2.OVL#gz1@81742 and 1781825 more | start and intro, title, options, arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race
+011ffca6 1024x16  raw    DISC:GT2.OVL#gz1@81741 DISC:GT2.OVL#gz1@81742 and 518944 more | start and intro
+79363cf1    8x32  header crstim.arc | loading, course 1 grid, course 1 race
+0d6607ca   12x48  header crstim.arc | loading, course 1 grid, course 1 race
+b51c9696   20x80  header arcade/game_status_files.gz | loading, course 1 grid, course 1 race
+e8c6a96e   20x80  header arcade/game_status_files.gz | loading, course 1 grid, course 1 race
+94d11df5   20x80  header arcade/game_status_files.gz | loading, course 1 grid, course 1 race
+9ea4dc39   24x96  header crsmap/tahiti_t.tim.gz | loading, course 1 grid, course 1 race
+5156f3c6   32x128 header crstim.arc | loading, course 1 grid, course 1 race
+cc06f27a   56x34  header arcade/arc_carlogo | choice of the car, choice of the course
+306a1bc2   64x52  header arcade/langsel.tim.gz | start and intro, title, options
+b8a1fbef   64x129 header arcade/arc_key_config.tim | start and intro, title, options
+7cb815a9   64x222 header arcade/arc_other.tim | arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race
+3e2cf20b   64x234 header arcade/game_status_files.gz | loading, course 1 grid, course 1 race
+609d3ae0  128x248 header arcade/arc_goodies_uk.tim | arcade menu, choice of the car, choice of the course
+3102943d  128x253 header arcade/topmenu_panels_uk.tim | title, options, arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race
+90bad399  128x254 header arcade/title_item.tim.gz | title, options
+f39ac1d4  128x256 header arcade/arc_font.tim | start and intro, title, options, arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race
+00116639  176x480 header arcade/l-sel.tim.gz | start and intro
+f1f48d8c  176x480 header arcade/title_arcade.tim.gz | title, options, arcade menu, choice of the car, choice of the course
+683e25fa  256x250 header arcade/arc_maker.tim | arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race
+dbe04943  320x256 header arcade/arc_panels_uk.tim | arcade menu, choice of the car, choice of the course, loading, course 1 grid, course 1 race

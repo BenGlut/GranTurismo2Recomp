@@ -12,7 +12,15 @@ export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER="${GAME_AUDIO:-dum
 listening() { lsof -nP -iTCP:4376 -sTCP:LISTEN >/dev/null 2>&1; }
 for _ in $(seq 360); do listening || break; sleep 5; done            # another run of this game: wait for it, half an hour at most
 listening && { echo "port 4376 is in use"; exit 1; }
-G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
+# GAME_HD=<pack folder made by tools/assets/gt2_hdpack.py>: with the option "HD Texture Packs" on and this pack, as links; the option file is put back at the end.
+MODS="$DIR/mods"; PACK="$MODS/texture-packs/$( [ "$DISC" = 1 ] && echo SCES-02380 || echo SCES-12380)"
+hd_off() { [ -n "${GAME_HD:-}" ] || return 0; rm -f "$PACK/Hashes.ini" "$PACK/gt2-texture-replacements"; mv -f "$MODS/state.toml.before" "$MODS/state.toml"; }
+if [ -n "${GAME_HD:-}" ]; then
+  GAME_HD="$(cd "$GAME_HD" && pwd)"; [ -f "$GAME_HD/Hashes.ini" ] && [ ! -e "$PACK/Hashes.ini" ] || { echo "no pack in $GAME_HD, or one is there already"; exit 1; }
+  mkdir -p "$PACK/replacements"; [ -f "$MODS/state.toml" ] || echo 'format_version = 2' > "$MODS/state.toml"; cp "$MODS/state.toml" "$MODS/state.toml.before"; ln -s "$GAME_HD/Hashes.ini" "$GAME_HD/gt2-texture-replacements" "$PACK/"
+  printf '\n[[package]]\nid = "psx.enhancement.hd-textures"\n\n[[feature]]\npackage_id = "psx.enhancement.hd-textures"\nid = "hd-textures"\nenabled = true\n' >> "$MODS/state.toml"
+fi
+G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }; hd_off' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
   ( cd "$DIR" && exec ./$EXE --no-launcher "$1" --game $CFG --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port 4376 ${GAME_ARGS:-} ) > logs/game.log 2>&1 &
