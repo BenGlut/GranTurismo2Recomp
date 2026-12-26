@@ -228,3 +228,6 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
 - **The figures of the race stay original.** `font/racefont.dat` goes up in strips of 8 lines and its figures are taller: the engine takes a picture only for a shape that lies inside one upload.
 - **The 24 pictures in direct colour** (`arcade/arc_topmenu*`) are the title page of another edition ("Arcade Mode, Gran Turismo, Replay Theater"); none was seen in the video memory in the five languages.
 - **Whole pack of disc 1 without the cars** (Mac mini M4, 4 processes): 8,730 pictures, 484 MB, 7 min 37 s.
+- **Scene by scene, the pack of disc 1 without the cars** (Mac mini M4, build-next, 4x, `tools/run/hdscenes.py`, 2026-12-27; `docs/hd/hdscenes-*.json`): title, options and Arcade menu 100 % in the five languages; the race on
+  Midfield Raceway 92.8 % (1,580,322 of 1,702,677 shapes). In that race three kinds of pictures were not in the pack: the cars (made since), and a soft round spot of 64 x 64 dots (`crstim.arc`, a glow or smoke: nothing
+  to gain). The figures of the race are in the pack but are drawn over two uploads. In the menus: the opening film, the small moving view of a course (16 x 96 words, seven or eight at a time, not on the disc as such).
