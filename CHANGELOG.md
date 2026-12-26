@@ -2,6 +2,16 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.1.1 - 2026-12-26
+
+Corrections, and more of the Arcade disc played. By test scripts on an Apple M4, no person yet.
+
+- The memory no longer grows race after race. In the same test, at the console's resolution, 0.1.0 went from 503 MB in the menu to 705 MB after three
+  races; this version stays between 194 and 198 MB over seven. 0.1.0 kept the engine's test histories, which filled up little by little.
+- Two more courses driven to the finish, Midfield Raceway and High Speed Ring; two laps of a rally course, Tahiti Dirt Route 3; a race for two players
+  on a split screen, to its result.
+- French, Italian, German and Spanish: title, options and menus seen up to the choice of the car.
+
 ## 0.1.0 - 2026-12-26
 
 First version, for the two European discs (SCES-02380 and SCES-12380): one kit for both.

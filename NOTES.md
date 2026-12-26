@@ -140,13 +140,13 @@ One race on each, so differences this small say nothing yet: the second round is
 | `road:2` Midfield Raceway | two laps to the finish, results, back to the menu | 0 | 243 instructions |
 | `two:1` 2 Player Battle, Tahiti Road, one car for each pad | two laps to the finish in split screen, "Player 1 wins", results, then the replay | 0 | 179 |
 | `rally:1` Tahiti Dirt Route 3 | two whole laps (3:03.5 and 3:02.4), best lap kept; this mode shows no total of laps and no finish came. Leaving by the pause menu was not tried to its end | 0 | 153 |
-| `road:3` High Speed Ring | two laps to the finish, results, back to the menu | not counted | 321 |
+| `road:3` High Speed Ring | two laps to the finish, results, back to the menu | 0 | 318 |
 | `road:4` | the list has three courses at the start and begins again: Tahiti Road, to the finish | not counted | 396 |
-| `lang:2` French, `lang:3` Italian, `lang:4` German, `lang:5` Spanish | title, options and menus right up to the choice of the car | 0 in French, not counted in the others | 85 to 88 |
+| `lang:2` French, `lang:3` Italian, `lang:4` German, `lang:5` Spanish | title, options and menus right up to the choice of the car | 0 | 85 to 88 |
 
 The German level menu says "Nornal": it is one picture of the whole word, so most likely the disc's own; not compared with a console.
 
-"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
+"Not counted": a player's program on engine 385bc0d6, whose count always says 0 (corrected in 4fb9550b). `road:2`, `road:3`, `two:1` and `lang:3` to `lang:5` were played again on edd0ae72, with the true count. No gap in the sound in any of these. Pictures looked at by eye: nothing wrong seen. The pads were the debug server's, no real controller.
 
 ## 50 pictures a second in races: study, no code yet (disc 1, read in memory during a race on Tahiti Road, 2026-12-26)
 
