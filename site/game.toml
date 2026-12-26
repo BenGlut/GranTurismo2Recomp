@@ -45,4 +45,4 @@ area = "Gran Turismo Mode"
 state = "A car bought, licence test B-1, a Sunday Cup race, saved and loaded again, by a script, on an Apple M4"
 
 [[known_issues]]
-text = "Not released yet: no kit was tested."
+text = "Not released yet. A trial macOS kit was played on one Mac; no Windows or Linux kit exists yet."

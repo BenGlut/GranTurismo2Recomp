@@ -49,8 +49,12 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   with both. macOS's own bash 3.2 is enough to make it.
 - Disc 1 played from that kit: two laps against five cars to the results and back to the menu, no unknown code, one sound gap in 8 minutes on a very busy computer
   (load 63). Speed and sound on a quiet computer with a real sound device are not measured.
+- Disc 2 played from the same kit: a used car bought, licence B-1 passed, a Sunday Cup race, the game saved; after a new start 3677 credits and the car in the
+  garage. No unknown code; one sound gap in 13 minutes, the first of them with load 63.
 - The setup window said "1 of 2 located, all discs are required" with the only disc its program needs. Generate worked all the same. The setup host read the whole
   `discs` list and not `program_discs`; corrected in the framework (branch `setup-program-discs`, 74feced6, with its test), not in our pin yet.
+  A kit made with it was opened for both programs: each asks for its own disc only. Its Generate button is lower: with that pin, `SETUP_CLICK=374,783` in
+  `tools/run/player.sh`.
 
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 
