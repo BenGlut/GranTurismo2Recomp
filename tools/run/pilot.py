@@ -3,7 +3,7 @@ It reads where the cars are, keeps the way and the speed of each opponent, and f
 Race part of the code (scene.py): six cars of 0xB40 bytes at 0x800A9530, the player first; in a car: 0x9D8, 0x9DC, 0x9E0 = place (x, height, z),
 0x9C4 = its turn matrix, nine signed halves of 4096; forward = minus the third column; 0x7BC = its lap (0 before the line, 3 once a race of two laps is done). Read in the running game, disc 1."""
 import math, os, struct, time
-from steps import call, ram, put, frame, say, W
+from steps import call, ram, put, press, frame, say, W
 CARS, SIZE, N = 0x800A9530, 0xB40, 6
 BRAKE = 6.0                                 # metres a second lost each second when it slows down
 SIDE = 'LEFT', 'RIGHT'                      # RIGHT makes the angle atan2(forward z, forward x) grow: seen in the first races
@@ -24,6 +24,9 @@ def advance(to):
     """Wait for this picture of the game. film.py puts its own in place, which makes the pictures one by one."""
     while (f := frame()) < to: time.sleep(0.002)
     return f
+def pages(lines):
+    """After an Arcade race, its Results on the screen: the replay is left, then RESULTS, then the menu Replay / Try Again / Save Replay / Exit. lines = 1: again; 3: out."""
+    for key, rest in [('CROSS', 700), ('START', 100), ('DOWN', 40), ('CROSS', 700), ('CROSS', 500)] + [('DOWN', 40)] * lines + [('CROSS', 200)]: press(key, after=rest)
 def drive(over, limit=420, see=None, every=10, look=2, near=10):
     """Drive until over() says yes. `see(seconds, bytes of the cars)` is called every `every` seconds. Returns the seconds driven, or None.
     Time is counted in pictures of the game (50 a second), one look every `look` pictures, speeds over `near` pictures: the cars move at 25 a second."""

@@ -22,5 +22,5 @@ t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=float(sys.argv[1] if len(sys
 say('laps', pilot.laps(), 'after', t)
 if t is None: fail('the race did not end')
 for k in range(4): frames(100); shot('end')
-reach('menu again', lambda: scene() != 'race', keys='START DOWN CROSS', limit=120)
+pilot.pages(3); reach('menu again', lambda: scene() != 'race', keys='CROSS', limit=30)
 shot('after'); report()
