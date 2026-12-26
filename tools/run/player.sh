@@ -6,7 +6,7 @@
 #  play   open the built program, press PLAY, then disc 1: one Arcade race; disc 2: tools/run/gt1.py (car, licence, race, save), then a second start and load
 #  soak   disc 1: PLAY, then SOAK_MIN (30) minutes of races at normal speed
 # The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
-source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
+source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,707}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
 export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
 port() { lsof -nP -iTCP:4376 -sTCP:LISTEN >/dev/null 2>&1; }
