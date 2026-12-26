@@ -51,6 +51,10 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
 - The opening film uses two buffers, at x 0 and x 480 (320x256, 24-bit). The game sends the language screen's texture (176x480 at x 384) before it
   leaves 24-bit: psxrecomp took it for a film picture and dropped it. Corrected in the framework, seen right with OpenGL.
 
+- The first start after a build interprets about 615,000 instructions before the first menu (both discs, Mac mini): small pieces of code near 0x2000 and
+  0xD000 (the BIOS in memory) and 0x86000 are not in the recipes. The runtime compiles them meanwhile and keeps them in `build-release/cache`: the next
+  start interpreted 79 up to the map of disc 2.
+
 ## Gran Turismo Mode (disc 2, seen in the running game, Mac mini, 2026-12-26)
 
 - The cars, their places and their laps are at the same addresses as on disc 1. The menus of a licence test and of a single race belong to the race's
