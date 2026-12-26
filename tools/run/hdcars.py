@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """hdcars.py <colour> <day|night> [seconds]: with GAME_HD=<pack> IR=4x: the cars of one Arcade race seen in the running game: which of their skins are in the pack, pictures at 4x, memory.
-colour = how many times RIGHT is pressed on the page of the colour. night: the list of courses has only days at the start, so the test sets the night flag of Tahiti Road, in the memory of the
+colour = how many times DOWN is pressed on the page of the car (the colours are listed there); two more in a night race. night: the list of courses has only days at the start, so the test sets the night flag of Tahiti Road, in the memory of the
 running game only (its entry of .crsinfo; bit 0 of the flags): the game then takes the cars' pictures and models of the night, on the same course. Names no file of the game, writes only checksums and pictures of the game."""
 import ctypes, json, re, subprocess
 from steps import *
@@ -21,8 +21,8 @@ def skins():
 reach('title', lambda: scene() == 'title', keys='START CROSS'); reach('arcademenu', lambda: scene() == 'arcademenu', keys='CROSS'); frames(200); memory('menu')
 for k in range(7):
     press('CROSS', after=300); big(f'page-{k + 1}')
-    if k == 4:
-        for t in range(TIMES): press('RIGHT', after=60); big(f'colour-{t + 1}')
+    if k == 3:
+        for t in range(TIMES + 2 * NIGHT): press('DOWN', after=100); big(f'colour-{t + 1}')
 if NIGHT:
     m = b''.join(ram(0x80000000 + a, 0x10000) for a in range(0, 0x200000, 0x10000)); at = [i.start() for i in re.finditer(re.escape(ROAD), m)]; print('entries of Tahiti Road in memory:', [hex(a) for a in at])
     if not at: fail('the table of the courses is not in memory')

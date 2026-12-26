@@ -222,3 +222,9 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   other both ways. Each picture is now enlarged beside its best neighbour of the same course, often itself; a plain border (the frame of a sign) is left alone. The worst steps where one picture follows another
   fall from 39, 37, 26, 26 levels (of 255) to 24, 16, 18, 16; the average colour of a border moves by 2.5 (middle value), 11.1 at worst. To be judged by eye in the game.
 - All courses and skies together: 2,320 different pictures, 5.8 million points. Cars: 2,036 different pictures with up to 16 colours each, about 9,250 sets of colours: another idea is needed for them.
+- **0.2.0, the cars** (hdtool c65e8a1, `tools/assets/gt2_cars.py`). A skin (256 x 224 dots, 4 bits) is drawn with 16 palettes at once; the model names the palette of every shape, and no dot is claimed by two (30
+  cars tried of 1,110). One picture for each skin, `T-index.png`, holds palette entries and so follows every colour. 2,036 different skins: 921 whole drawings and 3,137 small ones laid over a drawing that another
+  skin shares. Mac mini, build-next, disc 1, 4x, six cars on Tahiti Road, Easy, 40 s of race, a pack of 2,090 pictures: every skin found (7 of 7 and 6 of 6), 91.0 % and 90.9 % of the shapes; 585 MB, 626 at the highest.
+- **The figures of the race stay original.** `font/racefont.dat` goes up in strips of 8 lines and its figures are taller: the engine takes a picture only for a shape that lies inside one upload.
+- **The 24 pictures in direct colour** (`arcade/arc_topmenu*`) are the title page of another edition ("Arcade Mode, Gran Turismo, Replay Theater"); none was seen in the video memory in the five languages.
+- **Whole pack of disc 1 without the cars** (Mac mini M4, 4 processes): 8,730 pictures, 484 MB, 7 min 37 s.
