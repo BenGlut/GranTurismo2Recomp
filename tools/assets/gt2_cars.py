@@ -17,8 +17,8 @@ def shapes(b):
                 r = b[at + start + 28 * i + 16:at + start + 28 * i + 28]; c = r[2] | r[3] << 8; yield (c >> 6 & 3) * 4 + (c & 3), ((r[0], r[1]), (r[4], r[5]), (r[8], r[9])) + (((r[10], r[11]),) if four else ())
         at += off[8] + 28 * q
 
-def parts(b):
-    """model -> for each dot of the skin, its palette. A dot that no shape shows takes the one of a dot beside it"""
+def parts(b, bare=False):
+    """model -> for each dot of the skin, its palette. A dot that no shape shows takes the one of a dot beside it; bare: it is 255"""
     row = [bytearray(b'\xff' * W) for _ in range(H)]
     for c, p in shapes(b):
         ys = [y for _, y in p]
@@ -28,6 +28,7 @@ def parts(b):
                 if y0 == y1: xs += [x0, x1] if y == y0 else []
                 elif min(y0, y1) <= y <= max(y0, y1): xs.append(x0 + (x1 - x0) * (y - y0) / (y1 - y0))
             a, z = int(min(xs)), min(int(-(-max(xs) // 1)) + 1, W); old = row[y][a:z]; row[y][a:z] = bytes(c if v == 255 else v for v in old) if any(v != 255 for v in old) else bytes([c]) * (z - a)
+    if bare: return b''.join(row)
     for r in row:                                                         # along the line, then from the line beside
         k = next((v for v in r if v != 255), 255)
         for x in range(W):
