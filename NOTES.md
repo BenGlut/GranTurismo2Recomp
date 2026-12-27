@@ -69,6 +69,10 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   menu, then 307.8, 334.9, 337.2 and 334.6 MB after each race; the highest moment 390.6 MB. No unknown code, no sound gap (silent test device), 621,948 instructions interpreted in 28 minutes. 0.1.0's kit went from 643
   to 861 MB in 30 minutes on one course. Disc 2 of this kit was set up and its window opened, not played: its way (car, licence, race, save, load) was played on the same engine and configuration, built on the Mac mini.
 
+- **Engine 64014b5e (0.2.0), no HD, 4x, Mac mini M4, 2026-12-27**, our own build, silent test device: disc 1, six races of three laps on one course in 40 minutes: 289.9 MB after the first, 300.6 after each of the
+  five others, highest moment 363.0 MB. Four races on three courses (`tools/run/memory_tour.py 4 36`, normal speed): 298.3, 304.0, 316.8, 305.0 MB, highest moment 393.4 MB. No unknown code, no sound gap in either.
+  Before them one race of disc 1 and disc 2's way (licence, race, prize, save) were played to the end: no unknown code, no sound gap.
+
 ## The running race (read in memory, disc 1, Mac mini, 2026-12-26)
 
 - Six cars of 0xB40 bytes at 0x800A9530, the player first. In a car: 0x7BC = lap (0 before the line; opponents reach 2 and 3 at each passage),
