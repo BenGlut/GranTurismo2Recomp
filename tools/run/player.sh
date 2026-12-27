@@ -28,8 +28,8 @@ game() { # <name> <script> [arguments]: PLAY in the window, the script, then sto
 }
 case "$3" in
 update) Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; unzip -qo "$Z" -d "$K" || exit 1; K="$(cd "$K" && pwd)"; cd "$K" || exit 1; T=$(date +%s); old=$(cat build-release/psx_game_version.txt); echo "VERSION $(cat VERSION), built $old"
-  # the note of the update moves the button down: UPDATE_CLICK; "none" = only a picture
-  S="wait:120;shot:$L/update1.png"; [ "${UPDATE_CLICK:=374,803}" = none ] && S="$S;quit" || S="$S;click:$UPDATE_CLICK;wait:600;shot:$L/update2.png;wait:54000"
+  # the note of the update is one line shorter than the usual text, the button moves up: UPDATE_CLICK; "none" = only a picture
+  S="wait:120;shot:$L/update1.png"; [ "${UPDATE_CLICK:=374,765}" = none ] && S="$S;quit" || S="$S;click:$UPDATE_CLICK;wait:600;shot:$L/update2.png;wait:54000"
   run() { env -i LNG_FORCE_USABLE_BOUNDS="$LNG_FORCE_USABLE_BOUNDS" KIT_PATH="$KIT_PATH" PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$1" CUE="$CUE" EXE="$EXE" zsh -lc 'export PATH="${KIT_PATH:-$PATH}"; exec ./$EXE --disc "$CUE"'; }
   run "$S" > "$L/update.log" 2>&1 & R=$!
   [ "$UPDATE_CLICK" = none ] && { wait $R; R=""; grep "codegen_setup" "$L/update.log"; exit 0; }
