@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """coverage.py <disc 1 .cue> <disc 2 .cue> <version> <where> [courses-*.json...]: writes docs/hd-coverage.json (what the release needs: how much of what is drawn has an HD picture, scene by scene, and which files
-of the two discs are read) from docs/hd/hdscenes-*.json and the files of courses.py. Counts only. The engine's two counters are read a moment apart: a scene may find a few more shapes than it asked for; it is then written as all of them."""
+of the two discs are read) from docs/hd/hdscenes-*.json and the files of courses.py. Counts only. What counts is what was drawn in HD (applied_draws); a shape that only has a picture in the pack
+(matched_draws) stands beside it, under "compared". The engine's counters are read a moment apart: a scene may find a few more shapes than it asked for; it is then written as all of them."""
 import glob, json, os, sys
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, W + '/tools/assets')
 import gt2_vol as g
-LANG = dict(zip('12345', ('English', 'French', 'German', 'Italian', 'Spanish'))); scenes = {}
+LANG = dict(zip('12345', ('English', 'French', 'German', 'Italian', 'Spanish'))); scenes = {}; compared = {}
 for f in sorted(glob.glob(W + '/docs/hd/hdscenes-*.json')):
     disc, lang, course = f[:-5].split('-')[-3:]
     for name, v in json.load(open(f)).items():
         a, b = v['count']; key = f'disc {disc}, {LANG[lang]}, {name}'
         if course not in '01' and 'course' not in name: continue                          # the same way there as for the first course
+        if 'matched' not in v: sys.exit(f'{f}: counted before hdscenes.py read applied_draws: run it again')
         if b: scenes[key] = [min(a, b), b]
+        if v['matched']: compared[key] = [min(a, v['matched']), v['matched']]
 for f in sys.argv[5:]:
-    for name, r in json.load(open(f))['rows'].items(): scenes['race on ' + name] = [min(r['hd'], r['shapes']), r['shapes']]
+    for name, r in json.load(open(f))['rows'].items(): scenes['race on ' + name] = [min(r['hd'], r['shapes']), r['shapes']]; compared['race on ' + name] = [min(r['hd'], r['matched']), r['matched']]
 READ = ('arcade/', 'carlogo/', 'carwheel/', 'crsmap/'); files = dict(looked_at=0, with_pictures=0, read_by_the_tool=0)
 def pictures(n):
     """does this file hold pictures? from docs/hd/survey-disc*.txt, and the forms without a header that NOTES.md names"""
@@ -37,4 +40,4 @@ LEFT = ["The figures and words shown during a race (font/racefont.dat, both disc
         "Films and the small moving view of a course in the menus: video.",
         "24 pictures in direct colour of another edition's title page (arcade/arc_topmenu*): never seen in the video memory.",
         "Each disc holds the same pictures of cars, courses and Arcade menus: they are counted twice in the files, once in the pack."]
-json.dump(dict(version=sys.argv[3], where=sys.argv[4], scenes=scenes, files=files, left_out=LEFT), open(W + '/docs/hd-coverage.json', 'w'), indent=1); print(len(scenes), 'scenes', files)
+json.dump(dict(version=sys.argv[3], where=sys.argv[4], counter='applied_draws', scenes=scenes, compared=compared, files=files, left_out=LEFT), open(W + '/docs/hd-coverage.json', 'w'), indent=1); print(len(scenes), 'scenes', files)

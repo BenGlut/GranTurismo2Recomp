@@ -31,7 +31,7 @@ def play(i, end):
         while j < end and keys[j] == keys[i]: j += 1
         step(j - i, keys[i]); i = j
 log = f'{W}/logs/game.log'; play(0, before); z = os.path.getsize(log); a = call('hd_textures'); c = cpu(); play(before, len(keys)); d = cpu() - c; b = call('hd_textures'); z2 = os.path.getsize(log); n = len(keys) - before
-q, m = b['draw_queries'] - a['draw_queries'], b['matched_draws'] - a['matched_draws']; end = [[round(v, 3) for v in x] for x in pilot.cars()[0]]
-print(f'HDAB {n} pictures, looked up {q}, in the pack {m}, {100 * m / max(q, 1):.2f} %, {d / n * 1000:.2f} ms of processor for a picture; diagnostic {b.get("diagnostic")!r}; same end: {end == [[round(v, 3) for v in x] for x in t["end"]]}'); report()
+q, m, h = (b[k] - a[k] for k in ('draw_queries', 'matched_draws', 'applied_draws')); end = [[round(v, 3) for v in x] for x in pilot.cars()[0]]
+print(f'HDAB {n} pictures, looked up {q}, in the pack {m}, {100 * m / max(q, 1):.2f} %, drawn in HD {h}, {100 * h / max(q, 1):.2f} %, {d / n * 1000:.2f} ms of processor for a picture; diagnostic {b.get("diagnostic")!r}; same end: {end == [[round(v, 3) for v in x] for x in t["end"]]}'); report()
 open(f'{W}/logs/hdab.log', 'w').write(open(log, errors='replace').read()[z:z2])                # what the engine wrote during the race (the study build says why a shape found nothing)
 print('config:', [l for l in open(log, errors='replace') if 'config.yaml' in l][:3])

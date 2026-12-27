@@ -34,5 +34,5 @@ while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0][1:
 h = call('hd_textures'); t0 = time.time(); last = [0]
 def see(t, d):
     if time.time() - last[0] > 3: last[0] = time.time(); big(f'race-{int(time.time() - t0):03d}')
-pilot.drive(lambda: time.time() - t0 > LONG, limit=LONG + 30, see=see); z = call('hd_textures'); q, m = z['draw_queries'] - h['draw_queries'], z['matched_draws'] - h['matched_draws']
-memory('race'); s = skins(); print('skins', json.dumps(s), sum(s.values()), 'of', len(s), 'in the pack'); print(f'shapes {q}, in the pack {m}, {100 * m / max(q, 1):.1f} %'); print('hd_textures', {k: v for k, v in z.items() if isinstance(v, (int, float))}); report()
+pilot.drive(lambda: time.time() - t0 > LONG, limit=LONG + 30, see=see); z = call('hd_textures'); q, m, n = (z[k] - h[k] for k in ('draw_queries', 'matched_draws', 'applied_draws'))
+memory('race'); s = skins(); print('skins', json.dumps(s), sum(s.values()), 'of', len(s), 'in the pack'); print(f'shapes {q}, in the pack {m}, {100 * m / max(q, 1):.1f} %, drawn in HD {n}, {100 * n / max(q, 1):.1f} %'); print('hd_textures', {k: v for k, v in z.items() if isinstance(v, (int, float))}); report()

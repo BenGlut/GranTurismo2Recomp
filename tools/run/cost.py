@@ -15,9 +15,10 @@ reach('race', lambda: scene() == 'race' and pilot.placed(), keys='CROSS', limit=
 while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
     put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
     if k > 400: fail('the cars never started')
-rows = []; c0 = last = cpu(); f0 = at = frame(); t0 = time.time()
+KEYS = 'draw_queries', 'matched_draws', 'applied_draws'; h0 = call('hd_textures'); rows = []; c0 = last = cpu(); f0 = at = frame(); t0 = time.time()
 def see(t, d):
     global last, at
     c, f = cpu(), frame(); rows.append((c - last) / (f - at) * 1000); last, at = c, f
 t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=480, see=see, every=5); c, f, w = cpu() - c0, frame() - f0, time.time() - t0; rows.sort()
-print(f'COST {c / f * 1000:.2f} ms of processor for a picture (middle {rows[len(rows) // 2]:.2f}, worst 5 seconds {rows[-1]:.2f}); {f} pictures, {f / w:.2f} a second; race driven in {t} s', flush=True); report()
+print(f'COST {c / f * 1000:.2f} ms of processor for a picture (middle {rows[len(rows) // 2]:.2f}, worst 5 seconds {rows[-1]:.2f}); {f} pictures, {f / w:.2f} a second; race driven in {t} s', flush=True)
+h = call('hd_textures'); print('HD shapes looked up, with a picture, drawn in HD:', *(h.get(k, 0) - h0.get(k, 0) for k in KEYS), flush=True); report()

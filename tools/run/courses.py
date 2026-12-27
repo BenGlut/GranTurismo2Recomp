@@ -25,7 +25,7 @@ def footprint():
     """what the game holds now, and the most it ever held, in MB, as macOS counts it"""
     b = (ctypes.c_uint64 * 64)(); ctypes.CDLL(None).proc_pid_rusage(PID, 4, b); return b[9] / 1048576, b[30] / 1048576
 def now():
-    h, a = call('hd_textures'), call('audio_stats'); return dict(t=time.time(), f=frame(), q=h.get('draw_queries', 0), m=h.get('matched_draws', 0), gaps=a['underruns'] + a['out']['underruns'], host=a['taps'][2]['frames'], heard=a['taps'][0]['audible'])
+    h, a = call('hd_textures'), call('audio_stats'); return dict(t=time.time(), f=frame(), q=h.get('draw_queries', 0), m=h.get('matched_draws', 0), a=h.get('applied_draws', 0), gaps=a['underruns'] + a['out']['underruns'], host=a['taps'][2]['frames'], heard=a['taps'][0]['audible'])
 def outline():
     """the line of the course, once it is read twice the same: the game may still be loading it when the grid is shown"""
     last = None
@@ -55,8 +55,8 @@ for c in todo:
     while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0], first)) < 3 and k < 400: put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
     if k >= 400: bad.append(ALL[c] + ': no car moved'); shot('stuck'); continue
     a = now(); pilot.drive(lambda: time.time() - a['t'] > LONG, limit=LONG + 30); b = now(); shot(ALL[c].replace(' ', '-')); s = b['t'] - a['t']; q = b['q'] - a['q']
-    r = rows[ALL[c]] = dict(metres=long, fps=round((b['f'] - a['f']) / s, 2), gaps=b['gaps'] - a['gaps'], host=round((b['host'] - a['host']) / 44100 / s, 2), heard=round((b['heard'] - a['heard']) / 44100, 1), shapes=q, hd=b['m'] - a['m'], memory=round(footprint()[0], 1), peak=round(footprint()[1], 1), unknown=call('dispatch_stats')['miss_total'])
-    print(f"{ALL[c]:24} {r['metres']:6} m  {r['fps']:5.2f} a second  gaps {r['gaps']}  sound taken {r['host']:.2f}  heard {r['heard']} s  HD {100 * r['hd'] / max(q, 1):5.1f} % of {q}  {r['memory']:.0f} MB, {r['peak']:.0f} at the highest  unknown {r['unknown']}", flush=True)
+    r = rows[ALL[c]] = dict(metres=long, fps=round((b['f'] - a['f']) / s, 2), gaps=b['gaps'] - a['gaps'], host=round((b['host'] - a['host']) / 44100 / s, 2), heard=round((b['heard'] - a['heard']) / 44100, 1), shapes=q, hd=b['a'] - a['a'], matched=b['m'] - a['m'], memory=round(footprint()[0], 1), peak=round(footprint()[1], 1), unknown=call('dispatch_stats')['miss_total'])
+    print(f"{ALL[c]:24} {r['metres']:6} m  {r['fps']:5.2f} a second  gaps {r['gaps']}  sound taken {r['host']:.2f}  heard {r['heard']} s  HD {100 * r['hd'] / max(q, 1):5.1f} % of {q}, {100 * r['hd'] / max(r['matched'], 1):.2f} % of those with a picture  {r['memory']:.0f} MB, {r['peak']:.0f} at the highest  unknown {r['unknown']}", flush=True)
 v = subprocess.run(['vmmap', '-summary', str(PID)], capture_output=True, text=True).stdout; open(f"{W}/logs/memory-courses.txt", 'w').write(v); peak = footprint()[1]
 m = [r['memory'] for r in rows.values()]; print('memory added by the last ten courses:', f'{m[-1] - m[-11]:+.1f} MB' if len(m) > 10 else 'too few courses')
 json.dump(dict(rows=rows, peak=round(peak, 1)), open(f"{W}/logs/courses-{WHICH.replace('/', 'of').replace(' ', '-').replace(',', '_')}.json", 'w'), indent=1)
