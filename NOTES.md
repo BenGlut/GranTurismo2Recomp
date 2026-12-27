@@ -276,7 +276,7 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   strips of 512 x 8 dots. The tiles lie in no order, so a screen is drawn whole and then cut. The texts: `gtmenudat.dat` of each language, about 3,380 gzip parts (the low two bits of a place are not part of it), a list "GMLL" of the same
   entries, 1,024 bytes of palettes, then one picture of 512 dots in 4 bits, sent whole. Checked: the pictures that the game sent for its home menu are strips of screen 443. The common pictures: 8,600 different strips, 349 pages of the AI
   (the whole pack of 0.2.0: 769). The texts: about 3,095 different pictures in each language, about 5,000 pages each: too long for the AI. The home menu, a list of cars and a list of races made with both passes and looked at outside
-  the game: no joint between tiles.
+  the game: no joint between tiles. All 458 screens, both passes, Mac mini M4, 3 processes, other jobs beside: 838 s, 8,600 pictures, 139 MB on disk, 7,272 MB of memory at the highest (to be brought down before it goes in a kit).
 - **Common tool of 0.2.0: hdtool 6838abb** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
   0 square far from the original, 24 before. `--directml` (Windows, NVIDIA, by levraigreg's way) was not tried here.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
