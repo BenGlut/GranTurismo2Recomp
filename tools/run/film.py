@@ -4,7 +4,8 @@ sound of the same moment (sound.wav), stills, take.txt. Start it through run.sh 
 by picture with pilot.py at the wheel; its buttons are noted and played again from the same save state, at a stretch, for the sound.
 view = how many times R1 is pressed right after the start (another camera).
 The buttons are kept in inputs.json. With IR=4x in front of run.sh, film.py <folder> of=<take>: the same buttons from the save state that take left (same program,
-same saves-test folder), the same numbers, at 4x; it fails when the cars do not end at the same places."""
+same saves-test folder), the same numbers, at 4x; it fails when the cars do not end at the same places.
+NOSOUND=1: no sound.wav, for a player's build, which cannot record it."""
 import json, math, struct, wave
 from concurrent.futures import ThreadPoolExecutor
 from steps import *
@@ -78,6 +79,9 @@ def again(i, end):
         j = i
         while j < end and keys[j] == keys[i]: j += 1
         step(j - i, keys[i]); i = j
+if os.environ.get('NOSOUND'):
+    again(0, len(keys)); same = places() == end; say('played again:', 'the same' if same else 'NOT THE SAME')
+    json.dump(dict(before=before, keys=keys, end=[list(c) for c in end]), open(f'{OUT}/inputs.json', 'w')); report(); sys.exit(0 if same else 1)
 again(0, before); a = tap(); again(before, len(keys))
 b = tap(); same = places() == end; say('played again:', 'the same' if same else 'NOT THE SAME'); r = ok(call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(a), count=str(b - a)))
 w = wave.open(f'{OUT}/sound.wav'); d = struct.unpack(f'<{w.getnframes() * 2}h', w.readframes(w.getnframes())); sec = w.getnframes() / w.getframerate()

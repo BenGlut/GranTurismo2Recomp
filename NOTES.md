@@ -72,8 +72,9 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   - Set up: Mac mini M4, 121 s for disc 1, 85 s for disc 2 added to it; MacBook M1, 261 s for disc 1. `player_build.sh` OK on the three programs.
   - Mac mini: one click on the HD switch, 1,464 s to the end of the pack with PLAY at once after it (10,734 pictures, 680 MB, 10,777 files and folders under `mods`), a race in the same launcher (90.3 % HD), then closed, opened again, PLAY
     and a second race (90.1 %). 7 of 7 cars in the pack each time, 0 unknown code, 0 sound gap (silent test device), 1.2 GB at the highest. The AI program came from this computer's copy: **its first download was not tested**, nor the button Cancel.
-  - Every car picture of that pack against the game's own (`tools/run/skincheck.py`): still in the queue when this was written, no result yet.
+  - Every car picture of that pack against the game's own (`tools/run/skincheck.py`, outside the game): 2,220 skins (day and night) in 2,036 pictures, 0 square far from the original, 0 speck. The pack holds every skin of both discs.
   - Disc 2 with that pack: car bought, licence B-1 (silver), a Sunday Cup race of 346 s on Tahiti Road, 88.2 % of 12,406,435 shapes in HD, 49.75 pictures a second, saved, closed, loaded again with its car and its 3,677 credits. 0 unknown code, 0 gap.
+  - The picture of the README (`docs/screenshots/hd-pair.jpg`): `film.py` with `NOSOUND=1`, 502 pictures of one race at 4x with the disc's textures, then the same buttons with this pack: the cars end at the same places. Picture 320.
   - Pause menu and messages read by eye on both discs, HD on: Continue / Exit (continue and exit both work), Save Game?, Begin Saving?, Save? Yes / No, Saving Complete, Change Slot / Exit, Do you want to buy it? All whole and in place, in English;
     not compared with a picture of a console.
   - **Speed and sound on the M1**, alone on the computer, real sound device at volume 0, HD, 4x, 30 s on each of six courses (six pictures looked at): Special Stage Route 5 49.76 (89.0 % HD), Clubman Stage Route 5 49.77 (86.3), Rome Night 49.78

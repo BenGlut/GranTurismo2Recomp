@@ -178,6 +178,9 @@ Every key can be changed in the launcher's **Controller** page.
 The game can draw its races and all the menus of the Arcade disc with pictures 4 times larger. **The menus of the Gran Turismo disc, and the
 figures shown during a race, stay original in this version.** They are next.
 
+<p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment of a race twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>
+<p align="center"><sub>The same moment of a race on Tahiti Road, at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
+
 The pictures are made on your computer, from your own disc: none is in the kit. One set serves both discs.
 
 1. In the launcher, open **MODS** and turn on **HD Textures (from your disc)**. It is off by default.
