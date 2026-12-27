@@ -13,7 +13,7 @@ Files read by psxrecomp: Hashes.ini + gt2-texture-replacements/TTTTTTTT-*.png, T
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dualpass as d, gt2_cars as cars, gt2_survey as s, gt2_vol as g
-VERSION = 2      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 3      # raise it when the pictures change: the launcher then makes the pack again
 SQUARE = 256     # a larger picture is cut in squares, each with what lies around it: the AI's page holds 488 at most
 APART = tuple(1 + (n * 7 & 31 | (n * 13 + 5 & 31) << 5 | (n * 19 + 11 & 31) << 10) % 32767 for n in range(256))   # no palette known: colours that never look alike
 
@@ -90,6 +90,55 @@ def framed(pack, b):
         for pal in pals[:16] or [None]: pack.whole(w, h, b[q + 12:q + 12 + 2 * w * h], kind & 1, pal and tuple(pal))
     return left
 
+def glow(pack, b):
+    """the round light of the lamps (crstim.arc), 64 x 64 dots: its place in the video memory goes past the right edge, so it is not found as the others are"""
+    o = b.find(struct.pack('<5I', 16, 8, 44, 508 << 16 | 544, 1 << 16 | 16)); q = o + 52
+    if o < 0 or struct.unpack_from('<I4xHH', b, q) != (2060, 16, 64): return
+    pal = struct.unpack_from('<16H', b, o + 20); data = b[q + 12:q + 2060]; pack.whole(16, 64, data, 0, pal)
+    for put in pack.sheets[zlib.crc32(data)]['put'].values():
+        for n in put.values(): pack.arts[n].more = 'glow'
+
+def soft(a):
+    """a light in 16 levels -> x4 without steps, going down to nothing at its edge (the lowest level on the disc is half of the brightest). 127 = see-through, where the disc has no dot"""
+    w, h = a.w, a.h; v = [d.c16(a.pal[i])[0] for i in a.px]; clamp = lambda i, n: min(max(i, 0), n - 1); pull = []
+    for k in range(4):
+        f = (k + .5) / 4 - .5; g = [2.718281828 ** (-(i - f) ** 2 / 1.6) for i in range(-3, 4)]; pull.append([x / sum(g) for x in g])
+    across = [[sum(p * v[y * w + clamp(x + i - 3, w)] for i, p in enumerate(pull[k])) for x in range(w) for k in range(4)] for y in range(h)]; rows = []
+    for y in range(h):
+        for k in range(4):
+            line = [round(sum(p * across[clamp(y + i - 3, h)][x] for i, p in enumerate(pull[k]))) for x in range(w * 4)]
+            rows.append(b''.join(bytes((c, c, c, 255 if a.px[y * w + x // 4] else 127)) if c > 3 else bytes(4) for x, c in enumerate(line)))
+    return rows
+def blend(arts, hd, say, pool, p0, p1):
+    for n, a in enumerate(arts):
+        if a.more == 'glow' and hd.get(n): hd[n] = soft(a)
+
+def letters(pack, b):
+    """the figures and words of a race (font/racefont.dat): one picture of 512 dots in 4 bits, four alphabets, sent in strips of 8 lines. The entries are levels: 0 nothing, 1 the dark edge,
+    15 the letter; the palest alphabet, below on the right, stops at 3. The game colours them with many palettes, so one picture follows them all. Each strip is drawn with the lines above and below it"""
+    W, tall, half = 512, 8, 256; H = len(b) * 2 // W; px = [v for q in b for v in (q & 15, q >> 4)]; pale = bytearray(W * H); seen = bytearray(W * H)
+    for at in range(W * H):                               # a letter is pale when none of its dots is above 3
+        if px[at] < 2 or seen[at]: continue
+        seen[at] = 1; one = [at]
+        for p in one:
+            for q in (p - W, p + W, p - 1, p + 1, p - W - 1, p - W + 1, p + W - 1, p + W + 1):
+                if 0 <= q < W * H and px[q] > 1 and not seen[q]: seen[q] = 1; one.append(q)
+        if max(px[p] for p in one) == 3:
+            for p in one: pale[p] = 1
+    for at in [p for p in range(W * H) if pale[p]]:       # and the edge around it
+        for q in (at - W, at + W, at - 1, at + 1):
+            if 0 <= q < W * H and px[q] < 2: pale[q] = 1
+    grey = lambda v: v << 10 | v << 5 | v; pal = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3), grey(17), grey(31)] + [grey(31)] * 12)
+    px = [v + 16 * o for v, o in zip(px, pale)]; col = [pal[v] for v in px]; dot = lambda x, y, x0: col[y * W + x] if x0 <= x < x0 + half and 0 <= y < H else 0; R = range(d.REACH)
+    for y in range(0, H, tall):
+        part = b[y * W // 2:(y + tall) * W // 2]
+        if not any(part): continue
+        put = {}
+        for x in (0, half):
+            near = [None, None, [[dot(q, y - 1 - k, x) for q in range(x, x + half)] for k in R], [[dot(q, y + tall + k, x) for q in range(x, x + half)] for k in R]]
+            put[x, 0, half, tall] = len(pack.arts); pack.arts.append(d.Art(half, tall, bytes(v for r in range(y, y + tall) for v in px[r * W + x:r * W + x + half]), pal, near, flat=False, follow=16))
+        pack.sheet(W // 4, tall, part)['index'] = 0, put
+
 def bodies(pack, disc, only, say):
     """the skins of the cars, one picture each for all their colours; what two skins share is drawn once"""
     W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
@@ -106,17 +155,19 @@ def bodies(pack, disc, only, say):
 
 def read(source, only, say):
     disc = g.Disc(source); pack = Pack(); left = 0
-    want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; some = [v for v in want if not v.startswith('car:') and v != 'menus']
+    want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; some = [v for v in want if not v.startswith('car:') and v not in ('menus', 'race')]
     if not only or some: scenery(pack, disc, some)
     if not only or few: bodies(pack, disc, few, say)
     if not only or 'menus' in want:
         for n in sorted(disc.files):
             if n == 'crstim.arc' or n.startswith(('arcade/', 'carlogo/', 'carwheel/', 'crsmap/')) and (not only or 'menus' in want):
                 b = disc.read(n); left += framed(pack, b)
+                if n == 'crstim.arc': glow(pack, b)
                 if n.startswith(('arcade/', 'crstim')):
                     for q in s.packed(b, 0): left += framed(pack, q)
+    if (not only or 'race' in want) and 'font/racefont.dat' in disc.files: letters(pack, disc.read('font/racefont.dat'))
     say(.11, '%d drawings; %d in direct colour are left as they are' % (len(pack.arts), left), True)
     return pack.arts, pack.sheets
 
 if __name__ == '__main__':
-    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the menus: tahiti_t,parma,car:ccrcn,car:t002n,menus')))
+    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the menus, the figures of the race: tahiti_t,parma,car:ccrcn,car:t002n,menus,race'), blend=blend))
