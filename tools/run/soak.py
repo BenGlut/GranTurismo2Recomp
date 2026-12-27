@@ -47,5 +47,5 @@ try:
         t = pilot.drive(lambda: pilot.laps()[0] >= 3 or time.time() - T0 > MIN * 60, limit=480); say('race', races + 1, 'laps', pilot.laps(), 'after', t); shot(f'race-{races + 1}'); races += t is not None and pilot.laps()[0] >= 3
         if time.time() - T0 < MIN * 60: frames(700); pilot.pages(1); frames(300)
 finally: stop.set(); th.join(); QUIET or memory('end')
-print(races, 'races driven to their end'); report()
+h = call('hd_textures'); print(races, 'races driven to their end; drawn in HD', h.get('applied_draws', 0), 'of', h.get('draw_queries', 0), 'shapes'); report()
 sys.exit('FAILED: ' + '; '.join(bad[:10]) if bad else 0)
