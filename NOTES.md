@@ -94,6 +94,8 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
     after a new start. 0 unknown code, 0 sound gap.
   - **Cancel** at sheet 282 of 773 of the AI: "Preparation canceled.", no program left, no half-made pack, the 283 finished sheets kept, the switch stays on. PLAY again went on from them: 10,768 pictures, 680 MB, 949 s with a first race
     (other jobs beside), 98.7 % of the shapes of a race on Tahiti Road in HD, 1.2 GB at the highest; the same after a new start.
+  - **The pictures of 0.2.0 are renewed**: with the switch on and that pack in place, PLAY alone made the new one (Hashes.ini from version 2 to 3, 10,768 pictures), 1,080 s from the start of the launcher to the end of a first race
+    (others beside), 98.7 % in HD, 0 sound gap.
   - Windows: the kit's program starts on a clean Windows without a disc (run 52177280924). The game was not built or played there, nor on Linux.
 - **Engine 64014b5e (0.2.0), no HD, 4x, Mac mini M4, 2026-12-27**, our own build, silent test device: disc 1, six races of three laps on one course in 40 minutes: 289.9 MB after the first, 300.6 after each of the
   five others, highest moment 363.0 MB. Four races on three courses (`tools/run/memory_tour.py 4 36`, normal speed): 298.3, 304.0, 316.8, 305.0 MB, highest moment 393.4 MB. No unknown code, no sound gap in either.
