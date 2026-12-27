@@ -93,14 +93,15 @@ def framed(pack, b):
 def bodies(pack, disc, only, say):
     """the skins of the cars, one picture each for all their colours; what two skins share is drawn once"""
     W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
-    bases, skins = cars.skins(disc, names, lambda i, n: say(.06 + .05 * i / n, 'Reading the cars')); first = len(pack.arts); pack.arts += [d.Art(W, H, px, pal, follow=16) for px, pal in bases]
-    for data, k, diff, px, pal in skins:
+    bases, skins = cars.skins(disc, names, lambda i, n: say(.06 + .05 * i / n, 'Reading the cars')); first = len(pack.arts)
+    for px, pal, kinds in bases: pack.arts.append(d.Art(W, H, px, pal, follow=16)); pack.arts[-1].kinds = kinds
+    for data, k, diff, px, pal, kinds in skins:
         over = {}
         for x, y, w, h in diff:
             box = x, y, w, h, px, pal; cut = lambda x, y, w, h: px[y * W + x:y * W + x + w]
             near = [[[pal[px[r * W + x - 1 - q]] for r in range(y, y + h)] for q in R] if x else None, [[pal[px[r * W + x + w + q]] for r in range(y, y + h)] for q in R] if x + w < W else None,
                     [[pal[v] for v in cut(x, y - 1 - q, w, 1)] for q in R] if y else None, [[pal[v] for v in cut(x, y + h + q, w, 1)] for q in R] if y + h < H else None]
-            over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, b''.join(cut(x, r, w, 1) for r in range(y, y + h)), pal, near, follow=16, flat=False))
+            over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, b''.join(cut(x, r, w, 1) for r in range(y, y + h)), pal, near, follow=16, flat=False)); pack.arts[-1].kinds = kinds
         pack.sheet(W // 4, H, data)['index'] = 0, {(0, 0, W, H): first + k}, over
 
 def read(source, only, say):

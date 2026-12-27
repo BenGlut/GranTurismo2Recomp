@@ -49,22 +49,47 @@ def clear(pal, use, memo):
         s += memo[k]
     return s
 
+def lit(pal, use, rows, memo):
+    """the palettes to draw with: a part that has fewer colours here than with another skin of the same drawing takes that skin's, and what is still empty there the colour of any other.
+    By day the lamps have no colour at all: the AI would see nothing there, and by night they would be one flat block. An entry is empty only when it is for every skin"""
+    out = list(pal)
+    for q, mask in use:
+        own = out[q * 16:q * 16 + 16]; used = [i for i in range(16) if mask >> i & 1]; full = {r: sum(1 for i in used if r[i]) for r in rows[q]}; top = max(full.values(), default=0)
+        if top > sum(1 for i in used if own[i]): own = list(max(sorted(r for r in full if full[r] == top), key=lambda r: clear((0,) * q * 16 + r, ((q, mask),), memo)))
+        for i in used:
+            if not own[i]: own[i] = max((r[i] for r in full), default=0)
+        out[q * 16:q * 16 + 16] = own
+    return tuple(out)
+
+def kinds(rows):
+    """for each entry of the 16 palettes, a number: two entries have the same one when every skin has a colour for both, or for none. The lamps have colours by night only: a dot
+    beside them that took an entry with a colour by day too would be a speck where the lamp is off"""
+    out = []; known = {}
+    for q in range(16):
+        every = sorted(rows[q]); out += [known.setdefault(tuple(bool(r[i]) for r in every), len(known)) for i in range(16)]
+    return tuple(out)
+
+def used(px):
+    mask = collections.Counter()
+    for v in set(px): mask[v >> 4] |= 1 << (v & 15)
+    return tuple(sorted(mask.items()))
+
 def skins(disc, names, say=lambda n, of: None):
-    """-> bases [(dots = part * 16 + entry, palettes)], skins [(what the game uploads, base, {(x, y, w, h) that differ: dots of the whole skin, palettes})]"""
-    bases = []; out = []; seen = set(); where = {}; memo = {}; maps = {}; n = W // SQUARE * (H // SQUARE)
+    """-> bases [(dots = part * 16 + entry, palettes, kinds)], skins [(what the game uploads, base, [(x, y, w, h) that differ], dots of the whole skin, palettes, kinds)]"""
+    bases = []; out = []; seen = {}; rows = lambda: collections.defaultdict(set); done = set(); where = {}; memo = {}; maps = {}; n = W // SQUARE * (H // SQUARE)
     todo = [(a, d, m) for d, m in (('.cdp.gz', '.cdo.gz'), ('.cnp.gz', '.cno.gz')) for a in names]
     for i, (name, d, m) in enumerate(todo):
         if not i % 100: say(i, len(todo))
         if name + d not in disc.files: continue
         b = disc.read(name + d); data = b[SKIN:SKIN + W * H // 2]
-        if data in seen: continue
-        seen.add(data); model = disc.read(name + m)
+        pals = [struct.unpack_from('<256H', b, COLOURS + STEP * k) for k in range(struct.unpack_from('<H', b)[0])]
+        for q in range(16): seen.setdefault(data, rows())[q].update(p[q * 16:q * 16 + 16] for p in pals)
+        if data in done: continue
+        done.add(data); model = disc.read(name + m)
         if model not in maps: maps = dict(list(maps.items())[-1:] if d == '.cdp.gz' else {}); maps[model] = parts(model)
         px = bytes(p << 4 | v for p, v in zip(maps[model], (v for c in data for v in (c & 15, c >> 4))))
         cut = [b''.join(px[(y + r) * W + x:(y + r) * W + x + SQUARE] for r in range(SQUARE)) for y in range(0, H, SQUARE) for x in range(0, W, SQUARE)]
-        pals = [struct.unpack_from('<256H', b, COLOURS + STEP * k) for k in range(struct.unpack_from('<H', b)[0])]; mask = collections.Counter()
-        for v in set(px): mask[v >> 4] |= 1 << (v & 15)
-        use = tuple(sorted(mask.items())); pal = max(pals, key=lambda p: clear(p, use, memo))
+        use = used(px); pal = max(pals, key=lambda p: clear(p, use, memo))
         best = collections.Counter(k for q in enumerate(cut) for k in where.get(q, ())).most_common(1)
         if best and n - best[0][1] <= SHARE:
             k = best[0][0]; old = bases[k][0]; diff = [j for j, q in enumerate(cut) if any(q[r * SQUARE:(r + 1) * SQUARE] != old[(j // 16 * SQUARE + r) * W + j % 16 * SQUARE:(j // 16 * SQUARE + r) * W + (j % 16 + 1) * SQUARE] for r in range(SQUARE))]
@@ -72,7 +97,10 @@ def skins(disc, names, say=lambda n, of: None):
         else:
             for q in enumerate(cut): where.setdefault(q, []).append(len(bases))
             out.append((data, len(bases), [], px, pal)); bases.append((px, pal))
-    return bases, out
+    every = [rows() for _ in bases]                                       # the colours of every skin that a drawing serves
+    for data, k, *_ in out:
+        for q, v in seen[data].items(): every[k][q] |= v
+    return [(px, lit(pal, used(px), every[k], memo), kinds(every[k])) for k, (px, pal) in enumerate(bases)], [(data, k, diff, px, lit(pal, used(px), seen[data], memo), kinds(seen[data])) for data, k, diff, px, pal in out]
 
 def boxes(squares):
     """numbers of squares -> rectangles (x, y, w, h) in dots that cover them and nothing else"""
