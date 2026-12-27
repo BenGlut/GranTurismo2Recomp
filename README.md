@@ -59,6 +59,7 @@
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
+- [HD textures](#hd-textures)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
 - [Other work on this game](#other-work-on-this-game), [credits](#credits), [license](#license) and [legal](#legal)
@@ -85,6 +86,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | English was played. In French, Italian, German and Spanish the title, the options and the menus were seen up to the choice of the car, no race |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **HD textures** | Arcade disc, 15 seconds on each of 30 courses, HD on, on a Mac mini M4: 49.7 to 49.8 pictures a second sent to the screen, no gap in the sound (silent test device). The courses in reverse and for two players were not measured |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Windows and Linux** | The kits are built. The Windows program starts on a clean Windows, without a disc. The game was not played there yet |
 
 ## Play in four steps
@@ -144,6 +146,8 @@ to the title screen and choose **Save Game**: the menu under the title has more 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.
 
+**Updating: unzip a new version into a new folder; over the old one, the old game would still start.** Then copy your `saves` into it.
+
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
 > on the folder you unzipped (adjust the path), then open the game again:
@@ -168,6 +172,38 @@ The buttons of the original pad, on the keyboard:
 | Start | `Enter` | Pause |
 
 Every key can be changed in the launcher's **Controller** page.
+
+## HD textures
+
+The game can draw its races and all the menus of the Arcade disc with pictures 4 times larger. **The menus of the Gran Turismo disc, and the
+figures shown during a race, stay original in this version.** They are next.
+
+The pictures are made on your computer, from your own disc: none is in the kit. One set serves both discs.
+
+1. In the launcher, open **MODS** and turn on **HD Textures (from your disc)**. It is off by default.
+2. Wait for the progress bar, once: about **20 minutes** on a Mac mini M4. We expect about 40 on a MacBook M1: that is an estimate, it was not
+   measured there. You cannot play while the pictures are made: play before, with HD off, or after.
+3. Click **▶ PLAY**.
+
+**Cancel** stops it. The next time, the first steps are done again and the AI continues where it stopped.
+
+It needs 700 MB of disk, and 5.2 GB of memory while the pictures are made: a computer with 8 GB may be too small for that. The
+game itself needs far less, see below.
+
+Two passes make them. The first rounds the outlines. The second is an AI, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the
+launcher downloads it once from its own page (about 50 MB) and runs it on your computer. It needs a graphics card with Vulkan or Metal;
+without one, the first pass is used alone. To use the first pass alone, turn the second off in the options of the mod before you turn HD on.
+The AI program stays in `~/.cache/psxrecomp/imports` (Windows: `%LOCALAPPDATA%\psxrecomp\imports`): delete it there if you no longer want it.
+
+Good to know:
+
+- With HD on the game took 1.4 GB of memory at the highest, over four whole races in one session, and 1,236 MB over 15 seconds on each of 30
+  courses, one after the other: it does not grow from course to course (Mac mini M4, four times the console's resolution, silent test sound output). With HD off: 393 MB
+  at the highest, over four races on three courses.
+- In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course (15 seconds on each of 30 courses). The rest
+  is mostly the figures shown during a race and, by night, the glow of the lamps: both stay original in this version.
+- The opening film stays original.
+- It needs OpenGL and an internal resolution of 4x or more, which are the normal settings.
 
 ## Troubleshooting
 

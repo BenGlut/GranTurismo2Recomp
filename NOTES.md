@@ -235,14 +235,20 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
 - **Whole pack of disc 1 on an M1: about 52 minutes, an estimate** (MacBook M1, 4 processes, 2026-12-27). Two samples were measured and multiplied by their share of the disc's dots: 20 cars, 53 s, x 43.9; two courses with
   the skies and the menus, 651 s, x 1.2. Reading the disc 0.9 min, Python before the AI 6.3, the AI 16.6, Python after it 28.0. Other programs may have run beside (load 9 to 14). The second sample took 1.08 GB of temporary files.
 - **Scene by scene, the pack of disc 1 without the cars** (Mac mini M4, build-next, 4x, `tools/run/hdscenes.py`, 2026-12-27; `docs/hd/hdscenes-*.json`): title, options and Arcade menu 100 % in the five languages; the race on
-  Midfield Raceway 92.8 % (1,580,322 of 1,702,677 shapes). In that race three kinds of pictures were not in the pack: the cars (made since), and a soft round spot of 64 x 64 dots (`crstim.arc`, a glow or smoke: nothing
-  to gain). The figures of the race are in the pack but are drawn over two uploads. In the menus: the opening film, the small moving view of a course (16 x 96 words, seven or eight at a time, not on the disc as such).
+  Midfield Raceway 92.8 % (1,580,322 of 1,702,677 shapes). In that race three kinds of pictures were not in the pack: the cars (made since), and a soft round spot of 64 x 64 dots (`crstim.arc`, the
+  glow of the lamps: its edge is stepped at 4x, a smooth one would be better; for 0.2.1). The figures of the race are in the pack but are drawn over two uploads. In the menus: the opening film, the small moving view of a course (16 x 96 words, seven or eight at a time, not on the disc as such).
 - **Memory with a large pack** (Mac mini M4, build-next, 4x, six cars, 8,751 pictures): 1,102 MB in the first menu, 1,265 MB in the race. With 2,090 pictures it was 489 and 585. The engine reads the pack in advance, up to
   512 MB of pictures, so a bigger pack should not add to it.
 - **What is left without HD in a race, by name** (Mac mini M4, 4x, one day race on Tahiti Road with seven skins, the pack of 8,751 pictures, the engine with `docs/hd/engine-why.patch`; from the start of the game, menus
   included, 2,818,048 lookups of which 159,522 found no picture): 83 % are the figures of the race (`font/racefont.dat`, strips of 8 lines), 14 % a picture that is entirely empty (4,096 bytes at zero: nothing to redraw),
   3 % the pictures of menus and films before the race. No shape of a car or of the course among them. The study says "other palette" for the figures: their picture follows every palette, so what fails is
-  that the shape does not lie inside one upload. One course and one race: the others were not named shape by shape.
+  that the shape does not lie inside one upload.
+  The same with the full pack of 0.2.0 (work/hd-9, engine 309fed69 with the study patch, 4x, 2026-12-27; menus included). A night race on Tahiti Road, 3,014,656 lookups, 207,096 without a picture: 87 % the figures of the race,
+  11 % the empty picture, 2 % menus and films. Races on Rome Night, Smokey Mountain North and Seattle in one session, 4,915,200 lookups, 326,226 without: 78 % the figures, 21 % (66,976, on Rome Night only) shapes with the palette of the
+  soft round spot of `crstim.arc` (64 x 64 dots, 16 greys: the glow of the lamps), under 2 % menus and films. Then one course at a time: Red Rock Valley 148,614 without of 1,900,544 (56 % figures, 40 % glow), Special Stage Route 5
+  176,224 of 1,835,008 (47 % figures, 50 % glow), Green Forest 94,994 of 1,703,936 (91 % figures, 4 % shapes whose palette is all zeros: they draw nothing). No shape of a car or of a course among them on these seven courses; the
+  others were not named shape by shape. On the wall of Red Rock the letters SUBARU show dots when the car touches the wall: that is the HD picture, 128 dots wide on the disc and 512 in the pack, seen very near.
+- **White under the bridge of Green Forest**: the sky of that course (`bgsobj/mskyX_2`), pale grey-blue on one side and white towards the sun. The same with HD off.
 - **For 0.3.0, the figures of the race** (engine change `hd-across-uploads`, not in 0.2.0): tried in a race on the Mac mini M4 at 4x with a pack that holds them: 97.4 % of the shapes, no seam seen between two strips, 648 MB at the
   highest, 0 sound gap. Speed not measured. The dark dots above some letters are ours: the same letters
   without HD have none. The letters touch each other in the font's picture, so the clean-up of one letter takes dots from the one beside it (small notches in the L and the T too). To do: one drawing for each letter. The large figures
@@ -260,5 +266,12 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   be about 19 min 20 s (computed: the second run and the AI's part of the first, 192 s). The older tool took 24 min 22 s. 10,734 pictures, 681 MB on disk; 5.2 GB of memory at the highest while it is made. Outside the cars the 8,698
   pictures are the same as in the pack before. 2,220 car skins checked: 0 squares, and 94 specks in 10 skins: a lamp's light over texels that are empty for every skin. Corrected in hdtool 6838abb; the 13 cars that
   the check named, made again: 0 (work/lamp3). The whole pack with 6838abb is made by the click in the kit's launcher.
+- **Memory with that pack** (same machine, engine 64014b5e, 4x, four races on three courses in one session, `memory_tour.py 4 36`): 1,031 MB in the menu, then 1,207, 1,301, 1,315 and 1,344 MB after each race, 1.4 GB at the highest; 393 MB at
+  the highest without HD. 0 unknown code, 0 sound gap (silent test device).
+- **Scene by scene with that pack** (`docs/hd-coverage.json`, written by `tools/run/coverage.py`): title, options, Arcade menu and choice of the car 100 % in the five languages, three races 90.5, 92.2 and 92.5 %; disc 2 up to its first menus: title
+  100 %, the menus themselves 0.5 to 1.5 %.
+- **30 courses in one session with that pack** (same machine, build-64, 4x, `tools/run/courses.py 1/1 15`, 2026-12-27, `docs/hd/courses-30.json`; 15 s driven on each; 30 pictures looked at: 30 different courses): 49.68 to 49.82 pictures a second
+  (full speed is 49.75), 0 sound gap (silent test device, 0.93 to 0.95 of the sound taken), 0 unknown code. Memory after each: 1,089 MB after the first, 1,197 at most, 1,088 after the last; the last ten add nothing (98 MB less); 1,236 MB at
+  the highest. HD: 84.6 % (Special Stage Route 5) to 94.8 % (Smokey Mountain North). Not driven: the same courses in reverse and for two players, Max Speed Attack.
 - **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.

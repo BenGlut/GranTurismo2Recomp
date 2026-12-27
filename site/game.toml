@@ -37,13 +37,13 @@ windows = "built"
 linux = "built"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/gt2_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SCES-02380-dualpass --ai"
+ai_pass = true
+time = "about 20 minutes on a Mac mini M4; about 40 on an M1 (an estimate)"
+size = "about 700 MB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "about 5.2 GB of free memory while the pictures are made"]
 
 [[adds]]
 id = "disc"
@@ -91,6 +91,9 @@ state = "English played; French, German, Spanish and Italian: menus seen up to t
 
 [[known_issues]]
 text = "No person has played it yet: only test scripts."
+
+[[known_issues]]
+text = "HD covers the races and all the menus of the Arcade disc. The menus of the Gran Turismo disc and the figures shown during a race stay original in this version."
 
 [[known_issues]]
 text = "Races show 25 pictures a second, as on the console."

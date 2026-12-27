@@ -2,6 +2,26 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 - 2026-12-27
+
+Updating: **unzip into a new folder; over the old one, the old game would still start.** Then copy your `saves` folder into it.
+
+HD textures, made on your computer from your own disc: the races and all the menus of the Arcade disc. **The menus of the Gran Turismo disc and the
+figures shown during a race stay original in this version**; they are next. Measured by test scripts on an Apple M4, no person yet.
+
+- A switch in the launcher's **MODS** page, off by default: **HD Textures (from your disc)**. It makes the pictures 4 times
+  larger, in two passes: a clean-up that rounds the outlines, then an AI, Real-ESRGAN, that the launcher downloads once.
+  Made once, for both discs: about 20 minutes on a Mac mini M4 and 700 MB of disk. It can be stopped: the AI continues where it was.
+- While the pictures are made it takes 5.2 GB of memory: a computer with 8 GB may be too small for that. The game itself needs far less.
+- With HD on the game took 1.4 GB of memory at the highest over four whole races, and 1,236 MB over 15 seconds on each of 30 courses in one
+  session, without growing from course to course (four times the console's resolution, silent test sound output). With HD off, 393 MB (four races on three courses).
+- In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course. The rest is mostly the race figures and,
+  by night, the glow of the lamps.
+- Speed with HD on, 15 seconds on each of 30 courses: 49.7 to 49.8 pictures a second sent to the screen on a Mac mini M4 (the console: 49.75), no gap in
+  the sound with a silent test output. The courses in reverse and for two players were not measured.
+- "Playable Replays" of the launcher is now off by default: it recorded every session. The files already in `saves/replays` are yours; you may
+  delete them.
+
 ## 0.1.1 - 2026-12-26
 
 Corrections, and more of the Arcade disc played. By test scripts on an Apple M4, no person yet.

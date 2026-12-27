@@ -1,0 +1,298 @@
+{
+ "version": "0.2.0",
+ "where": "Mac mini M4, 4x, whole pack, scripts",
+ "scenes": {
+  "disc 1, English, start and intro": [
+   2940,
+   6660
+  ],
+  "disc 1, English, title": [
+   35626,
+   35626
+  ],
+  "disc 1, English, options": [
+   184930,
+   184930
+  ],
+  "disc 1, English, arcade menu": [
+   26748,
+   26748
+  ],
+  "disc 1, English, choice of the car": [
+   332239,
+   332239
+  ],
+  "disc 1, English, choice of the course": [
+   361334,
+   361566
+  ],
+  "disc 1, English, loading": [
+   101612,
+   105328
+  ],
+  "disc 1, English, course 1 grid": [
+   204040,
+   222906
+  ],
+  "disc 1, English, course 1 race": [
+   1481200,
+   1636888
+  ],
+  "disc 1, English, course 2 grid": [
+   216947,
+   233357
+  ],
+  "disc 1, English, course 2 race": [
+   1578745,
+   1711625
+  ],
+  "disc 1, English, course 3 grid": [
+   251832,
+   272488
+  ],
+  "disc 1, English, course 3 race": [
+   1719492,
+   1859748
+  ],
+  "disc 1, French, start and intro": [
+   3000,
+   6720
+  ],
+  "disc 1, French, title": [
+   36370,
+   36370
+  ],
+  "disc 1, French, options": [
+   210412,
+   210412
+  ],
+  "disc 1, French, arcade menu": [
+   27582,
+   27582
+  ],
+  "disc 1, French, choice of the car": [
+   367976,
+   367976
+  ],
+  "disc 1, German, start and intro": [
+   2880,
+   6600
+  ],
+  "disc 1, German, title": [
+   37516,
+   37516
+  ],
+  "disc 1, German, options": [
+   207110,
+   207110
+  ],
+  "disc 1, German, arcade menu": [
+   32396,
+   32396
+  ],
+  "disc 1, German, choice of the car": [
+   358558,
+   358558
+  ],
+  "disc 1, Italian, start and intro": [
+   3000,
+   6720
+  ],
+  "disc 1, Italian, title": [
+   38314,
+   38314
+  ],
+  "disc 1, Italian, options": [
+   206318,
+   206318
+  ],
+  "disc 1, Italian, arcade menu": [
+   29638,
+   29638
+  ],
+  "disc 1, Italian, choice of the car": [
+   325369,
+   325369
+  ],
+  "disc 1, Spanish, start and intro": [
+   2880,
+   6600
+  ],
+  "disc 1, Spanish, title": [
+   39562,
+   39562
+  ],
+  "disc 1, Spanish, options": [
+   216150,
+   216150
+  ],
+  "disc 1, Spanish, arcade menu": [
+   27876,
+   27876
+  ],
+  "disc 1, Spanish, choice of the car": [
+   342774,
+   342774
+  ],
+  "disc 2, English, start and intro": [
+   2880,
+   6600
+  ],
+  "disc 2, English, title": [
+   26400,
+   26400
+  ],
+  "disc 2, English, home menu": [
+   4878,
+   928660
+  ],
+  "disc 2, English, menu after RIGHT CROSS": [
+   9834,
+   1535666
+  ],
+  "disc 2, English, menu after CROSS": [
+   12880,
+   851084
+  ],
+  "disc 2, English, menu after TRIANGLE": [
+   11604,
+   1620856
+  ],
+  "race on Tahiti Road": [
+   616098,
+   673936
+  ],
+  "race on Midfield Raceway": [
+   710964,
+   761636
+  ],
+  "race on High Speed Ring": [
+   624982,
+   676410
+  ],
+  "race on Autumn Ring": [
+   723083,
+   773603
+  ],
+  "race on Autumn Ring Mini": [
+   563632,
+   614274
+  ],
+  "race on Grand Valley Speedway": [
+   664624,
+   715174
+  ],
+  "race on Grand Valley East": [
+   692043,
+   742705
+  ],
+  "race on Special Stage Route 5": [
+   623390,
+   737252
+  ],
+  "race on Clubman Stage Route 5": [
+   615623,
+   725715
+  ],
+  "race on Trial Mountain": [
+   617078,
+   667740
+  ],
+  "race on Deep Forest": [
+   611719,
+   662621
+  ],
+  "race on Apricot Hill": [
+   701988,
+   752650
+  ],
+  "race on Red Rock Valley": [
+   641540,
+   737810
+  ],
+  "race on Super Speedway": [
+   587347,
+   637999
+  ],
+  "race on Laguna Seca": [
+   605640,
+   656332
+  ],
+  "race on Grindelwald": [
+   579857,
+   630559
+  ],
+  "race on Rome Full Course": [
+   679512,
+   730194
+  ],
+  "race on Rome Night": [
+   732855,
+   829349
+  ],
+  "race on Rome Short Course": [
+   687459,
+   737999
+  ],
+  "race on Seattle Full Course": [
+   582323,
+   632975
+  ],
+  "race on Seattle Short Course": [
+   568802,
+   619434
+  ],
+  "race on Test Course": [
+   627999,
+   678671
+  ],
+  "race on Motor Sports Land": [
+   498806,
+   549912
+  ],
+  "race on Tahiti Dirt Route 3": [
+   750023,
+   807875
+  ],
+  "race on Tahiti Maze": [
+   851360,
+   909212
+  ],
+  "race on Smokey Mountain South": [
+   706230,
+   756912
+  ],
+  "race on Smokey Mountain North": [
+   921447,
+   972311
+  ],
+  "race on Green Forest Roadway": [
+   534581,
+   589011
+  ],
+  "race on Pikes Peak Hill Climb": [
+   816531,
+   867183
+  ],
+  "race on Pikes Peak Downhill": [
+   607550,
+   658242
+  ]
+ },
+ "files": {
+  "looked_at": 22882,
+  "with_pictures": 12199,
+  "read_by_the_tool": 12184
+ },
+ "left_out": [
+  "The figures and words shown during a race (font/racefont.dat, both discs): the game sends them in strips of 8 lines and draws shapes taller than one strip; the engine finds a picture only for a shape inside one strip. About one shape in twelve of a race.",
+  "The menus of the Gran Turismo disc (gtmenu: commonpic.dat, and gtmenudat.dat and iconimg.dat.gz of each language): not in the pack yet. Nearly all of what is drawn there stays original.",
+  "The program of each disc holds two small pictures: not in the pack.",
+  "180 files of the licence tests on the Gran Turismo disc (license/*.lgf.gz): a form that we have not read; counted as files without pictures.",
+  "An empty picture of 4,096 bytes at zero that the game draws in a race: nothing to redraw.",
+  "The glow of the lamps by night (crstim.arc): a soft round spot of 64 x 64 dots in 16 greys, whose edge stays stepped. For the next version. About one shape in twenty-five on Rome Night.",
+  "Films and the small moving view of a course in the menus: video.",
+  "24 pictures in direct colour of another edition's title page (arcade/arc_topmenu*): never seen in the video memory.",
+  "Each disc holds the same pictures of cars, courses and Arcade menus: they are counted twice in the files, once in the pack."
+ ]
+}
