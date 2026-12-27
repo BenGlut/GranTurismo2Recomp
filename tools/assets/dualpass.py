@@ -38,16 +38,15 @@ def scale2x(px, w, h, near):
     """px: row-major values; near(a, b) true when two values look the same"""
     out = [0] * (w * h * 4); W = w * 2
     for y in range(h):
-        r = y * w; up = r - w if y else r; dn = r + w if y < h - 1 else r; o = y * 2 * W
-        for x in range(w):
-            e = px[r + x]; b = px[up + x]; k = px[dn + x]; d = px[r + x - 1] if x else e; f = px[r + x + 1] if x < w - 1 else e
-            e0 = e1 = e2 = e3 = e
+        r = y * w; up = r - w if y else r; dn = r + w if y < h - 1 else r; o = y * 2 * W; line = px[r:r + w]
+        for i in (o, o + 1, o + W, o + W + 1): out[i:i + w * 2 - 1:2] = line
+        for x, (b, k, d, f) in enumerate(zip(px[up:up + w], px[dn:dn + w], line[:1] + line[:-1], line[1:] + line[-1:])):
             if b != k and d != f and not near(b, k) and not near(d, f):
-                if near(d, b): e0 = d
-                if near(b, f): e1 = f
-                if near(d, k): e2 = d
-                if near(k, f): e3 = f
-            i = o + x * 2; out[i] = e0; out[i + 1] = e1; out[i + W] = e2; out[i + W + 1] = e3
+                i = o + x * 2
+                if near(d, b): out[i] = d
+                if near(b, f): out[i + 1] = f
+                if near(d, k): out[i + W] = d
+                if near(k, f): out[i + W + 1] = f
     return out
 
 def nearness(colour, tol=3.0):
@@ -162,12 +161,16 @@ def backdrop(col, w, h):
     n = len(pairs); gaps = [far(e, i) for e, i in pairs]; total = sum(gaps)
     if n < 12 or total < 1.5 * n or sum(d > 2 for d in gaps) < .55 * n: return None
     best = None
+    flat = [(*e, *i) for e, i in pairs]
     for c in sorted({(0, 0, 0), (31, 31, 31)} | {e for e, _ in pairs}):
-        left = 0                                      # what remains when each edge texel is moved to the nearest mixture of its inside and c
-        for e, i in pairs:
-            v = [q - p for p, q in zip(i, c)]; m = sum(a * a for a in v)
-            t = min(max(sum((a - b) * q for a, b, q in zip(e, i, v)) / m, 0), 1) if m else 0
-            left += far(e, [p + t * q for p, q in zip(i, v)])
+        left = 0; c0, c1, c2 = c; most = best[0] if best else math.inf        # what remains when each edge texel is moved to the nearest mixture of its inside and c
+        for e0, e1, e2, i0, i1, i2 in flat:
+            v0 = c0 - i0; v1 = c1 - i1; v2 = c2 - i2; m = v0 * v0 + v1 * v1 + v2 * v2
+            t = ((e0 - i0) * v0 + (e1 - i1) * v1 + (e2 - i2) * v2) / m if m else 0
+            if t < 0: t = 0
+            elif t > 1: t = 1
+            left += ((e0 - (i0 + t * v0)) ** 2 + (e1 - (i1 + t * v1)) ** 2 + (e2 - (i2 + t * v2)) ** 2) ** .5
+            if left >= most: break                    # it can only grow
         if best is None or left < best[0]: best = left, c
     if best[0] > .4 * total: return None
     return best[1][0] | best[1][1] << 5 | best[1][2] << 10 or 0x8000
@@ -379,8 +382,8 @@ class Art:
     follow = 1: the AI's picture too is drawn back to the entries of the palette, so that the sheet's index picture follows every palette (a fade, a
     flash): put may stay empty. follow = 16: the same, for a drawing that takes several palettes of 16, one for each part (the skin of a car):
     px = part * 16 + entry, pal = these palettes one after the other; no dot takes the entry of another part. Not with blend(). Give a palette whose colours differ well: entries that look the same are told apart by the texels around.
-    For a sheet only. redraw: the same for one picture a texture, see texture()"""
-    redraw = False
+    For a sheet only. kinds: see back(). redraw: the same for one picture a texture, see texture()"""
+    redraw = False; kinds = None
     def __init__(self, w, h, px, pal, around=None, m=0, small=False, flat=True, line=None, more=None, follow=0):
         self.w, self.h, self.px, self.pal, self.around, self.m, self.small, self.flat, self.line, self.more, self.follow = w, h, px, pal, around, m, small, flat, line, more, follow
 
@@ -426,11 +429,13 @@ def plain(a):
     """pass 1, x4 -> rows of palette indices"""
     e = edge(a); W, H = a.w + 2 * e, a.h + 2 * e; pal = a.pal
     # a value is an index of the palette, or 1000 + a colour of a neighbour
-    val = [1000 + c for c in wide(a)]; xs = [min(max(x, 0), a.w - 1) for x in range(-e, a.w + e)]; own_side = lambda s: not a.m and not (a.around and a.around[s])
+    val = [1000 + c for c in wide(a)]; own_side = lambda s: not a.m and not (a.around and a.around[s])
     side = [own_side(s) for s in range(4)]
     for y in range(-e, a.h + e):
-        for x in range(-e, a.w + e):
-            if (0 <= x < a.w or side[x >= a.w]) and (0 <= y < a.h or side[2 + (y >= a.h)]): val[(y + e) * W + x + e] = a.px[min(max(y, 0), a.h - 1) * a.w + xs[x + e]]
+        if 0 <= y < a.h or side[2 + (y >= a.h)]:
+            r = min(max(y, 0), a.h - 1) * a.w; o = (y + e) * W; line = a.px[r:r + a.w]; val[o + e:o + e + a.w] = line
+            if side[0]: val[o:o + e] = [line[0]] * e
+            if side[1]: val[o + e + a.w:o + W] = [line[-1]] * e
     near = nearness(lambda v: v - 1000 if v >= 1000 else pal[v]); big = scale2x(scale2x(val, W, H, near), W * 2, H * 2, near); memo = {}
     def own(v):                                       # a neighbour's colour that came in: the nearest one of this palette
         if v < 1000: return v
@@ -438,7 +443,7 @@ def plain(a):
             c = v - 1000; f = lambda q: (q & 31, q >> 5 & 31, q >> 10 & 31); r = f(c)
             memo[v] = min(set(a.px), key=lambda i: ((pal[i] == 0) != (c == 0), sum((p - q) ** 2 for p, q in zip(f(pal[i]), r))))
         return memo[v]
-    rows = [bytes(map(own, r)) for r in inside(big, W * 4, a, 4)]
+    one = {v: own(v) for v in set(big)}.__getitem__; rows = [bytes(map(one, r)) for r in inside(big, W * 4, a, 4)]
     return Kept(a, back(a, rows)) if a.follow else rows
 
 class Kept:
@@ -451,15 +456,18 @@ class Kept:
 
 def back(a, rows):
     """a picture x4 -> its rows of palette entries, each dot inside the part of its own texel. rows: of entries (pass 1), or of RGBA dots (the AI's).
-    Only entries that the drawing uses in this part are taken: the others may hold any colour in another palette"""
+    Only entries that the drawing uses in this part are taken: the others may hold any colour in another palette.
+    a.kinds: a value for each entry; a dot then takes only an entry of the same value as one of the texels around (lamps that have a colour by night only)"""
     w, h, px, pal = a.w, a.h, bytes(a.px), a.pal; step = len(rows[0]) // (w * 4); parts = a.follow == 16; part = [v >> 4 if parts else 0 for v in px]
     use = {}; rgb = [c16(c or 0x8000)[:3] for c in pal]; memo = {}; out = []
     for v, q in zip(px, part): use.setdefault(q, set()).add(v)
     void = {q: next((i for i in (sorted(u) + (list(range(q * 16, min(q * 16 + 16, len(pal)))) if parts else [])) if not pal[i]), None) for q, u in use.items()}; full = {q: [i for i in sorted(u) if pal[i]] or sorted(u) for q, u in use.items()}
-    best = {}; mine = {q: set(u) for q, u in full.items()}; cost = lambda i, c: 2 * (rgb[i][0] - c[0]) ** 2 + 4 * (rgb[i][1] - c[1]) ** 2 + 3 * (rgb[i][2] - c[2]) ** 2
+    best = {}; like = {}; kinds = a.kinds; mine = {q: set(u) for q, u in full.items()}; cost = lambda i, c: 2 * (rgb[i][0] - c[0]) ** 2 + 4 * (rgb[i][1] - c[1]) ** 2 + 3 * (rgb[i][2] - c[2]) ** 2
     def find(q, near, c):
         """the nearest colour; one that is not in the texels around must be nearer by 6 levels"""
-        one = best.get((q, c)) or best.setdefault((q, c), min((cost(i, c), i) for i in full[q]))
+        some = kinds and frozenset(kinds[i] for i in near)
+        if (q, some) not in like: like[q, some] = [i for i in full[q] if not some or kinds[i] in some] or full[q]
+        one = best.get((q, some, c)) or best.setdefault((q, some, c), min((cost(i, c), i) for i in like[q, some]))
         return one[1] if one[1] in near else min([(cost(i, c), i) for i in near if i in mine[q]] + [(one[0] + 324, one[1])])[1]
     if step == 4:                                     # the AI's dots, as whole words
         mask, seen = (int.from_bytes(v, sys.byteorder) for v in (b'\xfc\xfc\xfc\0', b'\0\0\0\xff')); words = [memoryview(r).cast('I') for r in rows]; around = {}
