@@ -74,19 +74,31 @@ def read_png(path):
         elif t == b'IDAT': z += d[p + 8:p + 8 + n]
         p += 12 + n
     if bits != 8 or kind not in (2, 6) or lace: raise ValueError('unexpected PNG format: ' + path)
-    c = 3 if kind == 2 else 4; s = w * c; raw = zlib.decompress(z); out = bytearray(); prev = bytearray(s)
+    c = 3 if kind == 2 else 4; s = w * c; raw = zlib.decompress(z); out = bytearray(); prev = bytearray(s); low = int.from_bytes(b'\x7f' * s, 'little'); high = int.from_bytes(b'\x80' * s, 'little')
     for y in range(h):
         f = raw[y * (s + 1)]; r = bytearray(raw[y * (s + 1) + 1:(y + 1) * (s + 1)])
-        if f == 1:
-            for i in range(c, s): r[i] = (r[i] + r[i - c]) & 255
-        elif f == 2: r = bytearray([(a + b) & 255 for a, b in zip(r, prev)])
-        elif f == 3:
-            for i in range(s): r[i] = (r[i] + ((r[i - c] if i >= c else 0) + prev[i]) // 2) & 255
-        elif f == 4:
-            for i in range(s):
-                a = r[i - c] if i >= c else 0; b = prev[i]; q = prev[i - c] if i >= c else 0
-                pa = abs(b - q); pb = abs(a - q); pc = abs(a + b - 2 * q)
-                r[i] = (r[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else q)) & 255
+        if f == 2:                                    # all the bytes of the line in one addition, without the carries
+            m = int.from_bytes(r, 'little'); n = int.from_bytes(prev, 'little'); r = bytearray((((m & low) + (n & low)) ^ ((m ^ n) & high)).to_bytes(s, 'little'))
+        elif f:
+            for k in range(c):
+                line = r[k::c]; up = prev[k::c]
+                if f != 3 and not any(line) and (f == 1 or up.count(up[0]) == w): r[k::c] = bytes(w) if f == 1 else up; continue      # the alpha of a page without holes
+                if f == 1: r[k::c] = bytes([v & 255 for v in itertools.accumulate(line)]); continue
+                p = q = 0; done = []
+                if f == 3:
+                    for v, o in zip(line, up): p = (v + (p + o) // 2) & 255; done.append(p)
+                else:
+                    for v, o in zip(line, up):        # p = left, o = above, q = above left
+                        if o == q: p = (v + p) & 255
+                        elif p == q: p = (v + o) & 255
+                        else:
+                            i = o - q; j = p - q; n = i + j
+                            if i < 0: i = -i
+                            if j < 0: j = -j
+                            if n < 0: n = -n
+                            p = (v + (p if i <= j and i <= n else o if j <= n else q)) & 255
+                        q = o; done.append(p)
+                r[k::c] = bytes(done)
         out += r; prev = r
     return w, h, c, bytes(out)
 
@@ -440,28 +452,44 @@ class Kept:
 def back(a, rows):
     """a picture x4 -> its rows of palette entries, each dot inside the part of its own texel. rows: of entries (pass 1), or of RGBA dots (the AI's).
     Only entries that the drawing uses in this part are taken: the others may hold any colour in another palette"""
-    w, h, px, pal = a.w, a.h, a.px, a.pal; step = len(rows[0]) // (w * 4); parts = a.follow == 16; part = [v >> 4 if parts else 0 for v in px]
+    w, h, px, pal = a.w, a.h, bytes(a.px), a.pal; step = len(rows[0]) // (w * 4); parts = a.follow == 16; part = [v >> 4 if parts else 0 for v in px]
     use = {}; rgb = [c16(c or 0x8000)[:3] for c in pal]; memo = {}; out = []
     for v, q in zip(px, part): use.setdefault(q, set()).add(v)
     void = {q: next((i for i in (sorted(u) + (list(range(q * 16, min(q * 16 + 16, len(pal)))) if parts else [])) if not pal[i]), None) for q, u in use.items()}; full = {q: [i for i in sorted(u) if pal[i]] or sorted(u) for q, u in use.items()}
+    best = {}; mine = {q: set(u) for q, u in full.items()}; cost = lambda i, c: 2 * (rgb[i][0] - c[0]) ** 2 + 4 * (rgb[i][1] - c[1]) ** 2 + 3 * (rgb[i][2] - c[2]) ** 2
     def find(q, near, c):
         """the nearest colour; one that is not in the texels around must be nearer by 6 levels"""
-        return min(full[q], key=lambda i: (2 * (rgb[i][0] - c[0]) ** 2 + 4 * (rgb[i][1] - c[1]) ** 2 + 3 * (rgb[i][2] - c[2]) ** 2 + (0 if i in near else 324), i))
+        one = best.get((q, c)) or best.setdefault((q, c), min((cost(i, c), i) for i in full[q]))
+        return one[1] if one[1] in near else min([(cost(i, c), i) for i in near if i in mine[q]] + [(one[0] + 324, one[1])])[1]
+    if step == 4:                                     # the AI's dots, as whole words
+        mask, seen = (int.from_bytes(v, sys.byteorder) for v in (b'\xfc\xfc\xfc\0', b'\0\0\0\xff')); words = [memoryview(r).cast('I') for r in rows]; around = {}
+        for y in range(h):
+            lines = [bytearray(w * 4) for _ in range(4)]; pairs = list(zip(lines, words[y * 4:y * 4 + 4])); beside = range(max(y - 1, 0), min(y + 2, h))
+            for x in range(w):
+                q = part[y * w + x]; hole = void[q]; o = x * 4; key = q, b''.join([px[r * w + max(x - 1, 0):r * w + min(x + 2, w)] for r in beside])
+                if key not in around: near = frozenset(v for v in key[1] if not parts or v >> 4 == q); around[key] = near, memo.setdefault((q, near), {})
+                near, known = around[key]
+                for line, word in pairs:
+                    for n in range(o, o + 4):
+                        v = word[n]
+                        if hole is not None and not v & seen: line[n] = hole; continue
+                        e = known.get(v & mask)
+                        if e is None: e = known[v & mask] = find(q, near, tuple(v.to_bytes(4, sys.byteorder)[:3]))
+                        line[n] = e
+            out += [bytes(l) for l in lines]
+        return out
     for y in range(h):
         lines = [bytearray(w * 4) for _ in range(4)]
         for x in range(w):
             at = y * w + x; q = part[at]; near = None
             for k in range(4):
                 line = rows[y * 4 + k]; o = x * 4
-                if step == 1:
-                    cell = line[o:o + 4]
-                    if not parts or all(v >> 4 == q for v in cell): lines[k][o:o + 4] = cell; continue
+                cell = line[o:o + 4]
+                if not parts or all(v >> 4 == q for v in cell): lines[k][o:o + 4] = cell; continue
                 for n in range(o, o + 4):
-                    if step == 1:
-                        v = line[n]
-                        if v >> 4 == q: lines[k][n] = v; continue
-                        c = rgb[v]; empty = not pal[v]
-                    else: c = line[n * 4:n * 4 + 3]; empty = not line[n * 4 + 3]
+                    v = line[n]
+                    if v >> 4 == q: lines[k][n] = v; continue
+                    c = rgb[v]; empty = not pal[v]
                     if empty and void[q] is not None: lines[k][n] = void[q]; continue
                     if near is None: near = frozenset(px[r * w + t] for r in range(max(y - 1, 0), min(y + 2, h)) for t in range(max(x - 1, 0), min(x + 2, w)) if part[r * w + t] == q)
                     key = q, near, c[0] >> 2, c[1] >> 2, c[2] >> 2
