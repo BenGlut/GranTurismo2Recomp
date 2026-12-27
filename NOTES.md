@@ -85,6 +85,16 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   - Windows and Linux kits: start test on GitHub's machines without a disc (run 52103202499), all steps passed. The game was not built or played there.
   - The launcher waits for the screen: with the screen asleep nothing is drawn and no scripted click is made (`caffeinate -u` first). `--hidden-window` skips the launcher: `PSX_HIDDEN_WINDOW=1` hides the game and keeps it.
 
+- **0.2.1's trial kit for macOS, made by GitHub from c27a1e3** (run 52175507353, zip dda48fb1..., audit OK, engine 95c5969d; after it only texts and `tools/run` changed), Mac mini M6 unless said, silent test device:
+  - Unzipped over a 0.2.0 that was set up for both discs and held a save, the HD switch and its pictures: each program names the version it found, its button compiles (106 and 86 s), the second start goes straight to the game. Card,
+    switch and pictures unchanged; volume, language and fast forward kept (a window width that is not in the launcher's list goes to the first of the list, the dead zone is rounded to a whole per cent: the same code as in 0.2.0).
+  - **Was the new program really compiled?** ninja goes by the dates of the files: over a game installed after the kit was made (2026-12-27 22:45) nothing would be. Here the 0.2.0 was older. Both updated programs have the same code size
+    (30,073,104 and 30,091,732 bytes of `__text`) and the same symbols as programs set up from the same zip in a new folder, and not those of 0.2.0. Hence the sentence about 27 December in the README; the repair is for the next version.
+  - Played after the update, HD off: a race of three laps to its end and back to the menu; on the Gran Turismo disc a used car bought, licence B-1, a race of three laps (49.75 pictures a second), saved with 3,677 credits, loaded again
+    after a new start. 0 unknown code, 0 sound gap.
+  - **Cancel** at sheet 282 of 773 of the AI: "Preparation canceled.", no program left, no half-made pack, the 283 finished sheets kept, the switch stays on. PLAY again went on from them: 10,768 pictures, 680 MB, 949 s with a first race
+    (other jobs beside), 98.7 % of the shapes of a race on Tahiti Road in HD, 1.2 GB at the highest; the same after a new start.
+  - Windows: the kit's program starts on a clean Windows without a disc (run 52177280924). The game was not built or played there, nor on Linux.
 - **Engine 64014b5e (0.2.0), no HD, 4x, Mac mini M4, 2026-12-27**, our own build, silent test device: disc 1, six races of three laps on one course in 40 minutes: 289.9 MB after the first, 300.6 after each of the
   five others, highest moment 363.0 MB. Four races on three courses (`tools/run/memory_tour.py 4 36`, normal speed): 298.3, 304.0, 316.8, 305.0 MB, highest moment 393.4 MB. No unknown code, no sound gap in either.
   Before them one race of disc 1 and disc 2's way (licence, race, prize, save) were played to the end: no unknown code, no sound gap.
