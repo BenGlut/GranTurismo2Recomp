@@ -68,6 +68,18 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   2.1 GB with both. Disc 1 then played four races of two laps in one session at the kit's own setting (4x): Tahiti Road, Midfield Raceway twice, High Speed Ring. Memory as macOS counts it: 309.7 MB in the
   menu, then 307.8, 334.9, 337.2 and 334.6 MB after each race; the highest moment 390.6 MB. No unknown code, no sound gap (silent test device), 621,948 instructions interpreted in 28 minutes. 0.1.0's kit went from 643
   to 861 MB in 30 minutes on one course. Disc 2 of this kit was set up and its window opened, not played: its way (car, licence, race, save, load) was played on the same engine and configuration, built on the Mac mini.
+- **0.2.0's trial kit for macOS, made by GitHub from 59f58e1** (run 52101990760, zip 7a5e99ef..., audit OK, 4,590 files, 62 MB), 2026-12-27, everything by clicks in the launcher:
+  - Set up: Mac mini M4, 121 s for disc 1, 85 s for disc 2 added to it; MacBook M1, 261 s for disc 1. `player_build.sh` OK on the three programs.
+  - Mac mini: one click on the HD switch, 1,464 s to the end of the pack with PLAY at once after it (10,734 pictures, 680 MB, 10,777 files and folders under `mods`), a race in the same launcher (90.3 % HD), then closed, opened again, PLAY
+    and a second race (90.1 %). 7 of 7 cars in the pack each time, 0 unknown code, 0 sound gap (silent test device), 1.2 GB at the highest. The AI program came from this computer's copy: **its first download was not tested**, nor the button Cancel.
+  - Every car picture of that pack against the game's own (`tools/run/skincheck.py`): still in the queue when this was written, no result yet.
+  - Disc 2 with that pack: car bought, licence B-1 (silver), a Sunday Cup race of 346 s on Tahiti Road, 88.2 % of 12,406,435 shapes in HD, 49.75 pictures a second, saved, closed, loaded again with its car and its 3,677 credits. 0 unknown code, 0 gap.
+  - Pause menu and messages read by eye on both discs, HD on: Continue / Exit (continue and exit both work), Save Game?, Begin Saving?, Save? Yes / No, Saving Complete, Change Slot / Exit, Do you want to buy it? All whole and in place, in English;
+    not compared with a picture of a console.
+  - **Speed and sound on the M1**, alone on the computer, real sound device at volume 0, HD, 4x, 30 s on each of six courses (six pictures looked at): Special Stage Route 5 49.76 (89.0 % HD), Clubman Stage Route 5 49.77 (86.3), Rome Night 49.78
+    (87.5), Red Rock Valley 49.78 (89.8), Tahiti Maze 49.76 (93.2), Smokey Mountain North 49.79 (94.4). 0 sound gap, all the sound taken, 0 unknown code, 1,117 MB at the highest.
+  - Windows and Linux kits: start test on GitHub's machines without a disc (run 52103202499), all steps passed. The game was not built or played there.
+  - The launcher waits for the screen: with the screen asleep nothing is drawn and no scripted click is made (`caffeinate -u` first). `--hidden-window` skips the launcher: `PSX_HIDDEN_WINDOW=1` hides the game and keeps it.
 
 - **Engine 64014b5e (0.2.0), no HD, 4x, Mac mini M4, 2026-12-27**, our own build, silent test device: disc 1, six races of three laps on one course in 40 minutes: 289.9 MB after the first, 300.6 after each of the
   five others, highest moment 363.0 MB. Four races on three courses (`tools/run/memory_tour.py 4 36`, normal speed): 298.3, 304.0, 316.8, 305.0 MB, highest moment 393.4 MB. No unknown code, no sound gap in either.
@@ -248,7 +260,7 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   soft round spot of `crstim.arc` (64 x 64 dots, 16 greys: the glow of the lamps), under 2 % menus and films. Then one course at a time: Red Rock Valley 148,614 without of 1,900,544 (56 % figures, 40 % glow), Special Stage Route 5
   176,224 of 1,835,008 (47 % figures, 50 % glow), Green Forest 94,994 of 1,703,936 (91 % figures, 4 % shapes whose palette is all zeros: they draw nothing). No shape of a car or of a course among them on these seven courses; the
   others were not named shape by shape. On the wall of Red Rock the letters SUBARU show dots when the car touches the wall: that is the HD picture, 128 dots wide on the disc and 512 in the pack, seen very near.
-- **White under the bridge of Green Forest**: the sky of that course (`bgsobj/mskyX_2`), pale grey-blue on one side and white towards the sun. The same with HD off.
+- **White under the bridge of Green Forest**: the sky of that course (`bgsobj/mskyX_2`), pale grey-blue on one side and white towards the sun. The same with HD off, and with the engine's software drawing (`--renderer software`, console's resolution, HD off).
 - **For 0.3.0, the figures of the race** (engine change `hd-across-uploads`, not in 0.2.0): tried in a race on the Mac mini M4 at 4x with a pack that holds them: 97.4 % of the shapes, no seam seen between two strips, 648 MB at the
   highest, 0 sound gap. Speed not measured. The dark dots above some letters are ours: the same letters
   without HD have none. The letters touch each other in the font's picture, so the clean-up of one letter takes dots from the one beside it (small notches in the L and the T too). To do: one drawing for each letter. The large figures

@@ -11,13 +11,16 @@
 #  hdstop as hd, but the program is closed HDSTOP seconds (600) after the click; start hd after it: the AI continues where it was
 # The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
-export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
+export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0 LNG_FORCE_USABLE_BOUNDS="${LNG_FORCE_USABLE_BOUNDS:-1920x1080}"     # the launcher makes its window smaller on a small or upright screen: the places to click would move
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
+# the option --hidden-window would skip the launcher and every click with it, without a word (rule C57): the variable PSX_HIDDEN_WINDOW hides the window and keeps the launcher
+pressed() { grep -q "\[dbg\] script" "$1" 2>/dev/null && grep -q "\[dbg\] Play requested through the normal button action" "$1"; }
 port() { lsof -nP -iTCP:4376 -sTCP:LISTEN >/dev/null 2>&1; }
 game() { # <name> <script> [arguments]: PLAY in the window, the script, then stop the game
   local n="$1"; shift; port && { echo "port 4376 is in use"; exit 1; }
-  ( cd "$B" && PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:60;shot:$L/$n.png;play" exec ./$EXE --hidden-window --debug-port 4376 --disc "$CUE" ) > "$L/$n.log" 2>&1 & R=$!
-  for _ in $(seq 120); do port && break; kill -0 $R 2>/dev/null || break; sleep 0.5; done
+  ( cd "$B" && PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:60;shot:$L/$n.png;play" exec env PSX_HIDDEN_WINDOW=1 ./$EXE --debug-port 4376 --disc "$CUE" ) > "$L/$n.log" 2>&1 & R=$!
+  for _ in $(seq 120); do pressed "$L/$n.log" && port && break; kill -0 $R 2>/dev/null || break; sleep 0.5; done
+  pressed "$L/$n.log" || { echo "FAILED: $n: PLAY was not pressed in the launcher"; tail -5 "$L/$n.log" | cut -c1-300; exit 1; }
   uptime; "$PY" "$@"; local c=$?; uptime; kill $R 2>/dev/null; wait $R 2>/dev/null; R=""; rm -rf "$L/$n-shots"; cp -R logs/shots "$L/$n-shots"; echo "$n: exit $c"
   [ $c = 0 ] || { grep -v 'overflow dropped' "$L/$n.log" | tail -5 | cut -c1-300; exit 1; }
 }
@@ -25,7 +28,7 @@ case "$3" in
 setup) Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; [ "$DISC" = 1 ] && [ -e "$K" ] && { echo "$K exists"; exit 2; }
   [ -e "$K" ] || { mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1; }; K="$(cd "$K" && pwd)"; echo "zip $(shasum -a 256 "$Z" | cut -c1-16)"; cd "$K" || exit 1; echo "VERSION $(cat VERSION)"; T=$(date +%s)
   S="wait:120;shot:$L/setup1.png"; [ -n "$SETUP_CLICK" ] && S="$S;click:$SETUP_CLICK;wait:600;shot:$L/setup2.png;wait:54000" || S="$S;quit"
-  env -i KIT_PATH="$KIT_PATH" PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" CUE="$CUE" EXE="$EXE" zsh -lc 'export PATH="${KIT_PATH:-$PATH}"; echo "python3: $(python3 --version)"; exec ./$EXE --disc "$CUE"' > "$L/setup.log" 2>&1 & R=$!
+  env -i LNG_FORCE_USABLE_BOUNDS="$LNG_FORCE_USABLE_BOUNDS" KIT_PATH="$KIT_PATH" PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" CUE="$CUE" EXE="$EXE" zsh -lc 'export PATH="${KIT_PATH:-$PATH}"; echo "python3: $(python3 --version)"; exec ./$EXE --disc "$CUE"' > "$L/setup.log" 2>&1 & R=$!
   [ -z "$SETUP_CLICK" ] && { wait $R; R=""; tail -3 "$L/setup.log" | cut -c1-200; exit 0; }
   for i in $(seq 240); do sleep 5; grep -q "game config .*build-release" "$L/setup.log" && break; kill -0 $R 2>/dev/null || break; [ $i = 36 ] && [ ! -d build-release ] && { echo "nothing is being built after 3 minutes: see $L/setup2.png"; break; }; done; sleep 10
   grep -q "game config .*build-release" "$L/setup.log" && echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
@@ -39,9 +42,9 @@ hd|hdstop) P="$B/mods/texture-packs/SCES-02380-dualpass"; : "${HD_CLICK:=65,586}
   S="wait:120;view:mods;wait:60;"; on || S="${S}click:$HD_CLICK;"; [ "$3" = hdstop ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdstop.png;quit" || E="wait:900;shot:$L/hd1.png;wait-ready;wait:60;shot:$L/hd2.png;play"
   if [ "$3" = hd ]; then
     port && { echo "port 4376 is in use"; exit 1; }; export PSX_INTERNAL_RESOLUTION="${IR:-4x}" PSX_X_INPUT_INJECT_FULL=1
-    ( cd "$B" && PSX_DEBUG_SERVER=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" exec ./$EXE --hidden-window --debug-port 4376 --disc "$CUE" ) > "$L/hd.log" 2>&1 & R=$!
-    for _ in $(seq "${HD_WAIT:-2400}"); do port && break; kill -0 $R 2>/dev/null || break; sleep 1; done; echo "from the click to the game: $(( $(date +%s) - T )) s"; say after; echo "files under mods: $(find "$B/mods" | wc -l)"
-    port || { echo "FAILED: PLAY after the pack did not start the game"; tail -5 "$L/hd.log" | cut -c1-300; exit 1; }
+    ( cd "$B" && PSX_DEBUG_SERVER=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" exec env PSX_HIDDEN_WINDOW=1 ./$EXE --debug-port 4376 --disc "$CUE" ) > "$L/hd.log" 2>&1 & R=$!
+    for _ in $(seq "${HD_WAIT:-2400}"); do pressed "$L/hd.log" && port && break; kill -0 $R 2>/dev/null || break; sleep 1; done; echo "from the click to the game: $(( $(date +%s) - T )) s"; say after; echo "files under mods: $(find "$B/mods" | wc -l)"
+    pressed "$L/hd.log" && port || { echo "FAILED: PLAY after the pack did not start the game"; tail -5 "$L/hd.log" | cut -c1-300; exit 1; }
     GAME_HD=1 "$PY" tools/run/hdcars.py 0 day; c=$?; kill $R; wait $R 2>/dev/null; R=""; rm -rf "$L/hdplay-shots"; cp -R logs/shots "$L/hdplay-shots"; echo "race in the same launcher: exit $c"; [ $c = 0 ] || exit 1
   else ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" ./$EXE --disc "$CUE" > "$L/$3.log" 2>&1 ); fi; echo "launcher: exit $?, $(( $(date +%s) - T )) s"; grep -i "hdpack\|prepar" "$L/$3.log" | tail -4 | cut -c1-250; on && echo "the switch is on" || echo "the switch is off"; say after
   [ "$3" = hdstop ] && exit 0

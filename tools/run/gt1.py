@@ -62,7 +62,9 @@ def race():
     while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
         put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
         if k > 400: fail('the cars never started')
-    t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=420, see=lambda t, d: picture(f'{OUT}/race-{int(t):04d}.png')); say('laps', pilot.laps(), 'after', t)
+    a = call('hd_textures'), frame(), time.time()
+    t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=420, see=lambda t, d: (picture(f'{OUT}/race-{int(t):04d}.png'), big(f'race-{int(t):04d}'))); say('laps', pilot.laps(), 'after', t)
+    b = call('hd_textures'); q = b.get('draw_queries', 0) - a[0].get('draw_queries', 0); m = b.get('matched_draws', 0) - a[0].get('matched_draws', 0); say(f'HD: {m} of {q} shapes, {100 * m / max(q, 1):.1f} %; {(frame() - a[1]) / (time.time() - a[2]):.2f} pictures a second')
     if t is None: fail('the race did not end')
     for _ in range(5): frames(100); shot('end')
     before = u32(MONEY)

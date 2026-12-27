@@ -181,7 +181,7 @@ figures shown during a race, stay original in this version.** They are next.
 The pictures are made on your computer, from your own disc: none is in the kit. One set serves both discs.
 
 1. In the launcher, open **MODS** and turn on **HD Textures (from your disc)**. It is off by default.
-2. Wait for the progress bar, once: about **20 minutes** on a Mac mini M4. We expect about 40 on a MacBook M1: that is an estimate, it was not
+2. Wait for the progress bar, once: 20 to 25 minutes on a **Mac mini M4**. We expect about 50 on a MacBook M1: that is an estimate, it was not
    measured there. You cannot play while the pictures are made: play before, with HD off, or after.
 3. Click **▶ PLAY**.
 
