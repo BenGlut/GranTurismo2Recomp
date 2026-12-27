@@ -231,3 +231,8 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
 - **Scene by scene, the pack of disc 1 without the cars** (Mac mini M4, build-next, 4x, `tools/run/hdscenes.py`, 2026-12-27; `docs/hd/hdscenes-*.json`): title, options and Arcade menu 100 % in the five languages; the race on
   Midfield Raceway 92.8 % (1,580,322 of 1,702,677 shapes). In that race three kinds of pictures were not in the pack: the cars (made since), and a soft round spot of 64 x 64 dots (`crstim.arc`, a glow or smoke: nothing
   to gain). The figures of the race are in the pack but are drawn over two uploads. In the menus: the opening film, the small moving view of a course (16 x 96 words, seven or eight at a time, not on the disc as such).
+- **Memory with a large pack** (Mac mini M4, build-next, 4x, six cars, 8,751 pictures): 1,102 MB in the first menu, 1,265 MB in the race. With 2,090 pictures it was 489 and 585. The engine reads the pack in advance, up to
+  512 MB of pictures, so a bigger pack should not add to it.
+- **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
+  To compare with the same race without HD: two black squares on the bonnet of the night Corvette, where its lamps rise.
+- **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
