@@ -16,7 +16,7 @@ listening && { echo "port $PORT is in use"; exit 1; }
 MODS="$DIR/mods"; PACK="$MODS/texture-packs/$( [ "$DISC" = 1 ] && echo SCES-02380 || echo SCES-12380)"
 hd_off() { [ -n "${GAME_HD:-}" ] || return 0; rm -f "$PACK/Hashes.ini" "$PACK/gt2-texture-replacements"; mv -f "$MODS/state.toml.before" "$MODS/state.toml"; }
 if [ -n "${GAME_HD:-}" ]; then
-  GAME_HD="$(cd "$GAME_HD" && pwd)"; [ -f "$GAME_HD/Hashes.ini" ] && [ ! -e "$PACK/Hashes.ini" ] || { echo "no pack in $GAME_HD, or one is there already"; exit 1; }
+  GAME_HD="$(cd "$GAME_HD" && pwd)"; [ -f "$GAME_HD/Hashes.ini" ] && [ ! -e "$PACK/Hashes.ini" ] && [ ! -L "$PACK/Hashes.ini" ] || { echo "no pack in $GAME_HD, or one is there already"; exit 1; }
   mkdir -p "$PACK/replacements"; [ -f "$MODS/state.toml" ] || echo 'format_version = 2' > "$MODS/state.toml"; cp "$MODS/state.toml" "$MODS/state.toml.before"; ln -s "$GAME_HD/Hashes.ini" "$GAME_HD/gt2-texture-replacements" "$PACK/"
   printf '\n[[package]]\nid = "psx.enhancement.hd-textures"\n\n[[feature]]\npackage_id = "psx.enhancement.hd-textures"\nid = "hd-textures"\nenabled = true\n' >> "$MODS/state.toml"
 fi

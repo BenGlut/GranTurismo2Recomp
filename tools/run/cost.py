@@ -19,6 +19,8 @@ KEYS = 'draw_queries', 'matched_draws', 'applied_draws'; h0 = call('hd_textures'
 def see(t, d):
     global last, at
     c, f = cpu(), frame(); rows.append((c - last) / (f - at) * 1000); last, at = c, f
-t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=480, see=see, every=5); c, f, w = cpu() - c0, frame() - f0, time.time() - t0; rows.sort()
-print(f'COST {c / f * 1000:.2f} ms of processor for a picture (middle {rows[len(rows) // 2]:.2f}, worst 5 seconds {rows[-1]:.2f}); {f} pictures, {f / w:.2f} a second; race driven in {t} s', flush=True)
+SEC = float(sys.argv[1]) if len(sys.argv) > 1 else 0      # cost.py <seconds>: only the first seconds of the race
+t = pilot.drive(lambda: pilot.laps()[0] >= 3 or SEC and time.time() - t0 > SEC, limit=480, see=see, every=5); c, f, w = cpu() - c0, frame() - f0, time.time() - t0; rows.sort()
+print(f'COST {c / f * 1000:.2f} ms of processor for a picture (middle {rows[len(rows) // 2]:.2f}, worst 5 seconds {rows[-1]:.2f}); {f} pictures, {f / w:.2f} a second; driven for {t} s', flush=True); b = (ctypes.c_uint64 * 64)(); LIB.proc_pid_rusage(PID, 0, b); print(f'memory {b[9] / 1e6:.0f} MB, sound gaps since the start {call("audio_stats")["underruns"]}', flush=True)
 h = call('hd_textures'); print('HD shapes looked up, with a picture, drawn in HD:', *(h.get(k, 0) - h0.get(k, 0) for k in KEYS), flush=True); report()
+if os.environ.get('GAME_HD') and h.get('applied_draws', 0) <= h0.get('applied_draws', 0): fail('a pack was asked for and nothing was drawn in HD')
