@@ -18,7 +18,7 @@ game_id = "SCES-12380"
 [[feature]]
 id = "hd-textures"
 name = "HD Textures (from your disc)"
-description = "Turn on: the pack is made once, with a progress bar. It is long: play first with this off if you like, and turn it on when you leave the computer. Cancel stops it, and the next time it starts from the beginning. Then press Play. If you also turn on HD Texture Packs with a pack of your own, that pack comes first and this one fills in the rest."
+description = "Turn on: the pack is made once, with a progress bar. It is long, and the game cannot be played during it: play before with this off, or after. Cancel stops it; the next time, the AI continues where it stopped. Then press Play. If you also turn on HD Texture Packs with a pack of your own, that pack comes first and this one fills in the rest."
 group = "Visual"
 default_enabled = false
 # Written by tools/assets/gt2_hdpack.py when the pack is ready.

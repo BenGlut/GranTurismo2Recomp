@@ -696,29 +696,50 @@ def pack_1(arts, sheets, out, say, pool, p0, p1):
         jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal or arts[n].pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
     say.pool(pool.imap_unordered(write_sheet, jobs), len(jobs), p0 + (p1 - p0) * .8, p1, 'Pass 1: pictures'); return rows
 
+def whole(path):
+    """a PNG that was written to its end"""
+    try:
+        with open(path, 'rb') as f: f.seek(-12, 2); return f.read() == b'\0\0\0\0IEND\xaeB`\x82'
+    except OSError: return False
+def left(folder, names):
+    """empty the folder of what is not one of these finished pictures; returns the ones that stay"""
+    os.makedirs(folder, exist_ok=True); have = set()
+    for f in os.listdir(folder):
+        if f in names and whole(os.path.join(folder, f)): have.add(f)
+        else: os.remove(os.path.join(folder, f))
+    return have
+
 def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=None, way=None):
     """-> (pictures, damaged drawings, what failed or None, note or None). way: DirectML instead of the Vulkan program, which then is not started at all"""
     src = os.path.join(tmp, 'src'); os.makedirs(src); page = pages(arts); name = lambda i: '%04d.png' % i
-    n = len(say.pool(pool.imap_unordered(write_page, [(os.path.join(src, name(i)), [(arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p0, p1, 'Preparing pass 2'))
-    say(p1, 'Pass 2: testing the graphics card', True); found = [] if way else cards(exe, say, tmp); what = []
+    stay = os.path.join(os.path.dirname(os.path.abspath(tmp)), 'tools', 'unfinished')      # the AI's pages outlive a run that is stopped: the next one asks only for the others
+    names = []; n = len(say.pool(pool.imap_unordered(write_page, [(os.path.join(src, name(i)), [(arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p0, p1, 'Preparing pass 2'))
+    for i in range(n):                                # a page is known by what is on it
+        with open(os.path.join(src, name(i)), 'rb') as f: key = hashlib.sha256(f.read()).hexdigest()[:32] + '.png'
+        os.replace(os.path.join(src, name(i)), os.path.join(src, key)); names.append(key)
+    n = len(set(names)); say(p1, 'Pass 2: testing the graphics card', True); found = [] if way else cards(exe, say, tmp); what = []
     if way: todo = [(way, way.title)]
     elif gpu is not None: todo = [(gpu, dict(found).get(gpu, 'graphics card %d' % gpu))]
     else: todo = found[:1] + [c for c in found if c[1] != found[0][1]][:1] or [(None, 'the graphics card')]
     for turn, (card, title) in enumerate(todo):
         if turn: say(p1, 'Pass 2: testing ' + title, True)
-        dst = os.path.join(tmp, 'dst-%d' % turn); os.makedirs(dst); why = try_card(exe, card, say, tmp); hd = {}
+        dst = os.path.join(stay, hashlib.sha256((MODEL + ' ' + title).encode()).hexdigest()[:12]); why = try_card(exe, card, say, tmp); hd = {}
         if not why:
-            done = lambda: len(os.listdir(dst)); say(p1, 'Pass 2: AI', True)
-            code, err = ask_ai(exe, card, src, dst, say, lambda: say(p1 + (p2 - p1) * done() / n, 'Pass 2: AI: %d of %d' % (done(), n)))
+            have = left(dst, set(names)); done = lambda: len(os.listdir(dst)); say(p1, 'Pass 2: AI' + (': %d of %d pages are there from the run before' % (len(have), n) if have else ''), True)
+            ask = os.path.join(tmp, 'ask-%d' % turn); os.makedirs(ask); code, err = 0, ''
+            for f in set(names) - have: os.rename(os.path.join(src, f), os.path.join(ask, f))
+            if len(have) < n: code, err = ask_ai(exe, card, ask, dst, say, lambda: say(p1 + (p2 - p1) * done() / n, 'Pass 2: AI: %d of %d' % (done(), n)))
+            for f in os.listdir(ask): os.rename(os.path.join(ask, f), os.path.join(src, f))
             if LOST.decode() in err: why = 'the graphics card stopped (Vulkan error -4) after %d of %d pictures' % (done(), n)
             elif code or done() != n: why = 'Real-ESRGAN failed (%d of %d pictures): %s' % (done(), n, last(code, err))
             else:
-                for part in say.pool(pool.imap_unordered(read_page, [(os.path.join(src, name(i)), os.path.join(dst, name(i)), [(k, arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), n, p2, p2 + (.95 - p2) * .6, 'Finishing'): hd.update(part)
+                for part in say.pool(pool.imap_unordered(read_page, [(os.path.join(src, names[i]), os.path.join(dst, names[i]), [(k, arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p2, p2 + (.95 - p2) * .6, 'Finishing'): hd.update(part)
                 bad = sum(v is None for v in hd.values())           # before the kept ones are taken out
                 if bad * 20 > max(len(arts), 20): why = 'the graphics card returned damaged pictures (%d of %d)' % (bad, len(arts))
         if not why: break
         what.append((title, why)); print('pass 2 on %s: %s' % (title, why), file=sys.stderr, flush=True)
-    else: return 0, 0, '. '.join('%s: %s' % w for w in what) + ('' if way else '. Pass 2 needs a graphics card with Vulkan or Metal'), None
+    else: shutil.rmtree(stay, ignore_errors=True); return 0, 0, '. '.join('%s: %s' % w for w in what) + ('' if way else '. Pass 2 needs a graphics card with Vulkan or Metal'), None
+    shutil.rmtree(stay, ignore_errors=True)
     if tool.blend: tool.blend(arts, hd, say, pool, p2 + (.95 - p2) * .6, p2 + (.95 - p2) * .7)
     note = '%s was used, because %s failed: %s' % (title, what[0][0], what[0][1]) if what else None
     if isinstance(sheets, list):

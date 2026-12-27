@@ -243,7 +243,7 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   highest, 0 sound gap. Speed not measured. The dark dots above some letters are ours: the same letters
   without HD have none. The letters touch each other in the font's picture, so the clean-up of one letter takes dots from the one beside it (small notches in the L and the T too). To do: one drawing for each letter. The large figures
   (place, laps) look the same with and without the pack.
-- **Common tool of 0.2.0: hdtool 1fbc5cf** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
+- **Common tool of 0.2.0: hdtool 756a772** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
   0 square far from the original, 24 before. `--directml` (Windows, NVIDIA, by levraigreg's way) was not tried here.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
   Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were

@@ -161,7 +161,7 @@ bool run_tool(SDL_Process* process, const ModPrepareProgress& progress, std::str
         }
         if (!progress(fraction, text)) {
             stop(process);
-            reason = "Canceled. Press Play to try again, or turn HD Textures off.";
+            reason = "Canceled. Press Play to continue the pack, or turn HD Textures off to play without it.";
             return false;
         }
         if (size) continue;
