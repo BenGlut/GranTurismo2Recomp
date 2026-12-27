@@ -227,6 +227,8 @@ Good to know:
   courses, one after the other: it does not grow from course to course (Mac mini M4, four times the console's resolution, silent test sound output). With HD off: 393 MB
   at the highest, over four races on three courses.
 - In a race 98.8 to 100 % of the shapes drawn use an HD picture, depending on the course (15 seconds on each of 30 courses, Mac mini M6).
+- With both passes, or with the first one only: in the races 99.7 % of the shapes have both, 0.1 % the first only. In the menus of the Arcade disc 88 % have
+  both and 12 % the first only: those are their panels, texts and pointers. In the panel of a race, the arrows and some small drawings have the first pass only.
 - The opening film stays original.
 - It needs OpenGL and an internal resolution of 4x or more, which are the normal settings.
 

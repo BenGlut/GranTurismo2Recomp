@@ -14,7 +14,7 @@ default. The pictures become 4 times larger, in two passes: a clean-up that roun
 One set serves both discs.
 - **In HD:** the races, on both discs, and all the menus of the Arcade disc. In a race 98.8 to 100 % of the shapes drawn use an HD picture, depending on the course
   (0.2.0: 85 to 95 %).
-- **The first pass only, not the AI:** the panels and texts of the Arcade menus.
+- **The first pass only, not the AI:** the panels, texts and pointers of the Arcade menus, 12 % of the shapes drawn there. In the races, 99.7 % have both passes.
 - **Original in this version:** the menus of the Gran Turismo disc and the opening film.
 - **To make the pictures, once:** 20 to 25 minutes on a Mac mini M4 (about 50 expected on an M1: an estimate), 700 MB of disk and up to 6.6 GB of memory. A computer
   with 8 GB may be too small for that.

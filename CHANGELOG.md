@@ -9,7 +9,8 @@ HD textures for what was left in a race.
 - The words, laps and times shown during a race are in HD too. The place, the gear, the speed and the rev counter were only enlarged: the AI now
   redraws them as well, their steps are gone.
 - The light around the lamps, by night, is smooth: its edge had visible steps.
-- Said too shortly in 0.2.0: the panels and texts of the Arcade menus have the clean-up pass only, not the AI. This has not changed.
+- Said too shortly in 0.2.0: the panels and texts of the Arcade menus have the clean-up pass only, not the AI: 12 % of the shapes drawn in
+  these menus, 0.1 % in the races. This has not changed.
 - With HD on, the first PLAY makes the pictures again: the launcher sees that they come from an older version.
 - The button **Cancel** while the pictures are made was tried, on a Mac: the launcher comes back with "Preparation canceled.", no program is left at
   work, and the pictures that the AI had finished are kept for the next time.

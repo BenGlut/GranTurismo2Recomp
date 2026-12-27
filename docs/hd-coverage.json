@@ -558,6 +558,29 @@
    644783
   ]
  },
+ "passes": {
+  "start of the game": [
+   4.9,
+   7.6,
+   87.5
+  ],
+  "menus of the Arcade disc": [
+   87.7,
+   12.2,
+   0.1
+  ],
+  "races": [
+   99.7,
+   0.1,
+   0.2
+  ],
+  "menus of the Gran Turismo disc": [
+   0.0,
+   0.4,
+   99.6
+  ]
+ },
+ "passes_are": "of the shapes drawn, in %: with both passes, with the first pass only (no AI), original",
  "files": {
   "looked_at": 22882,
   "with_pictures": 12199,
