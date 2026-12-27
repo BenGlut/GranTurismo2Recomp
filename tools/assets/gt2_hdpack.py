@@ -9,7 +9,7 @@ contains no game data. The two passes are explained in dualpass.py; pass 2 (--ai
 Files read by psxrecomp: Hashes.ini + gt2-texture-replacements/TTTTTTTT-*.png, T = CRC-32 of the picture that the game uploads.
   T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette).
   T-index.png     red = palette index: one picture follows every palette. For the cars (up to 30 colours each), and for pictures that the disc gives
-                  without a palette: these are pass 1 only."""
+                  without a palette: of these, only the figures and the panel of a race have pass 2."""
 import os, struct, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dualpass as d, gt2_cars as cars, gt2_survey as s, gt2_vol as g
@@ -113,22 +113,43 @@ def blend(arts, hd, say, pool, p0, p1):
     for n, a in enumerate(arts):
         if a.more == 'glow' and hd.get(n): hd[n] = soft(a)
 
-def letters(pack, b):
-    """the figures and words of a race (font/racefont.dat): one picture of 512 dots in 4 bits, four alphabets, sent in strips of 8 lines. The entries are levels: 0 nothing, 1 the dark edge,
-    15 the letter; the palest alphabet, below on the right, stops at 3. The game colours them with many palettes, so one picture follows them all. Each strip is drawn with the lines above and below it"""
-    W, tall, half = 512, 8, 256; H = len(b) * 2 // W; px = [v for q in b for v in (q & 15, q >> 4)]; pale = bytearray(W * H); seen = bytearray(W * H)
-    for at in range(W * H):                               # a letter is pale when none of its dots is above 3
+def grey(v): return v << 10 | v << 5 | v
+def faint(px, W, H, top):
+    """dots of the letters whose highest level is top, with the dark edge around them: a full letter goes up to 14 or 15"""
+    pale = bytearray(W * H); seen = bytearray(W * H)
+    for at in range(W * H):
         if px[at] < 2 or seen[at]: continue
         seen[at] = 1; one = [at]
         for p in one:
             for q in (p - W, p + W, p - 1, p + 1, p - W - 1, p - W + 1, p + W - 1, p + W + 1):
                 if 0 <= q < W * H and px[q] > 1 and not seen[q]: seen[q] = 1; one.append(q)
-        if max(px[p] for p in one) == 3:
+        if max(px[p] for p in one) == top:
             for p in one: pale[p] = 1
     for at in [p for p in range(W * H) if pale[p]]:       # and the edge around it
         for q in (at - W, at + W, at - 1, at + 1):
             if 0 <= q < W * H and px[q] < 2: pale[q] = 1
-    grey = lambda v: v << 10 | v << 5 | v; pal = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3), grey(17), grey(31)] + [grey(31)] * 12)
+    return pale
+
+PANEL = 0x3e2cf20b   # arcade/game_status_files.gz, 256 x 234 dots: the same on both discs
+CELLS = [(80 * x, 80 * y, 80, 80, 0) for y in (0, 1) for x in (0, 1, 2)] + [(240, 16 * n, 16, 16, 0) for n in range(10)] + [(16 * n, 160, 16, 16, 0) for n in range(12)] + \
+        [(192, 160, 40, 16, 1), (216, 176, 40, 16, 1)] + [(36 * n, 176, 36, 24, 1) for n in range(6)] + [(0, 200, 28, 28, 0), (28, 200, 28, 28, 0), (56, 200, 60, 14, 1), (116, 200, 60, 14, 0)]
+def panel(pack):
+    """the rev counters, the speed, the gear, the place, km/h: one picture without a palette, in levels as the letters below. Each cell is drawn alone, so that nothing of its neighbour comes in.
+    Last value 1: written the other way round, 0 the letter, 14 the dark edge, 15 see-through or nothing. The figures of the rev counters stop at 2"""
+    sh = pack.sheets.get(PANEL)
+    if not sh or (sh['w'], sh['h']) != (64, 234): return
+    W, H = 256, 234; px = [v for q in sh['data'] for v in (q & 15, q >> 4)]; pale = faint(px, W, H, 2); over = {}
+    up = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3)] + [grey(31)] * 14); down = tuple([grey(1 + 3 * v // 2) for v in range(15)] + [grey(31)])
+    for x, y, w, h, other in CELLS:
+        dots = [r * W + c for r in range(y, y + h) for c in range(x, x + w)]
+        over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, bytes(px[p] + (0 if other else 16 * pale[p]) for p in dots), down if other else up, flat=False, follow=16))
+    sh['index'] = sh['index'][:2] + (over,)
+
+def letters(pack, b):
+    """the figures and words of a race (font/racefont.dat): one picture of 512 dots in 4 bits, four alphabets, sent in strips of 8 lines. The entries are levels: 0 nothing, 1 the dark edge,
+    15 the letter; the palest alphabet, below on the right, stops at 3. The game colours them with many palettes, so one picture follows them all. Each strip is drawn with the lines above and below it"""
+    W, tall, half = 512, 8, 256; H = len(b) * 2 // W; px = [v for q in b for v in (q & 15, q >> 4)]; pale = faint(px, W, H, 3)
+    pal = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3), grey(17), grey(31)] + [grey(31)] * 12)
     px = [v + 16 * o for v, o in zip(px, pale)]; col = [pal[v] for v in px]; dot = lambda x, y, x0: col[y * W + x] if x0 <= x < x0 + half and 0 <= y < H else 0; R = range(d.REACH)
     for y in range(0, H, tall):
         part = b[y * W // 2:(y + tall) * W // 2]
@@ -165,6 +186,7 @@ def read(source, only, say):
                 if n == 'crstim.arc': glow(pack, b)
                 if n.startswith(('arcade/', 'crstim')):
                     for q in s.packed(b, 0): left += framed(pack, q)
+    panel(pack)
     if (not only or 'race' in want) and 'font/racefont.dat' in disc.files: letters(pack, disc.read('font/racefont.dat'))
     say(.11, '%d drawings; %d in direct colour are left as they are' % (len(pack.arts), left), True)
     return pack.arts, pack.sheets

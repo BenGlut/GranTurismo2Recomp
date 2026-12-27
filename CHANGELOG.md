@@ -6,7 +6,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 HD textures for what was left in a race.
 
-- The figures and words shown during a race (speed, lap, place, times) are in HD too.
+- The words, laps and times shown during a race are in HD too. The place, the gear, the speed and the rev counter were only enlarged: the AI now
+  redraws them as well, their steps are gone.
 - The light around the lamps, by night, is smooth: its edge had visible steps.
 - With HD on, the first PLAY makes the pictures again: the launcher sees that they come from an older version.
 - A new version unpacked over the old folder now asks for "Generate & rebuild": before, the old game started again without a word. Each of the two
