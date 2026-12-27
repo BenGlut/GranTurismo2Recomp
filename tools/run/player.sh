@@ -1,10 +1,13 @@
 #!/bin/bash
-# player.sh <kit.zip> <new folder> <setup|play|soak>: what a new player does with the kit, in a hidden window and silent. DISC=1 (default) or 2.
+# player.sh <kit.zip> <new folder> <setup|play|soak|hdlook|hd|hdstop>: what a new player does with the kit, in a hidden window and silent. DISC=1 (default) or 2.
 # Heavy: tools/heavy_lock.sh gt2-player ...; soak measures speed and sound: start it through the shared alone.sh.
 #  setup  unzip (DISC=2: into the folder where disc 1 is already installed, or a new one), open the program, click Generate & rebuild (at SETUP_CLICK="x,y";
 #         "none" = only a picture of the window), wait until the built game opens by itself
 #  play   open the built program, press PLAY, then disc 1: one Arcade race; disc 2: tools/run/gt1.py (car, licence, race, save), then a second start and load
 #  soak   disc 1: PLAY, then SOAK_MIN (30) minutes of races at normal speed
+#  hdlook the page MODS of the launcher with "HD Textures (from your disc)" chosen: a picture (hdlook2.png) to read the place of its switch, HD_CLICK="x,y"
+#  hd     click that switch as a player does, wait for the pack, close; then PLAY and one race at 4x: what the game took from the pack
+#  hdstop as hd, but the program is closed HDSTOP seconds (600) after the click; start hd after it: the AI continues where it was
 # The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
 export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0
@@ -28,5 +31,14 @@ setup) Z="$(cd "$(dirname "$Z")" && pwd)/$(basename "$Z")"; [ "$DISC" = 1 ] && [
   head -1 "$L/setup.log"; ls -la build-release/$EXE; du -sh .; pkill -f "$K/build-release/";;
 play) if [ "$DISC" = 1 ]; then game race tools/run/race1.py; else game gt tools/run/gt1.py; game load tools/run/gt1.py load; fi; find "$K" -name "card1.mcd" -exec ls -la {} \;;;
 soak) game soak tools/run/soak.py "${SOAK_MIN:-30}";;
-*) sed -n 2,9p "$0"; exit 2;;
+hdlook) ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:120;view:mods;wait:60;shot:$L/hdlook1.png;mod-select:${HD_MOD:-1};wait:60;shot:$L/hdlook2.png;quit" ./$EXE --disc "$CUE" > "$L/hdlook.log" 2>&1 ); echo "exit $?"; ls -la "$L"/hdlook*.png;;
+hd|hdstop) P="$B/mods/texture-packs/SCES-02380-dualpass"; [ -n "$HD_CLICK" ] || { echo "HD_CLICK is missing: hdlook first"; exit 2; }; T=$(date +%s)
+  on() { grep -A3 'gt2.hd-textures' "$B/mods/state.toml" 2>/dev/null | grep -q 'enabled = true'; }
+  say() { echo "$1: $(cat "$P/status.txt" 2>/dev/null || echo no pack), AI pages kept: $(ls "$P"/tools/unfinished/*/ 2>/dev/null | grep -c png)"; }; say before
+  S="wait:120;view:mods;wait:60;"; on || S="${S}click:$HD_CLICK;"; [ "$3" = hdstop ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdstop.png;quit" || E="wait:900;shot:$L/hd1.png;wait-ready;wait:60;shot:$L/hd2.png;quit"
+  ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" ./$EXE --disc "$CUE" > "$L/$3.log" 2>&1 ); echo "launcher: exit $?, $(( $(date +%s) - T )) s"; grep -i "hdpack\|prepar" "$L/$3.log" | tail -4 | cut -c1-250; on && echo "the switch is on" || echo "the switch is off"; say after
+  [ "$3" = hdstop ] && exit 0
+  on && [ -f "$P/status.txt" ] || { echo "FAILED: no pack was made by the click"; exit 1; }; echo "$(ls "$P/gt2-texture-replacements" | wc -l) files, $(du -sh "$P" | cut -f1)"
+  export PSX_INTERNAL_RESOLUTION="${IR:-4x}"; GAME_HD=1 game hdrace tools/run/hdcars.py 0 day; grep -i "preloaded" "$L/hdrace.log" | cut -c1-200;;
+*) sed -n 2,12p "$0"; exit 2;;
 esac
