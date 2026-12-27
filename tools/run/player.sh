@@ -6,7 +6,8 @@
 #  play   open the built program, press PLAY, then disc 1: one Arcade race; disc 2: tools/run/gt1.py (car, licence, race, save), then a second start and load
 #  soak   disc 1: PLAY, then SOAK_MIN (30) minutes of races at normal speed
 #  hdlook the page MODS of the launcher with "HD Textures (from your disc)" chosen: a picture (hdlook2.png) to read its text and the place of its switch, HD_CLICK="x,y" (65,586 on 2026-12-27)
-#  hd     click that switch as a player does, wait for the pack, close; then PLAY and one race at 4x: what the game took from the pack
+#  hd     click that switch as a player does, wait for the pack, PLAY at once in the same launcher (past 4096 files under mods/ the engine refused it before 309fed69), and one race at 4x: what the game took from the pack;
+#         HD_AGAIN=1: then close, open again and PLAY a second time
 #  hdstop as hd, but the program is closed HDSTOP seconds (600) after the click; start hd after it: the AI continues where it was
 # The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
@@ -35,10 +36,16 @@ hdlook) ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:120;view:mods;wait:60;sh
 hd|hdstop) P="$B/mods/texture-packs/SCES-02380-dualpass"; : "${HD_CLICK:=65,586}"; T=$(date +%s)
   on() { grep -A3 'gt2.hd-textures' "$B/mods/state.toml" 2>/dev/null | grep -q 'enabled = true'; }
   say() { echo "$1: $(cat "$P/status.txt" 2>/dev/null || echo no pack), AI pages kept: $(ls "$P"/tools/unfinished/*/ 2>/dev/null | grep -c png)"; }; say before
-  S="wait:120;view:mods;wait:60;"; on || S="${S}click:$HD_CLICK;"; [ "$3" = hdstop ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdstop.png;quit" || E="wait:900;shot:$L/hd1.png;wait-ready;wait:60;shot:$L/hd2.png;quit"
-  ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" ./$EXE --disc "$CUE" > "$L/$3.log" 2>&1 ); echo "launcher: exit $?, $(( $(date +%s) - T )) s"; grep -i "hdpack\|prepar" "$L/$3.log" | tail -4 | cut -c1-250; on && echo "the switch is on" || echo "the switch is off"; say after
+  S="wait:120;view:mods;wait:60;"; on || S="${S}click:$HD_CLICK;"; [ "$3" = hdstop ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdstop.png;quit" || E="wait:900;shot:$L/hd1.png;wait-ready;wait:60;shot:$L/hd2.png;play"
+  if [ "$3" = hd ]; then
+    port && { echo "port 4376 is in use"; exit 1; }; export PSX_INTERNAL_RESOLUTION="${IR:-4x}" PSX_X_INPUT_INJECT_FULL=1
+    ( cd "$B" && PSX_DEBUG_SERVER=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" exec ./$EXE --hidden-window --debug-port 4376 --disc "$CUE" ) > "$L/hd.log" 2>&1 & R=$!
+    for _ in $(seq "${HD_WAIT:-2400}"); do port && break; kill -0 $R 2>/dev/null || break; sleep 1; done; echo "from the click to the game: $(( $(date +%s) - T )) s"; say after; echo "files under mods: $(find "$B/mods" | wc -l)"
+    port || { echo "FAILED: PLAY after the pack did not start the game"; tail -5 "$L/hd.log" | cut -c1-300; exit 1; }
+    GAME_HD=1 "$PY" tools/run/hdcars.py 0 day; c=$?; kill $R; wait $R 2>/dev/null; R=""; rm -rf "$L/hdplay-shots"; cp -R logs/shots "$L/hdplay-shots"; echo "race in the same launcher: exit $c"; [ $c = 0 ] || exit 1
+  else ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" ./$EXE --disc "$CUE" > "$L/$3.log" 2>&1 ); fi; echo "launcher: exit $?, $(( $(date +%s) - T )) s"; grep -i "hdpack\|prepar" "$L/$3.log" | tail -4 | cut -c1-250; on && echo "the switch is on" || echo "the switch is off"; say after
   [ "$3" = hdstop ] && exit 0
   on && [ -f "$P/status.txt" ] || { echo "FAILED: no pack was made by the click"; exit 1; }; echo "$(ls "$P/gt2-texture-replacements" | wc -l) files, $(du -sh "$P" | cut -f1)"
-  export PSX_INTERNAL_RESOLUTION="${IR:-4x}"; GAME_HD=1 game hdrace tools/run/hdcars.py 0 day; grep -i "preloaded" "$L/hdrace.log" | cut -c1-200;;
+  [ "${HD_AGAIN:-}" = 1 ] || exit 0; GAME_HD=1 game hdrace tools/run/hdcars.py 0 day; grep -i "preloaded" "$L/hdrace.log" | cut -c1-200;;
 *) sed -n 2,12p "$0"; exit 2;;
 esac
