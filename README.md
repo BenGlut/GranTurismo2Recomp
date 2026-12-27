@@ -22,10 +22,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/hero.webp" alt="A race on Tahiti Road. A line moves across the picture: original textures on its left, DualPass HD textures on its right" width="880">
+  <img src="docs/readme/hero.webp" alt="Two cars seen from near in a race. A line moves across the picture: as on the console on its left, DualPass HD at four times the resolution on its right" width="880">
 </p>
 
-<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the original textures. Right: <b>DualPass HD</b>, made from your own disc.</sub></p>
+<p align="center"><sub>Recorded from this port, slowed down and seen from near. Left of the line: the resolution and the textures of the console. Right: 4x with <b>DualPass HD</b>, made from your own disc.</sub></p>
+
+<p align="center"><img src="docs/screenshots/hd-car.jpg" alt="Two cars from near, each shown twice at the same resolution: on the left the textures of the disc, on the right DualPass HD. The windows, the lamps, the wheel arch and the badge lose their steps" width="880"></p>
+<p align="center"><sub>The same moment at the same resolution, enlarged. Left: the textures of the disc. Right: <b>DualPass HD</b>.</sub></p>
 
 <div align="center">
 
