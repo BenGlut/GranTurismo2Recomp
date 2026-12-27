@@ -36,6 +36,10 @@
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | **Both discs** | **HD textures** | **High resolution** | **Original speed** | **No BIOS to find** | **5 languages** |
 
+**Languages in the game:** 🇬🇧 English · 🇫🇷 French · 🇩🇪 German · 🇪🇸 Spanish · 🇮🇹 Italian
+
+**The disc you need:** `Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode)`, reference SCES-02380 and `Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 2) (Gran Turismo Mode)`, reference SCES-12380. The references are printed on the discs and on the box.
+
 </div>
 
 <p align="center">
