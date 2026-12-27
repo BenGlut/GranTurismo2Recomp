@@ -8,7 +8,7 @@ from steps import *
 from scene import scene
 import pilot
 RACES = int(sys.argv[1]) if len(sys.argv) > 1 else 10; MIN = float(sys.argv[2]) if len(sys.argv) > 2 else 20
-PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); rows = []
+PID = int(subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]); rows = []
 UNIT = dict(K=1 / 1024, M=1, G=1024)
 def mb(s): return float(s[:-1]) * UNIT[s[-1]] if s[-1] in UNIT else float(s) / 1048576
 def footprint():

@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
 from scene import scene
 import pilot
-RACES, MIN = int(sys.argv[1]), float(sys.argv[2]); PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); rows = []; seen = []
+RACES, MIN = int(sys.argv[1]), float(sys.argv[2]); PID = int(subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]); rows = []; seen = []
 def footprint(): b = (ctypes.c_uint64 * 64)(); ctypes.CDLL(None).proc_pid_rusage(PID, 0, b); return b[9] / 1048576
 def memory(name):
     v = subprocess.run(['vmmap', '-summary', str(PID)], capture_output=True, text=True).stdout; open(f'{W}/logs/memory-{name}.txt', 'w').write(v)

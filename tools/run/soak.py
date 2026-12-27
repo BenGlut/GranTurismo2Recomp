@@ -8,7 +8,7 @@ import subprocess, threading
 from steps import *
 from scene import scene
 import pilot
-MIN = float(sys.argv[1]); PORT = 4376; bad = []; rows = []; stop = threading.Event()
+MIN = float(sys.argv[1]); bad = []; rows = []; stop = threading.Event()
 pid = subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]
 def sound(): a = call('audio_stats'); return a['underruns'] + a['out']['underruns'], a['out']['overflow_drops'], a['taps'][0]['audible']
 def memory(name):

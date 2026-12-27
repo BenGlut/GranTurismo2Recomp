@@ -5,7 +5,7 @@ reach() presses as soon as the picture was the same three times (a legal screen,
 (a moving picture that waits). A pulsing word or a small sprite counts as the same picture. Fails loudly: exit 1, picture <name>-failed.png."""
 import os, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dbg import call, frames, picture
+from dbg import PORT, call, frames, picture
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = f'{W}/logs/shots'; os.makedirs(OUT, exist_ok=True)
 BIT = dict(SELECT=0, START=3, UP=4, RIGHT=5, DOWN=6, LEFT=7, L2=8, R2=9, L1=10, R1=11, TRIANGLE=12, CIRCLE=13, CROSS=14, SQUARE=15)

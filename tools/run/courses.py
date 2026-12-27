@@ -9,7 +9,7 @@ from steps import *
 from scene import scene
 import pilot
 sys.path.insert(0, W + '/tools/assets')
-LONG = float(sys.argv[2]) if len(sys.argv) > 2 else 15; PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); rows = {}; lines = {}; bad = []; SHOTS = float(os.environ.get('SHOTS', 0)); seen = [0, 0]
+LONG = float(sys.argv[2]) if len(sys.argv) > 2 else 15; PID = int(subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]); rows = {}; lines = {}; bad = []; SHOTS = float(os.environ.get('SHOTS', 0)); seen = [0, 0]
 # the file of each course -> its name on the screen
 ALL = dict(l.split(' ', 1) for l in """tahiti_t Tahiti Road|parma Midfield Raceway|testline High Speed Ring|autumn Autumn Ring|mini Autumn Ring Mini|circuit Grand Valley Speedway|short Grand Valley East|highway Special Stage Route 5
 shortway Clubman Stage Route 5|mountain Trial Mountain|test_in2 Deep Forest|new_parmaS Apricot Hill|sprint2 Red Rock Valley|s_speed Super Speedway|laguna Laguna Seca|grindel Grindelwald|roma Rome Full Course

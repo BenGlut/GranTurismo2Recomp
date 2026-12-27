@@ -6,7 +6,7 @@ import ctypes, json, re, subprocess
 from steps import *
 from scene import scene
 import pilot
-TIMES = int(sys.argv[1]); NIGHT = sys.argv[2] == 'night'; LONG = float(sys.argv[3]) if len(sys.argv) > 3 else 40; PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0])
+TIMES = int(sys.argv[1]); NIGHT = sys.argv[2] == 'night'; LONG = float(sys.argv[3]) if len(sys.argv) > 3 else 40; PID = int(subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0])
 ROAD = bytes.fromhex('5e7ed86a00001b00')                         # its checksum, its flags, its sky
 def memory(name):
     b = (ctypes.c_uint64 * 64)(); ctypes.CDLL(None).proc_pid_rusage(PID, 0, b); v = subprocess.run(['vmmap', '-summary', str(PID)], capture_output=True, text=True).stdout

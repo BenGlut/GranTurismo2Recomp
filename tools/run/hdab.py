@@ -6,7 +6,7 @@ TAKE = sys.argv[1]; sys.argv = sys.argv[:1]
 from steps import *
 from scene import scene
 import pilot, ctypes, subprocess
-PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); LIB = ctypes.CDLL(None)
+PID = int(subprocess.check_output(['lsof', '-t', f'-iTCP:{PORT}', '-sTCP:LISTEN'], text=True).split()[0]); LIB = ctypes.CDLL(None)
 class Base(ctypes.Structure): _fields_ = [('n', ctypes.c_uint32), ('d', ctypes.c_uint32)]
 B = Base(); LIB.mach_timebase_info(ctypes.byref(B))
 def cpu():
