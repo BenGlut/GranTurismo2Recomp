@@ -3,13 +3,13 @@
 For each course: pictures a second (50 is full speed), sound gaps, shapes in the pack, memory. A new player's list has three courses: the game looks for the checksum of the chosen one in its table of 126
 courses (.crsinfo, 24 bytes each, in the order of the names of crsobj/) and takes everything from the place it finds. The test gives Tahiti Road's checksum to another entry, in the memory of the running game only. It stops when
 two courses have the same length and start: on 2026-12-27 a first way of doing it drove one course 29 times (a checksum that is not found is place 0, Autumn Ring). The courses in reverse and for two players use the same pictures and are left out.
-Speed counts only on a computer that does nothing else (shared alone.sh). Names no file of the game. Writes logs/courses-<part>.json."""
+Speed counts only on a computer that does nothing else (shared alone.sh). SHOTS=3: a picture at 4x every 3 seconds as well, to look at (then the speed does not count). Names no file of the game. Writes logs/courses-<part>.json."""
 import ctypes, json, re, struct, subprocess
 from steps import *
 from scene import scene
 import pilot
 sys.path.insert(0, W + '/tools/assets')
-LONG = float(sys.argv[2]) if len(sys.argv) > 2 else 15; PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); rows = {}; lines = {}; bad = []
+LONG = float(sys.argv[2]) if len(sys.argv) > 2 else 15; PID = int(subprocess.check_output(['lsof', '-t', '-iTCP:4376', '-sTCP:LISTEN'], text=True).split()[0]); rows = {}; lines = {}; bad = []; SHOTS = float(os.environ.get('SHOTS', 0)); seen = [0, 0]
 # the file of each course -> its name on the screen
 ALL = dict(l.split(' ', 1) for l in """tahiti_t Tahiti Road|parma Midfield Raceway|testline High Speed Ring|autumn Autumn Ring|mini Autumn Ring Mini|circuit Grand Valley Speedway|short Grand Valley East|highway Special Stage Route 5
 shortway Clubman Stage Route 5|mountain Trial Mountain|test_in2 Deep Forest|new_parmaS Apricot Hill|sprint2 Red Rock Valley|s_speed Super Speedway|laguna Laguna Seca|grindel Grindelwald|roma Rome Full Course
@@ -26,6 +26,8 @@ def footprint():
     b = (ctypes.c_uint64 * 64)(); ctypes.CDLL(None).proc_pid_rusage(PID, 4, b); return b[9] / 1048576, b[30] / 1048576
 def now():
     h, a = call('hd_textures'), call('audio_stats'); return dict(t=time.time(), f=frame(), q=h.get('draw_queries', 0), m=h.get('matched_draws', 0), a=h.get('applied_draws', 0), gaps=a['underruns'] + a['out']['underruns'], host=a['taps'][2]['frames'], heard=a['taps'][0]['audible'])
+def see(t, d):
+    if SHOTS and time.time() - seen[0] > SHOTS: seen[0] = time.time(); seen[1] += 1; big(f"{ALL[c].replace(' ', '-')}-{seen[1]:03d}")
 def outline():
     """the line of the course, once it is read twice the same: the game may still be loading it when the grid is shown"""
     last = None
@@ -54,7 +56,7 @@ for c in todo:
    
     while max(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pilot.cars()[0], first)) < 3 and k < 400: put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
     if k >= 400: bad.append(ALL[c] + ': no car moved'); shot('stuck'); continue
-    a = now(); pilot.drive(lambda: time.time() - a['t'] > LONG, limit=LONG + 30); b = now(); shot(ALL[c].replace(' ', '-')); s = b['t'] - a['t']; q = b['q'] - a['q']
+    a = now(); pilot.drive(lambda: time.time() - a['t'] > LONG, limit=LONG + 30, see=see); b = now(); shot(ALL[c].replace(' ', '-')); s = b['t'] - a['t']; q = b['q'] - a['q']
     r = rows[ALL[c]] = dict(metres=long, fps=round((b['f'] - a['f']) / s, 2), gaps=b['gaps'] - a['gaps'], host=round((b['host'] - a['host']) / 44100 / s, 2), heard=round((b['heard'] - a['heard']) / 44100, 1), shapes=q, hd=b['a'] - a['a'], matched=b['m'] - a['m'], memory=round(footprint()[0], 1), peak=round(footprint()[1], 1), unknown=call('dispatch_stats')['miss_total'])
     print(f"{ALL[c]:24} {r['metres']:6} m  {r['fps']:5.2f} a second  gaps {r['gaps']}  sound taken {r['host']:.2f}  heard {r['heard']} s  HD {100 * r['hd'] / max(q, 1):5.1f} % of {q}, {100 * r['hd'] / max(r['matched'], 1):.2f} % of those with a picture  {r['memory']:.0f} MB, {r['peak']:.0f} at the highest  unknown {r['unknown']}", flush=True)
 v = subprocess.run(['vmmap', '-summary', str(PID)], capture_output=True, text=True).stdout; open(f"{W}/logs/memory-courses.txt", 'w').write(v); peak = footprint()[1]
