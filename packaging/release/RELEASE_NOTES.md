@@ -8,7 +8,7 @@ default. The pictures become 4 times larger, in two passes: a clean-up that roun
 One set serves both discs.
 - **In HD:** the races, on both discs, and all the menus of the Arcade disc. In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course.
 - **Original in this version:** the menus of the Gran Turismo disc, the figures shown during a race, the glow of the lamps by night and the opening film.
-- **To make the pictures, once:** 20 to 25 minutes on a Mac mini M4 (about 50 expected on an M1: an estimate), 700 MB of disk and 5.2 GB of memory. A computer
+- **To make the pictures, once:** 20 to 25 minutes on a Mac mini M4 (about 50 expected on an M1: an estimate), 700 MB of disk and up to 6.6 GB of memory. A computer
   with 8 GB may be too small for that.
 - **To play with them:** 1.4 GB of memory at the highest, over four whole races. With HD off, 393 MB. It needs OpenGL and four times the console's resolution,
   the kit's own settings.

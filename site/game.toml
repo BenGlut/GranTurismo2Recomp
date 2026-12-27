@@ -43,7 +43,7 @@ command = "python3 tools/assets/gt2_hdpack.py \"path/to/your disc.cue\" --out bu
 ai_pass = true
 time = "20 to 25 minutes on a Mac mini M4; about 50 on an M1 (an estimate)"
 size = "about 700 MB"
-needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "about 5.2 GB of free memory while the pictures are made"]
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "up to 6.6 GB of memory while the pictures are made"]
 
 [[adds]]
 id = "disc"

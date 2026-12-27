@@ -12,7 +12,7 @@ figures shown during a race stay original in this version**; they are next. Meas
 - A switch in the launcher's **MODS** page, off by default: **HD Textures (from your disc)**. It makes the pictures 4 times
   larger, in two passes: a clean-up that rounds the outlines, then an AI, Real-ESRGAN, that the launcher downloads once.
   Made once, for both discs: 20 to 25 minutes on a Mac mini M4 and 700 MB of disk. It can be stopped: the AI continues where it was.
-- While the pictures are made it takes 5.2 GB of memory: a computer with 8 GB may be too small for that. The game itself needs far less.
+- While the pictures are made it takes up to 6.6 GB of memory: a computer with 8 GB may be too small for that. The game itself needs far less.
 - With HD on the game took 1.4 GB of memory at the highest over four whole races, and 1,236 MB over 15 seconds on each of 30 courses in one
   session, without growing from course to course (four times the console's resolution, silent test sound output). With HD off, 393 MB (four races on three courses).
 - In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course. The rest is mostly the race figures and,

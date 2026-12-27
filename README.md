@@ -190,7 +190,7 @@ The pictures are made on your computer, from your own disc: none is in the kit. 
 
 **Cancel** stops it. The next time, the first steps are done again and the AI continues where it stopped.
 
-It needs 700 MB of disk, and 5.2 GB of memory while the pictures are made: a computer with 8 GB may be too small for that. The
+It needs 700 MB of disk, and up to 6.6 GB of memory while the pictures are made: a computer with 8 GB may be too small for that. The
 game itself needs far less, see below.
 
 Two passes make them. The first rounds the outlines. The second is an AI, [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the
