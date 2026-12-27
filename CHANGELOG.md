@@ -11,6 +11,8 @@ HD textures for what was left in a race.
 - The light around the lamps, by night, is smooth: its edge had visible steps.
 - Said too shortly in 0.2.0: the panels and texts of the Arcade menus have the clean-up pass only, not the AI. This has not changed.
 - With HD on, the first PLAY makes the pictures again: the launcher sees that they come from an older version.
+- The button **Cancel** while the pictures are made was tried, on a Mac: the launcher comes back with "Preparation canceled.", no program is left at
+  work, and the pictures that the AI had finished are kept for the next time.
 - A new version unpacked over the old folder now asks for "Generate & rebuild": before, the old game started again without a word. Each of the two
   programs asks for its own update. Tried from 0.2.0, on a Mac: saves, settings and the HD choice stay. If you moved or renamed the folder after
   the installation, unzip into a new one.

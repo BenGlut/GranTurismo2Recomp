@@ -61,7 +61,7 @@ hd|hdstop|hdcancel) P="$B/mods/texture-packs/SCES-02380-dualpass"; : "${HD_CLICK
     GAME_HD=1 "$PY" tools/run/hdcars.py 0 day; c=$?; kill $R; wait $R 2>/dev/null; R=""; rm -rf "$L/hdplay-shots"; cp -R logs/shots "$L/hdplay-shots"; echo "race in the same launcher: exit $c"; [ $c = 0 ] || exit 1
   else ( cd "$B" && LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" ./$EXE --disc "$CUE" > "$L/$3.log" 2>&1 ); fi; echo "launcher: exit $?, $(( $(date +%s) - T )) s"; grep -i "hdpack\|prepar" "$L/$3.log" | tail -4 | cut -c1-250; on && echo "the switch is on" || echo "the switch is off"; say after
   [ "$3" = hdstop ] && exit 0
-  [ "$3" = hdcancel ] && { n=$(pgrep -f "gt2_hdpack.py|realesrgan.*$(basename "$W")" | wc -l); echo "programs still running: $n"; [ $n = 0 ] && [ ! -f "$P/Hashes.ini" ] && exit 0; echo "FAILED: Cancel left a program or a pack"; exit 1; }
+  [ "$3" = hdcancel ] && { n=$(pgrep -f "gt2_hdpack.py|realesrgan.*$(cd "$K" && pwd)" | wc -l); echo "programs still running: $n"; [ $n = 0 ] && [ ! -f "$P/Hashes.ini" ] && exit 0; echo "FAILED: Cancel left a program or a pack"; exit 1; }
   on && [ -f "$P/status.txt" ] || { echo "FAILED: no pack was made by the click"; exit 1; }; echo "$(ls "$P/gt2-texture-replacements" | wc -l) files, $(du -sh "$P" | cut -f1)"
   [ "${HD_AGAIN:-}" = 1 ] || exit 0; GAME_HD=1 game hdrace tools/run/hdcars.py 0 day; grep -i "preloaded" "$L/hdrace.log" | cut -c1-200;;
 *) sed -n 2,13p "$0"; exit 2;;

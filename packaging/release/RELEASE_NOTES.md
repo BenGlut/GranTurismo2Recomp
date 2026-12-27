@@ -34,5 +34,4 @@ PlayStation BIOS is included or needed (OpenBIOS is bundled).
 **Played with this kit by test scripts, on a Mac:** Arcade races, and on the Gran Turismo disc a used car bought, licence test B-1, a Sunday Cup race, the game saved
 and loaded again.
 
-**Not tested:** play by a person, a real controller, the first download of the AI (the tests used a copy already on the computer), the button Cancel while the pictures are
-made, the courses in reverse, HD with two players. The Windows and Linux kits passed a start test without a disc; the game was not built or played there.
+**Not tested:** play by a person, a real controller, the first download of the AI (the tests used a copy already on the computer), the courses in reverse, HD with two players. The Windows and Linux kits passed a start test without a disc; the game was not built or played there.
