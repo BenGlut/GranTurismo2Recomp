@@ -233,6 +233,10 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   to gain). The figures of the race are in the pack but are drawn over two uploads. In the menus: the opening film, the small moving view of a course (16 x 96 words, seven or eight at a time, not on the disc as such).
 - **Memory with a large pack** (Mac mini M4, build-next, 4x, six cars, 8,751 pictures): 1,102 MB in the first menu, 1,265 MB in the race. With 2,090 pictures it was 489 and 585. The engine reads the pack in advance, up to
   512 MB of pictures, so a bigger pack should not add to it.
+- **What is left without HD in a race, by name** (Mac mini M4, 4x, one day race on Tahiti Road with seven skins, the pack of 8,751 pictures, the engine with `docs/hd/engine-why.patch`; from the start of the game, menus
+  included, 2,818,048 lookups of which 159,522 found no picture): 83 % are the figures of the race (`font/racefont.dat`, strips of 8 lines), 14 % a picture that is entirely empty (4,096 bytes at zero: nothing to redraw),
+  3 % the pictures of menus and films before the race. No shape of a car or of the course among them. The study says "other palette" for the figures: their picture follows every palette, so what fails is
+  that the shape does not lie inside one upload. One course and one race: the others were not named shape by shape.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
   Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were
   covered (7 of the 21 skins tried, all of the night). `tools/run/skincheck.py` finds it outside the game: 24 squares before, 0 with the change asked for in the common tool (pass 1 only).
