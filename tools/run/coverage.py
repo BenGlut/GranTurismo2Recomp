@@ -28,15 +28,13 @@ for cue in sys.argv[1:3]:
         if n.startswith('arcade/'):
             b = disc.read(n)
             if s.tims(b) or any(s.tims(q) for q in s.packed(b, 0)): ARCADE.add(n)
-    have = [n for n in disc.files if pictures(n)]; read = [n for n in have if n.startswith(READ) or n in ('crstim.arc', '.crstims.tsd.gz') or n.endswith(('.trp.gz', '.bsp.gz', '.cdp.gz', '.cnp.gz'))]
+    have = [n for n in disc.files if pictures(n)]; read = [n for n in have if n.startswith(READ) or n in ('crstim.arc', '.crstims.tsd.gz', 'font/racefont.dat') or n.endswith(('.trp.gz', '.bsp.gz', '.cdp.gz', '.cnp.gz'))]
     print(cue.split('/')[-2], len(disc.files), 'files,', len(have), 'with pictures,', len(read), 'read;', 'not read:', sorted(set(have) - set(read))[:20])
     for k, v in zip(files, (len(disc.files) + 6, len(have) + 1, len(read))): files[k] += v      # and the 6 files beside GT2.VOL; the program is the one with pictures
-LEFT = ["The figures and words shown during a race (font/racefont.dat, both discs): the game sends them in strips of 8 lines and draws shapes taller than one strip; the engine finds a picture only for a shape inside one strip. About one shape in twelve of a race.",
-        "The menus of the Gran Turismo disc (gtmenu: commonpic.dat, and gtmenudat.dat and iconimg.dat.gz of each language): not in the pack yet. Nearly all of what is drawn there stays original.",
+LEFT = ["The menus of the Gran Turismo disc (gtmenu: commonpic.dat, and gtmenudat.dat and iconimg.dat.gz of each language): not in the pack yet. Nearly all of what is drawn there stays original.",
         "The program of each disc holds two small pictures: not in the pack.",
         "180 files of the licence tests on the Gran Turismo disc (license/*.lgf.gz): a form that we have not read; counted as files without pictures.",
         "An empty picture of 4,096 bytes at zero that the game draws in a race: nothing to redraw.",
-        "The glow of the lamps by night (crstim.arc): a soft round spot of 64 x 64 dots in 16 greys, whose edge stays stepped. For the next version. About one shape in twenty-five on Rome Night.",
         "Films and the small moving view of a course in the menus: video.",
         "24 pictures in direct colour of another edition's title page (arcade/arc_topmenu*): never seen in the video memory.",
         "Each disc holds the same pictures of cars, courses and Arcade menus: they are counted twice in the files, once in the pack."]
