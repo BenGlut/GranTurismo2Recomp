@@ -234,5 +234,6 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
 - **Memory with a large pack** (Mac mini M4, build-next, 4x, six cars, 8,751 pictures): 1,102 MB in the first menu, 1,265 MB in the race. With 2,090 pictures it was 489 and 585. The engine reads the pack in advance, up to
   512 MB of pictures, so a bigger pack should not add to it.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
-  To compare with the same race without HD: two black squares on the bonnet of the night Corvette, where its lamps rise.
+  Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were
+  covered (7 of the 21 skins tried, all of the night). `tools/run/skincheck.py` finds it outside the game: 24 squares before, 0 with the change asked for in the common tool (pass 1 only).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
