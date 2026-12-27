@@ -169,6 +169,8 @@ settings in the setup window. Keep a copy of them before you change version.
 **To update:** close the game, unzip the new kit over the same folder and replace the files, then open the program of your disc: the window names the version it
 found. Click **Generate & rebuild…** again, once in each program that you use; your saves, settings and mods stay (tried from 0.2.0). **If you moved or renamed the
 folder after the installation, unzip into a new one**, build there, then copy your memory cards from the old folder.
+**If you installed the older version on 27 December 2026 or later, unzip into a new folder instead** (0.2.0 is from that day, so this is for everyone who has it), set up from your discs
+again and copy your memory cards from the old folder: unzipped over the old one, the old program can stay although the window says it is done.
 With HD on, the first PLAY after an update to 0.2.1 makes the pictures again: 20 to 25 minutes on a Mac mini M4.
 
 > [!TIP]

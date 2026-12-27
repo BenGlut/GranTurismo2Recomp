@@ -4,6 +4,9 @@ Gran Turismo 2 Recompiled 0.2.1: what was left in a race is in HD too, for the t
 each program that you use. Your saves, settings and mods stay (tried from 0.2.0). **If you moved or renamed the folder after the installation, unzip into a new one**, build there, then
 copy your memory cards from the old folder: they are in `saves` or in `build-release/saves`. With HD on, the first PLAY then makes the pictures again.
 
+**If you installed the older version on 27 December 2026 or later, unzip into a new folder instead** (0.2.0 is from that day, so this is for everyone who has it), set up from your discs again and
+copy your memory cards from the old folder: unzipped over the old one, the old program can stay although the window says it is done.
+
 **New in 0.2.1**
 - The rev counter, the speed, the gear, the place, the laps and the times of a race are redrawn: they had visible steps.
 - By night, the light around the lamps is smooth.

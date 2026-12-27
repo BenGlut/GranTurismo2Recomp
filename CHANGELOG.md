@@ -17,6 +17,8 @@ HD textures for what was left in a race.
 - A new version unpacked over the old folder now asks for "Generate & rebuild": before, the old game started again without a word. Each of the two
   programs asks for its own update. Tried from 0.2.0, on a Mac: saves, settings and the HD choice stay. If you moved or renamed the folder after
   the installation, unzip into a new one.
+- **If you installed the older version on 27 December 2026 or later (0.2.0 is from that day), unzip into a new folder instead**, and copy your memory cards
+  from the old one: over the old folder, the old program can stay although the window says it is done. The next version repairs this.
 
 ## 0.2.0 - 2026-12-27
 
