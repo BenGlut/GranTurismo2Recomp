@@ -10,6 +10,10 @@ project(Gran_Turismo_2 LANGUAGES C CXX)
 
 set(PSX_SETUP_WIZARD ON CACHE BOOL
     "First-run setup wizard + Generate & rebuild in the launcher" FORCE)
+# Without this the launcher does not make the HD pack: the switch goes on and nothing happens. Our only preparer, gt2_hd_textures.cpp, uses no
+# window, OpenGL or main-thread service.
+set(PSX_LAUNCHER_MOD_COMMIT_WORKER_SAFE ON CACHE BOOL
+    "Run mod preparation on the launcher's worker, with progress" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 # A program for players leaves out the engine's diagnostic histories: up to 600 MB of memory, filled little by little while the game runs.
@@ -23,6 +27,8 @@ endif()
 # A player may own one disc, and always builds one program at a time: that build asks for the game's C (PSXRECOMP_REQUIRE_GAME_C), so a program whose disc
 # was not read yet is left out of it. With no C at all, both stay, and the framework's own error says what is missing.
 file(GLOB _gt2_read "${CMAKE_CURRENT_SOURCE_DIR}/generated/*_dispatch.c" "${CMAKE_CURRENT_SOURCE_DIR}/generated-disc2/*_dispatch.c")
+# HD textures made from the player's disc (gt2.hd-textures): it runs tools/assets/gt2_hdpack.py with the Python that builds the game.
+find_package(Python3 COMPONENTS Interpreter)
 function(gt2_program target exe title config out boot recipe setup)
     if(PSXRECOMP_REQUIRE_GAME_C AND _gt2_read AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${out}/${boot}_dispatch.c")
         message(STATUS "Gran Turismo 2: ${exe} is left out, its disc was not read yet")
@@ -44,6 +50,7 @@ function(gt2_program target exe title config out boot recipe setup)
         GEN_FULL_GLOB "${out}/${boot}_full_*.c"
         CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${setup}"
     )
+    target_sources(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gt2_hd_textures.cpp")
     foreach(_cfg ${config} game_options.toml)
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -52,6 +59,8 @@ function(gt2_program target exe title config out boot recipe setup)
     endforeach()
 endfunction()
 
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gt2_hd_textures.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "GT2_PYTHON=\"${Python3_EXECUTABLE}\";GT2_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
 gt2_program(psx-runtime Gran_Turismo_2_Arcade "Gran Turismo 2 - Arcade Mode"
     game.toml generated SCES_023.80 aot/overlays.json codegen_setup.c)
 gt2_program(psx-runtime-gt-mode Gran_Turismo_2_GT_Mode "Gran Turismo 2 - Gran Turismo Mode"
