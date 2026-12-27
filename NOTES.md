@@ -237,6 +237,8 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   included, 2,818,048 lookups of which 159,522 found no picture): 83 % are the figures of the race (`font/racefont.dat`, strips of 8 lines), 14 % a picture that is entirely empty (4,096 bytes at zero: nothing to redraw),
   3 % the pictures of menus and films before the race. No shape of a car or of the course among them. The study says "other palette" for the figures: their picture follows every palette, so what fails is
   that the shape does not lie inside one upload. One course and one race: the others were not named shape by shape.
+- **For 0.3.0, the figures of the race** (engine change `hd-across-uploads`, not in 0.2.0): tried in a race on the Mac mini M4 at 4x with a pack that holds them: 97.4 % of the shapes, no seam seen between two strips, 648 MB at the
+  highest, 0 sound gap. Speed not measured. A few dark dots above some letters are in the pack's drawing.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
   Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were
   covered (7 of the 21 skins tried, all of the night). `tools/run/skincheck.py` finds it outside the game: 24 squares before, 0 with the change asked for in the common tool (pass 1 only).
