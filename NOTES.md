@@ -238,7 +238,9 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   3 % the pictures of menus and films before the race. No shape of a car or of the course among them. The study says "other palette" for the figures: their picture follows every palette, so what fails is
   that the shape does not lie inside one upload. One course and one race: the others were not named shape by shape.
 - **For 0.3.0, the figures of the race** (engine change `hd-across-uploads`, not in 0.2.0): tried in a race on the Mac mini M4 at 4x with a pack that holds them: 97.4 % of the shapes, no seam seen between two strips, 648 MB at the
-  highest, 0 sound gap. Speed not measured. A few dark dots above some letters are in the pack's drawing.
+  highest, 0 sound gap. Speed not measured. The dark dots above some letters are ours: the same letters
+  without HD have none. The letters touch each other in the font's picture, so the clean-up of one letter takes dots from the one beside it (small notches in the L and the T too). To do: one drawing for each letter. The large figures
+  (place, laps) look the same with and without the pack.
 - **Common tool of 0.2.0: hdtool 351d52f** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
   0 square far from the original, 24 before. `--directml` (Windows, NVIDIA, by levraigreg's way) was not tried here.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
