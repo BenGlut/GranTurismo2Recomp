@@ -47,10 +47,30 @@ def scale2x(px, w, h, near):
                 if near(b, f): out[i + 1] = f
                 if near(d, k): out[i + W] = d
                 if near(k, f): out[i + W + 1] = f
+    if getattr(near, 'light', None): thin(px, out, w, h, near)
     return out
 
-def nearness(colour, tol=3.0):
-    """colour(value) -> 15 bit colour; 0 is transparent and only equal to itself"""
+def thin(px, out, w, h, near):
+    """a thin line that fades along its way: its texels are no longer near each other, the two beside it are, and they cut it at every joint.
+    Where the two beside it do not go on, the line passes. In place, on the picture of scale2x"""
+    W = w * 2; light = near.light; at = lambda x, y: px[y * w + x] if 0 <= x < w and 0 <= y < h else None
+    for y in range(h - 1):
+        for x in range(w - 1):
+            a, b, c, d = px[y * w + x], px[y * w + x + 1], px[y * w + w + x], px[y * w + w + x + 1]
+            for turn in (0, 1):                         # the line goes through b and c; then through a and d
+                if turn: a, b, c, d = b, a, d, c
+                if not near(a, d) or near(b, c): continue
+                la, lb, lc, ld = light(a), light(b), light(c), light(d)
+                if None in (la, lb, lc, ld) or not (min(lb, lc) > max(la, ld) or max(lb, lc) < min(la, ld)): continue
+                s = 1 - 2 * turn; bx, cx = x + 1 - turn, x + turn; ax, dx = x + turn, x + 1 - turn
+                on = lambda v: v is not None and light(v) is not None
+                if on(at(ax - s, y - 1)) or on(at(dx + s, y + 2)): continue
+                m = b if abs(lb - la) > abs(lc - la) else c
+                out[(y * 2 + 1) * W + bx * 2 + turn] = b; out[(y * 2 + 2) * W + cx * 2 + 1 - turn] = c      # the line keeps its corners
+                out[(y * 2 + 1) * W + ax * 2 + 1 - turn] = m; out[(y * 2 + 2) * W + dx * 2 + turn] = m      # and takes those beside the joint
+
+def nearness(colour, tol=3.0, thin=False):
+    """colour(value) -> 15 bit colour; 0 is transparent and only equal to itself. thin: scale2x keeps the thin lines that fade, see thin()"""
     memo = {}
     def lab(v): r, gg, b = v & 31, v >> 5 & 31, v >> 10 & 31; return 0.299 * r + 0.587 * gg + 0.114 * b, r - gg, b - gg
     def near(a, b):
@@ -62,6 +82,7 @@ def nearness(colour, tol=3.0):
             else: p, q = lab(p), lab(q); m = abs(p[0] - q[0]) * 2 + (abs(p[1] - q[1]) + abs(p[2] - q[2])) / 2 <= tol
             memo[k] = m
         return m
+    near.light = (lambda v: lab(colour(v))[0] if colour(v) else None) if thin else None
     return near
 
 def read_png(path):
@@ -383,7 +404,7 @@ class Art:
     flash): put may stay empty. follow = 16: the same, for a drawing that takes several palettes of 16, one for each part (the skin of a car):
     px = part * 16 + entry, pal = these palettes one after the other; no dot takes the entry of another part. Not with blend(). Give a palette whose colours differ well: entries that look the same are told apart by the texels around.
     For a sheet only. kinds: see back(). redraw: the same for one picture a texture, see texture()"""
-    redraw = False; kinds = None
+    redraw = thin = False; kinds = None
     def __init__(self, w, h, px, pal, around=None, m=0, small=False, flat=True, line=None, more=None, follow=0):
         self.w, self.h, self.px, self.pal, self.around, self.m, self.small, self.flat, self.line, self.more, self.follow = w, h, px, pal, around, m, small, flat, line, more, follow
 
@@ -398,10 +419,11 @@ class Tool:
     only: (option, help) to make a part of the pack, for a test. blend(arts, hd, say, pool, p0, p1): last touch on the AI's pictures, in place.
     shades: 256 bytes, the levels that the AI's pictures keep: fewer take less memory in the game. few: fewer arts than this = not this game
     config: for an engine pack with one picture a texture (replacements/texupload-...): the text of its config.yaml. sheets is then a list of
-      (file name, number of the art, palette or None for the art's own, see-through): several names may take one art, each with its palette (see texture() and holes())"""
-    def __init__(self, name, file, version, images, read, doc='', only=None, blend=None, shades=None, few=1, config=None):
+      (file name, number of the art, palette or None for the art's own, see-through): several names may take one art, each with its palette (see texture() and holes())
+    thin: pass 1 keeps the thin slanting lines that fade along their way, see thin(). It changes the pictures: look at them, then raise version"""
+    def __init__(self, name, file, version, images, read, doc='', only=None, blend=None, shades=None, few=1, config=None, thin=False):
         self.name, self.file, self.version, self.images, self.read, self.doc, self.only, self.blend, self.shades, self.few = name, file, version, images, read, doc, only, blend, shades, few
-        self.short, self.config = file.split('_')[0], config
+        self.short, self.config, self.thin = file.split('_')[0], config, thin
         self.made, self.ours = ('Hashes.ini', r'[0-9a-f]{8}-([0-9a-f]{8}|index)\.png') if config is None else ('made.txt', r'texupload-.*\.png')
 
 def edge(a):
@@ -436,7 +458,7 @@ def plain(a):
             r = min(max(y, 0), a.h - 1) * a.w; o = (y + e) * W; line = a.px[r:r + a.w]; val[o + e:o + e + a.w] = line
             if side[0]: val[o:o + e] = [line[0]] * e
             if side[1]: val[o + e + a.w:o + W] = [line[-1]] * e
-    near = nearness(lambda v: v - 1000 if v >= 1000 else pal[v]); big = scale2x(scale2x(val, W, H, near), W * 2, H * 2, near); memo = {}
+    near = nearness(lambda v: v - 1000 if v >= 1000 else pal[v], thin=a.thin); big = scale2x(scale2x(val, W, H, near), W * 2, H * 2, near); memo = {}
     def own(v):                                       # a neighbour's colour that came in: the nearest one of this palette
         if v < 1000: return v
         if v not in memo:
@@ -457,7 +479,7 @@ class Kept:
 def back(a, rows):
     """a picture x4 -> its rows of palette entries, each dot inside the part of its own texel. rows: of entries (pass 1), or of RGBA dots (the AI's).
     Only entries that the drawing uses in this part are taken: the others may hold any colour in another palette.
-    a.kinds: a value for each entry; a dot then takes only an entry of the same value as one of the texels around (lamps that have a colour by night only)"""
+    a.kinds: a value for each entry; a dot then takes only an entry of the same value as one of the texels around (lamps that have a colour by night only), and none when all of them are empty in every palette"""
     w, h, px, pal = a.w, a.h, bytes(a.px), a.pal; step = len(rows[0]) // (w * 4); parts = a.follow == 16; part = [v >> 4 if parts else 0 for v in px]
     use = {}; rgb = [c16(c or 0x8000)[:3] for c in pal]; memo = {}; out = []
     for v, q in zip(px, part): use.setdefault(q, set()).add(v)
@@ -466,7 +488,7 @@ def back(a, rows):
     def find(q, near, c):
         """the nearest colour; one that is not in the texels around must be nearer by 6 levels"""
         some = kinds and frozenset(kinds[i] for i in near)
-        if (q, some) not in like: like[q, some] = [i for i in full[q] if not some or kinds[i] in some] or full[q]
+        if (q, some) not in like: like[q, some] = [i for i in full[q] if not some or kinds[i] in some] or (full[q] if void[q] is None else [void[q]])
         one = best.get((q, some, c)) or best.setdefault((q, some, c), min((cost(i, c), i) for i in like[q, some]))
         return one[1] if one[1] in near else min([(cost(i, c), i) for i in near if i in mine[q]] + [(one[0] + 324, one[1])])[1]
     if step == 4:                                     # the AI's dots, as whole words
@@ -612,7 +634,7 @@ def texture_1(job):
     """pass 1 of a texture, one picture for each of its names -> for each, the alpha of its dots"""
     a, out, names = job; w, h = a.w, a.h; W, H = w + 2 * PAD, h + 2 * PAD; iy, ix = around(w, h, *a.more); col = [a.pal[i] for i in a.px]; pad = lambda t: [t[y * w + x] for y in iy for x in ix]
     # a value is an entry of the palette, or 256 + the place of a hole: what fills it is not a colour of the palette, and follows each palette
-    full = filled(col, w, h); near = nearness(lambda v: a.pal[v] if v < 256 else full[v - 256])
+    full = filled(col, w, h); near = nearness(lambda v: a.pal[v] if v < 256 else full[v - 256], thin=a.thin)
     big = scale2x(scale2x(pad([i if c else 256 + n for n, (i, c) in enumerate(zip(a.px, col))]), W, H, near), W * 2, H * 2, near); big = [v for r in inside(big, W * 4, a, 4) for v in r]
     used = sorted(set(big)); few = len(used) <= 256; line = outline(pad(col), W, H); line = line and [m for r in inside(line, W * 4, a, 4) for m in r]; alphas = []
     if few: at = {v: n for n, v in enumerate(used)}; big = bytes([at[v] for v in big]); draw = lambda t: big.translate(bytes([t[v] for v in used]).ljust(256, b'\0'))
@@ -796,7 +818,9 @@ def build(tool, a, say, tmp, pool):
         except NoAI as e: exe = None; why = str(e); again = isinstance(e, NoDownload)
     if why and a.launcher and is_ours(tool, a.out): return 0, why, again     # a pass 1 pack is already there
     say(.1, 'Reading the disc', True)
-    try: arts, sheets = tool.read(a.source, a.only, say)
+    try:
+        arts, sheets = tool.read(a.source, a.only, say)
+        for x in arts: x.thin = tool.thin
     except (OSError, ValueError, struct.error) as e: sys.exit(str(e))
     if len(arts) < tool.few and not a.only: sys.exit('only %d drawings found: is this %s (Europe)?' % (len(arts), tool.name))
     rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97)

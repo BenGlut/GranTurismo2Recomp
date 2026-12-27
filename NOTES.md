@@ -247,7 +247,7 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   highest, 0 sound gap. Speed not measured. The dark dots above some letters are ours: the same letters
   without HD have none. The letters touch each other in the font's picture, so the clean-up of one letter takes dots from the one beside it (small notches in the L and the T too). To do: one drawing for each letter. The large figures
   (place, laps) look the same with and without the pack.
-- **Common tool of 0.2.0: hdtool 3fa7aae** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
+- **Common tool of 0.2.0: hdtool 6838abb** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
   0 square far from the original, 24 before. `--directml` (Windows, NVIDIA, by levraigreg's way) was not tried here.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
   Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were
@@ -255,5 +255,10 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   The first full pack still had 610 wrong squares in 201 of the 2,036 car pictures: by day the palette of a lamp is empty, so the AI drew the shared drawing without the lamp. `lit()` now gives an empty entry
   the colour it has with another skin. Then a dotted outline of the lamp stood on the day car, found by eye: a dot at the border took an entry that has a colour by day too. `kinds()` tells the common tool which
   entries are lit together (`Art.kinds`, in the common tool since 3fa7aae). `skincheck.py` counts those specks as well, and `skinview.py` puts original and pack side by side (its pictures hold game art: never commit them).
-  Eight cars, day and night, with the AI (Mac mini M4): 37 squares, then 0 squares and 2,127 specks, then 0 and 0. The whole pack is not made again yet.
+  Eight cars, day and night, with the AI (Mac mini M4): 37 squares, then 0 squares and 2,127 specks, then 0 and 0.
+- **The whole pack, both passes** (disc 1, hdtool 3fa7aae, Mac mini M4, 4 processes, the AI program already there, 2026-12-27): made in two runs, stopped on purpose at 309 of 769 pages of the AI and continued: 348 s and 966 s. In one go it would
+  be about 19 min 20 s (computed: the second run and the AI's part of the first, 192 s). The older tool took 24 min 22 s. 10,734 pictures, 681 MB on disk; 5.2 GB of memory at the highest while it is made. Outside the cars the 8,698
+  pictures are the same as in the pack before. 2,220 car skins checked: 0 squares, and 94 specks in 10 skins: a lamp's light over texels that are empty for every skin. Corrected in hdtool 6838abb; the 13 cars that
+  the check named, made again: 0 (work/lamp3). The whole pack with 6838abb is made by the click in the kit's launcher.
+- **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
