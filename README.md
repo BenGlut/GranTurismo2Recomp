@@ -226,8 +226,7 @@ Good to know:
 - With HD on the game took 1.4 GB of memory at the highest, over four whole races in one session, and 1,236 MB over 15 seconds on each of 30
   courses, one after the other: it does not grow from course to course (Mac mini M4, four times the console's resolution, silent test sound output). With HD off: 393 MB
   at the highest, over four races on three courses.
-- In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course (15 seconds on each of 30 courses). The rest
-  is mostly the figures shown during a race and, by night, the glow of the lamps: both stay original in this version.
+- In a race 98.8 to 100 % of the shapes drawn use an HD picture, depending on the course (15 seconds on each of 30 courses, Mac mini M6).
 - The opening film stays original.
 - It needs OpenGL and an internal resolution of 4x or more, which are the normal settings.
 

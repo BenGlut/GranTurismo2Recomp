@@ -1,0 +1,98 @@
+10768 pictures; 4282 with pass 1 only: 4282 that follow every palette (T-index), 0 with their own (T-P)
+of the first kind, 38 belong to a picture that has no other drawing in the pack
+
+with their own palette, or the only drawing of their picture:
+1eed2678-index.png
+306a1bc2-index.png
+3102943d-index.png
+3adec2e9-index.png
+40026220-index.png
+42adcb77-index.png
+482a75aa-index.png
+4b8ed22d-index.png
+5423f75f-index.png
+609d3ae0-index.png
+683e25fa-index.png
+75b87125-index.png
+79920443-index.png
+7c3b0771-index.png
+7cb815a9-index.png
+7fddb996-index.png
+874b2c4b-index.png
+8cfd8c23-index.png
+90bad399-index.png
+99a1ac4d-index.png
+a2ad4b04-index.png
+a87997fe-index.png
+aa15593f-index.png
+b4986ef4-index.png
+b8a1fbef-index.png
+c0937f02-index.png
+cf3ce51b-index.png
+d8870697-index.png
+db4d6ccc-index.png
+dbe04943-index.png
+dd75cb1f-index.png
+e4c4e2c7-index.png
+e81d5c5a-index.png
+e935bc83-index.png
+efa6a50e-index.png
+f1a63528-index.png
+f96c16f1-index.png
+fb727ad5-index.png
+
+partly pass 1, name, share of the squares:
+4384ffe4-index.png 75 %
+f0fe0da9-bbfaf695.png 67 %
+db201763-bbfaf695.png 50 %
+9205a0bb-bbfaf695.png 44 %
+f39ac1d4-bd2f81db.png 38 %
+2e42b2e2-bbfaf695.png 36 %
+70d98e74-bbfaf695.png 33 %
+e0a15173-bbfaf695.png 33 %
+4afbe0a4-bf5f7ee7.png 32 %
+8a323080-0246ddcc.png 32 %
+f3b881fe-bbfaf695.png 29 %
+b2594a49-index.png 27 %
+45baa249-3f59d399.png 25 %
+0f300c70-bbfaf695.png 25 %
+9ebd27a7-bbfaf695.png 25 %
+b787644e-bbfaf695.png 25 %
+9d9b9812-0546105a.png 25 %
+2db589a6-6e63c6ec.png 22 %
+6feeee52-bbfaf695.png 22 %
+6a446a7f-6d89b742.png 22 %
+6b0391f9-60bad337.png 22 %
+03bca16a-1a94cb94.png 22 %
+bfe87aee-206f6a61.png 22 %
+01a5c90f-bbfaf695.png 21 %
+d9d2a8a0-index.png 21 %
+6470c695-8740949a.png 21 %
+ad7416c0-3f59d399.png 19 %
+1b923c58-d85ebab2.png 19 %
+67cc145b-921493db.png 18 %
+52406862-2c178576.png 17 %
+1d05d6be-d6d4f424.png 17 %
+0154194a-7bf8cac7.png 17 %
+15b51bd7-9f086f6c.png 17 %
+80bc9cfe-ac28926d.png 16 %
+a409bd5e-a4d5f110.png 16 %
+ba074e7e-39b1eb79.png 16 %
+e211ae29-6c67c746.png 16 %
+b7ddf599-index.png 15 %
+3c44ebe2-bbfaf695.png 15 %
+caf92334-d2738c91.png 15 %
+5ce49dae-bbfaf695.png 14 %
+e14be10c-1f5a6163.png 14 %
+ad3f7864-index.png 14 %
+e483494a-8b387b8d.png 13 %
+3e2cf20b-index.png 13 %
+c7b49e77-eb5391f5.png 13 %
+000e53e0-cd6e7508.png 12 %
+4570e05d-bbfaf695.png 11 %
+089946f0-e6a1b28a.png 11 %
+848dca4e-8482f74d.png 11 %
+ef178387-25b3d66b.png 11 %
+d0c261c2-b2172121.png 11 %
+5e5dd82c-index.png 10 %
+080d7c15-25873ffe.png 10 %

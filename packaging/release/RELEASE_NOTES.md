@@ -12,7 +12,8 @@ copy your memory cards from the old folder: they are in `saves` or in `build-rel
 **HD textures, made on your computer from your own disc.** In the launcher, open **MODS** and turn on **HD Textures (from your disc)**; it is off by
 default. The pictures become 4 times larger, in two passes: a clean-up that rounds the outlines, then an AI, Real-ESRGAN, that the launcher downloads once.
 One set serves both discs.
-- **In HD:** the races, on both discs, and all the menus of the Arcade disc. In a race 85 to 95 % of the shapes drawn use an HD picture, depending on the course.
+- **In HD:** the races, on both discs, and all the menus of the Arcade disc. In a race 98.8 to 100 % of the shapes drawn use an HD picture, depending on the course
+  (0.2.0: 85 to 95 %).
 - **The first pass only, not the AI:** the panels and texts of the Arcade menus.
 - **Original in this version:** the menus of the Gran Turismo disc and the opening film.
 - **To make the pictures, once:** 20 to 25 minutes on a Mac mini M4 (about 50 expected on an M1: an estimate), 700 MB of disk and up to 6.6 GB of memory. A computer

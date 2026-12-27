@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""coverage.py <disc 1 .cue> <disc 2 .cue> <version> <where> [courses-*.json...]: writes docs/hd-coverage.json (what the release needs: how much of what is drawn has an HD picture, scene by scene, and which files
+"""coverage.py [--both <folder>] <disc 1 .cue> <disc 2 .cue> <version> <where> [courses-*.json...]: writes docs/hd-coverage.json (what the release needs: how much of what is drawn has an HD picture, scene by scene, and which files
 of the two discs are read) from docs/hd/hdscenes-*.json and the files of courses.py. Counts only. What counts is what was drawn in HD (applied_draws); a shape that only has a picture in the pack
-(matched_draws) stands beside it, under "compared". The engine's counters are read a moment apart: a scene may find a few more shapes than it asked for; it is then written as all of them."""
+(matched_draws) stands beside it, under "compared". The engine's counters are read a moment apart: a scene may find a few more shapes than it asked for; it is then written as all of them.
+--both <folder>: the same counts made with the pack of passes.py, which has no picture that was made without the AI. Written under "passes": the share of the shapes drawn with both
+passes, and with the first one only (all that is in HD, less those). The two counts are two runs of the same route, so only shares are compared."""
 import glob, json, os, sys
-W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, W + '/tools/assets')
+W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, W + '/tools/assets'); BOTH = None
+if sys.argv[1:2] == ['--both']: BOTH = sys.argv[2]; del sys.argv[1:3]
 import gt2_vol as g
-LANG = dict(zip('12345', ('English', 'French', 'German', 'Italian', 'Spanish'))); scenes = {}; compared = {}
-for f in sorted(glob.glob(W + '/docs/hd/hdscenes-*.json')):
+LANG = dict(zip('12345', ('English', 'French', 'German', 'Italian', 'Spanish')))
+def count(folder, courses):
+    scenes = {}; compared = {}
+    for f in sorted(glob.glob(folder + '/hdscenes-*.json')): read(f, scenes, compared)
+    for f in courses:
+        for name, r in json.load(open(f))['rows'].items(): scenes['race on ' + name] = [min(r['hd'], r['shapes']), r['shapes']]; compared['race on ' + name] = [min(r['hd'], r['matched']), r['matched']]
+    return scenes, compared
+def read(f, scenes, compared):
     disc, lang, course = f[:-5].split('-')[-3:]
     for name, v in json.load(open(f)).items():
         a, b = v['count']; key = f'disc {disc}, {LANG[lang]}, {name}'
@@ -14,8 +23,17 @@ for f in sorted(glob.glob(W + '/docs/hd/hdscenes-*.json')):
         if 'matched' not in v: sys.exit(f'{f}: counted before hdscenes.py read applied_draws: run it again')
         if b: scenes[key] = [min(a, b), b]
         if v['matched']: compared[key] = [min(a, v['matched']), v['matched']]
-for f in sys.argv[5:]:
-    for name, r in json.load(open(f))['rows'].items(): scenes['race on ' + name] = [min(r['hd'], r['shapes']), r['shapes']]; compared['race on ' + name] = [min(r['hd'], r['matched']), r['matched']]
+def passes(all_, both):
+    """{group: [% with both passes, % with the first only, % original]}, of all the shapes drawn in the group"""
+    if set(all_) != set(both): sys.exit(f'--both: not the same scenes: {sorted(set(all_) ^ set(both))}')
+    group = lambda k: 'races' if 'race' in k or 'grid' in k else 'menus of the Gran Turismo disc' if k.startswith('disc 2') and 'menu' in k else 'start of the game' if k.endswith('start and intro') else 'menus of the Arcade disc'
+    out = {}
+    for name in dict.fromkeys(map(group, all_)):
+        a, b = (100 * sum(v[0] for k, v in d.items() if group(k) == name) / sum(v[1] for k, v in d.items() if group(k) == name) for d in (all_, both))
+        out[name] = [round(b, 1), round(max(a - b, 0), 1), round(100 - max(a, b), 1)]
+    return out
+scenes, compared = count(W + '/docs/hd', sys.argv[5:]); more = {}
+if BOTH: more = dict(passes=passes(scenes, count(BOTH, glob.glob(BOTH + '/courses-*.json'))[0]), passes_are='of the shapes drawn, in %: with both passes, with the first pass only (no AI), original')
 READ = ('arcade/', 'carlogo/', 'carwheel/', 'crsmap/'); files = dict(looked_at=0, with_pictures=0, read_by_the_tool=0)
 def pictures(n):
     """does this file hold pictures? from docs/hd/survey-disc*.txt, and the forms without a header that NOTES.md names"""
@@ -32,10 +50,11 @@ for cue in sys.argv[1:3]:
     print(cue.split('/')[-2], len(disc.files), 'files,', len(have), 'with pictures,', len(read), 'read;', 'not read:', sorted(set(have) - set(read))[:20])
     for k, v in zip(files, (len(disc.files) + 6, len(have) + 1, len(read))): files[k] += v      # and the 6 files beside GT2.VOL; the program is the one with pictures
 LEFT = ["The menus of the Gran Turismo disc (gtmenu: commonpic.dat, and gtmenudat.dat and iconimg.dat.gz of each language): not in the pack yet. Nearly all of what is drawn there stays original.",
+        "First pass only, not the AI: 38 pictures with the panels, texts and pointers of the Arcade menus (docs/hd/pass1-only.txt), and the arrows and small drawings of the panel of a race. \"passes\" says how much of what is drawn that is.",
         "The program of each disc holds two small pictures: not in the pack.",
         "180 files of the licence tests on the Gran Turismo disc (license/*.lgf.gz): a form that we have not read; counted as files without pictures.",
         "An empty picture of 4,096 bytes at zero that the game draws in a race: nothing to redraw.",
         "Films and the small moving view of a course in the menus: video.",
         "24 pictures in direct colour of another edition's title page (arcade/arc_topmenu*): never seen in the video memory.",
         "Each disc holds the same pictures of cars, courses and Arcade menus: they are counted twice in the files, once in the pack."]
-json.dump(dict(version=sys.argv[3], where=sys.argv[4], counter='applied_draws', scenes=scenes, compared=compared, files=files, left_out=LEFT), open(W + '/docs/hd-coverage.json', 'w'), indent=1); print(len(scenes), 'scenes', files)
+json.dump(dict(version=sys.argv[3], where=sys.argv[4], counter='applied_draws', scenes=scenes, compared=compared, **more, files=files, left_out=LEFT), open(W + '/docs/hd-coverage.json', 'w'), indent=1); print(len(scenes), 'scenes', files, more.get('passes', ''))
