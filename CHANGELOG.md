@@ -2,6 +2,16 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.1 - not released yet
+
+HD textures for what was left in a race.
+
+- The figures and words shown during a race (speed, lap, place, times) are in HD too.
+- The light around the lamps, by night, is smooth: its edge had visible steps.
+- With HD on, the first PLAY makes the pictures again: the launcher sees that they come from an older version.
+- A new version unpacked over the old folder now asks for "Generate & rebuild": before, the old game started again without a word. Each of the two
+  programs asks for its own update.
+
 ## 0.2.0 - 2026-12-27
 
 Updating: **unzip into a new folder; over the old one, the old game would still start.** Then copy your `saves` folder into it.
