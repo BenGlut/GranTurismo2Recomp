@@ -251,6 +251,8 @@ compiled for your computer. The launcher is [recomp-ui](https://github.com/Retro
 
 - **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
 - **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+- **[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)** (BSD-3-Clause): the program that draws the HD textures on your own computer.
+- **levraigreg**: the DirectML way of making the HD textures with an NVIDIA card on Windows. We have not tried it on such a card yet.
 
 ## License
 

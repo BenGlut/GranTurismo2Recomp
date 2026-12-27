@@ -95,13 +95,13 @@ def bodies(pack, disc, only, say):
     W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
     bases, skins = cars.skins(disc, names, lambda i, n: say(.06 + .05 * i / n, 'Reading the cars')); first = len(pack.arts); pack.arts += [d.Art(W, H, px, pal, follow=16) for px, pal in bases]
     for data, k, diff, px, pal in skins:
-        put = {(0, 0, W, H): first + k}
+        over = {}
         for x, y, w, h in diff:
             box = x, y, w, h, px, pal; cut = lambda x, y, w, h: px[y * W + x:y * W + x + w]
             near = [[[pal[px[r * W + x - 1 - q]] for r in range(y, y + h)] for q in R] if x else None, [[pal[px[r * W + x + w + q]] for r in range(y, y + h)] for q in R] if x + w < W else None,
                     [[pal[v] for v in cut(x, y - 1 - q, w, 1)] for q in R] if y else None, [[pal[v] for v in cut(x, y + h + q, w, 1)] for q in R] if y + h < H else None]
-            put[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, b''.join(cut(x, r, w, 1) for r in range(y, y + h)), pal, near, follow=16, flat=False))
-        pack.sheet(W // 4, H, data)['index'] = 0, put
+            over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, b''.join(cut(x, r, w, 1) for r in range(y, y + h)), pal, near, follow=16, flat=False))
+        pack.sheet(W // 4, H, data)['index'] = 0, {(0, 0, W, H): first + k}, over
 
 def read(source, only, say):
     disc = g.Disc(source); pack = Pack(); left = 0

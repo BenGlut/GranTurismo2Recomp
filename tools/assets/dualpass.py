@@ -9,7 +9,9 @@ only reads its disc, and says what it found:
   def read(source, only, say): return arts, sheets                  # see Art and Tool
   if __name__ == '__main__': d.run(d.Tool('My Game', 'my_hdpack.py', 1, 'my-texture-replacements', read, __doc__))
 
-Correct a fault HERE, never in a copy: every game takes this file from the framework."""
+Pass 2 runs on Vulkan (or Metal). On Windows with an NVIDIA card it can also run on DirectML: dualpass_dml.py, by levraigreg's way; see directml().
+
+Correct a fault HERE, never in a copy: every game takes this file and dualpass_dml.py from the framework."""
 import argparse, collections, itertools, math, os, re, struct, zlib, hashlib, multiprocessing, platform, shutil, subprocess, sys, tempfile, threading, time, zipfile
 
 def png(path, w, h, rgba):
@@ -277,6 +279,16 @@ def find_ai(folder):
     exe = next((os.path.join(os.path.abspath(folder), n) for n in ('realesrgan-ncnn-vulkan', 'realesrgan-ncnn-vulkan.exe') if os.path.isfile(os.path.join(folder, n))), None)
     return exe if exe and all(os.path.isfile(os.path.join(folder, 'models', MODEL + '-x2' + e)) for e in ('.bin', '.param')) else None
 
+def fetch(url, path, size, digest, say, text, name):
+    """download one file and check it; name: what the player reads when it fails"""
+    have = lambda: os.path.getsize(path) if os.path.exists(path) else 0
+    say(0, text, True)
+    if not shutil.which('curl'): raise NoDownload('curl is needed to download ' + name)
+    code, err = say.run(['curl', '-fsSL', '--retry', '2', '--connect-timeout', '20', '--speed-limit', '1000', '--speed-time', '30', '-o', path, url], lambda: say(.1 * have() / size, text))
+    if code: raise NoDownload(name + ' could not be downloaded: ' + err.strip())
+    with open(path, 'rb') as f: ok = hashlib.sha256(f.read()).hexdigest() == digest
+    if not ok: raise NoDownload('the %s download is damaged' % name)
+
 def get_ai(cache, say):
     """Real-ESRGAN from its own release page, checked, kept in cache for the next time"""
     folder = os.path.join(cache, 'realesrgan-ncnn-vulkan-20220424'); exe = find_ai(folder)
@@ -285,14 +297,7 @@ def get_ai(cache, say):
     if kind not in AI_ZIP or (kind == 'ubuntu' and platform.machine() not in ('x86_64', 'AMD64')): raise NoAI('Real-ESRGAN has no download for this system')
     size, digest = AI_ZIP[kind]; url = AI_URL + 'realesrgan-ncnn-vulkan-20220424-%s.zip' % kind; os.makedirs(cache, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='download-', dir=cache) as tmp:
-        z = os.path.join(tmp, 'ai.zip'); text = 'Downloading Real-ESRGAN (%d MB, once)' % round(size / 1e6)
-        have = lambda: os.path.getsize(z) if os.path.exists(z) else 0
-        say(0, text, True)
-        if not shutil.which('curl'): raise NoDownload('curl is needed to download Real-ESRGAN')
-        code, err = say.run(['curl', '-fsSL', '--retry', '2', '--connect-timeout', '20', '--speed-limit', '1000', '--speed-time', '30', '-o', z, url], lambda: say(.1 * have() / size, text))
-        if code: raise NoDownload('Real-ESRGAN could not be downloaded: ' + err.strip())
-        with open(z, 'rb') as f: ok = hashlib.sha256(f.read()).hexdigest() == digest
-        if not ok: raise NoDownload('the Real-ESRGAN download is damaged')
+        z = os.path.join(tmp, 'ai.zip'); fetch(url, z, size, digest, say, 'Downloading Real-ESRGAN (%d MB, once)' % round(size / 1e6), 'Real-ESRGAN')
         new = os.path.join(tmp, 'new'); os.makedirs(os.path.join(new, 'models'))
         with zipfile.ZipFile(z) as a:
             for n in a.namelist():
@@ -310,7 +315,16 @@ LOST = b'failed -4'          # what Real-ESRGAN prints when the graphics card st
 SECOND = re.compile(r'Intel(?!.* Arc\(TM\) [AB]\d)|Radeon(\(TM\))?( Vega \d+| \d+M)? Graphics|llvmpipe|SwiftShader|Microsoft', re.I)     # chips that help a real card
 def last(code, text): return next((v.strip()[-200:] for v in reversed(text.split('\n')) if v.strip()), 'it stopped with code %d and no message' % code)
 
+def directml():
+    """dualpass_dml.py on Windows, else None: every other system has the Vulkan way only"""
+    if platform.system() != 'Windows': return None
+    try: import dualpass_dml
+    except ImportError: return None                   # a kit without it
+    return dualpass_dml
+
 def ask_ai(exe, card, src, dst, say, state):
+    """card: a number of the Vulkan program, None = its own choice, or the Way of dualpass_dml.py"""
+    if hasattr(card, 'ask'): return card.ask(exe, src, dst, say, state)
     return say.run([exe, '-i', os.path.abspath(src), '-o', os.path.abspath(dst), '-n', MODEL, '-s', '2', '-f', 'png'] + (['-g', str(card)] if card is not None else []),
                    state, LOST, cwd=os.path.dirname(exe))
 
@@ -352,7 +366,9 @@ class Art:
     line: a function(art) that draws the outline in its own way, as outline() cut into rows; None = the usual one. more: free, for the game's tool.
     follow = 1: the AI's picture too is drawn back to the entries of the palette, so that the sheet's index picture follows every palette (a fade, a
     flash): put may stay empty. follow = 16: the same, for a drawing that takes several palettes of 16, one for each part (the skin of a car):
-    px = part * 16 + entry, pal = these palettes one after the other; no dot takes the entry of another part. Not with blend(). Give a palette whose colours differ well: entries that look the same are told apart by the texels around"""
+    px = part * 16 + entry, pal = these palettes one after the other; no dot takes the entry of another part. Not with blend(). Give a palette whose colours differ well: entries that look the same are told apart by the texels around.
+    For a sheet only. redraw: the same for one picture a texture, see texture()"""
+    redraw = False
     def __init__(self, w, h, px, pal, around=None, m=0, small=False, flat=True, line=None, more=None, follow=0):
         self.w, self.h, self.px, self.pal, self.around, self.m, self.small, self.flat, self.line, self.more, self.follow = w, h, px, pal, around, m, small, flat, line, more, follow
 
@@ -360,8 +376,9 @@ class Tool:
     """name, file: of the game and of its tool. version: raise it when the pictures change, the launcher then makes the pack again. images: folder in
     the pack. read(source, only, say) -> (arts, sheets); it raises OSError or ValueError with a sentence for the player when the disc is not right.
     sheets: {CRC-32 of what the game uploads: dict(w, h, data = the bytes, w in 16 bit words,
-      put = {(mode, palette): {(x, y, w, h): number of the art}}, mode 0: 16 colours, 1: 256,
-      index = (mode, {place: number}): the picture that follows every palette, or None,
+      put = {(mode, palette): {(x, y, w, h): number of the art}}, mode 0: 16 colours, 1: 256, 2: 16 bits a dot, palette None (see direct()),
+      index = (mode, {place: number}): the picture that follows every palette, or None. A large drawing covers the small ones; a third value, {place: number}
+        too, is laid over all of them (what one skin changes on a drawing that several share),
       away = {mode: bytes}: see other_kind(); optional)}
     only: (option, help) to make a part of the pack, for a test. blend(arts, hd, say, pool, p0, p1): last touch on the AI's pictures, in place.
     shades: 256 bytes, the levels that the AI's pictures keep: fewer take less memory in the game. few: fewer arts than this = not this game
@@ -531,12 +548,25 @@ def opposite(col, w, h):
     if col.count(0) * 10 > w * h: return False, False
     return w >= 8 and join([(0, y) for y in range(h)], (1, 0), (w - 1, 0)), h >= 8 and join([(x, 0) for x in range(w)], (0, 1), (0, h - 1))
 
+def direct(w, h, px, arts, size=64):
+    """a picture of 16 bits a dot, px = its colours, cut into drawings of at most 256 colours that see each other -> put, for mode 2. The dots that are
+    0 stay empty: give 0x8000 for black where the game shows the picture without drawing it"""
+    put = {}; todo = [(x, y, min(size, w - x), min(size, h - y)) for y in range(0, h, size) for x in range(0, w, size)]
+    while todo:
+        x, y, tw, th = todo.pop(0); col = [c for r in range(y, y + th) for c in px[r * w + x:r * w + x + tw]]; pal = sorted(set(col))
+        if len(pal) > 256: a, b = tw - tw // 2, th - th // 2; todo += [(x + i, y + j, m, n) for j, n in ((0, b), (b, th - b)) for i, m in ((0, a), (a, tw - a))]; continue
+        at = {c: n for n, c in enumerate(pal)}; clamp = lambda v, n: min(max(v, 0), n - 1); xs = [clamp(v, w) for v in range(x - REACH, x + tw + REACH)]
+        put[x, y, tw, th] = len(arts)
+        arts.append(Art(tw, th, bytes(at[c] for c in col), tuple(pal), [px[clamp(r, h) * w + v] for r in range(y - REACH, y + th + REACH) for v in xs], REACH, flat=False))
+    return put
+
 def solid(a): return None
 def around(w, h, across, down): return [y % h if down else min(max(y, 0), h - 1) for y in range(-PAD, h + PAD)], [x % w if across else min(max(x, 0), w - 1) for x in range(-PAD, w + PAD)]
-def texture(w, h, px, pal):
-    """the Art of a texture that stands alone: wrapped where it repeats, its holes filled for the AI, its outline kept apart in more"""
+def texture(w, h, px, pal, redraw=False):
+    """the Art of a texture that stands alone: wrapped where it repeats, its holes filled for the AI, its outline kept apart in more.
+    redraw: a palette that a straight line cannot follow (see follow()) takes the AI's picture drawn back to the entries, instead of keeping pass 1"""
     px = tuple(px); col = [pal[i] for i in px]; joins = opposite(col, w, h); iy, ix = around(w, h, *joins)
-    return Art(w, h, px, pal, [v or 0x8000 for v in (lambda f: [f[y * w + x] for y in iy for x in ix])(filled(col, w, h))], PAD, line=solid, more=joins)
+    a = Art(w, h, px, pal, [v or 0x8000 for v in (lambda f: [f[y * w + x] for y in iy for x in ix])(filled(col, w, h))], PAD, line=solid, more=joins); a.redraw = redraw; return a
 def filled(col, w, h): return fill(list(col), w, h) if col.count(0) not in (0, w * h) else col
 def holes(px, pal):
     """which of its entries are empty: two palettes may share an art only when this is the same for both"""
@@ -578,13 +608,21 @@ def follow(a, pal):
         out.append(bytes(min(max(round(y + f * (c - x)), 0), 255) for c in range(256)))
     return out
 
+def told_apart(a, pal):
+    """can the AI's picture be drawn back to entries for this palette? Not when two entries look the same in the drawing's own and differ in this one"""
+    f = lambda c: (c & 31, c >> 5 & 31, c >> 10 & 31); far = lambda p, q: max(abs(i - j) for i, j in zip(f(p), f(q))); use = [i for i in sorted(set(a.px)) if a.pal[i]]
+    return not any(far(a.pal[i], a.pal[j]) < 2 and far(pal[i], pal[j]) > 3 for n, i in enumerate(use) for j in use[:n])
+
 def texture_2(job):
     """pass 2 of a texture in each of its palettes -> how many pictures were written"""
-    a, out, names, alphas, rows, shades = job; b = b''.join(rows); n = 0
+    a, out, names, alphas, rows, shades = job; b = b''.join(rows); n = 0; entries = None
     for (name, pal, _), alpha in zip(names, alphas):
         level = [None] * 3 if pal is None or pal == a.pal else follow(a, pal)
-        if level is None: continue
-        rgba = bytearray(b); rgba[3::4] = zlib.decompress(alpha)
+        if level is None:
+            if not a.redraw or not told_apart(a, pal): continue
+            entries = entries or back(a, rows); level = [None] * 3; rgba = bytearray(b''.join(dyed(entries, pal)))
+        else: rgba = bytearray(b)
+        rgba[3::4] = zlib.decompress(alpha)
         for k in range(3):
             if level[k]: rgba[k::4] = rgba[k::4].translate(level[k])
             if shades: rgba[k::4] = rgba[k::4].translate(shades)
@@ -594,25 +632,27 @@ def texture_2(job):
 NOTHING = b'\0' * 16
 def write_sheet(job):
     """one picture of a sheet: base = the sheet with square texels, then the drawings, the largest last. The places in away stay empty"""
-    path, w, h, data, mode, pal, put, away = job; tw = w * (2 if mode else 4); W = tw * 4
-    px = data if mode else bytes(v for b in data for v in (b & 15, b >> 4)); size = 1 if pal is None else 4; tab = None if pal is None else [c16(c) for c in pal]; rows = []
+    path, w, h, data, mode, pal, put, away = job; tw = w * (4, 2, 1)[mode]; W = tw * 4; size = 4 if pal or mode == 2 else 1; rows = []
+    if mode == 2: px = struct.unpack('<%dH' % (w * h), data); tab = {c: c16(c) for c in set(px)}
+    else: px = data if mode else bytes(v for b in data for v in (b & 15, b >> 4)); tab = None if pal is None else [c16(c) for c in pal]
     for y in range(h):
         r = px[y * tw:(y + 1) * tw]
         if tab is None: r = b''.join([bytes((v,)) * 4 for v in r])
         elif away: r = b''.join([NOTHING if o else tab[v] * 4 for v, o in zip(r, away[y * tw:(y + 1) * tw])])
         else: r = b''.join([tab[v] * 4 for v in r])
         rows += [bytearray(r) for _ in range(4)]
-    for (x, y, aw, ah), art in sorted(put, key=lambda p: p[0][2] * p[0][3]):
+    for (x, y, aw, ah), art in [q[:2] for q in sorted(put, key=lambda p: (len(p) > 2, p[0][2] * p[0][3]))]:
         if isinstance(art, Kept): art = art.rows(pal) if pal or mode else [bytes(v & 15 for v in r) for r in art.rows()]
         for r, row in enumerate(art): rows[y * 4 + r][x * 4 * size:(x + aw) * 4 * size] = row
     b = b''.join(rows)
-    if pal is None: v = bytearray(b'\0\0\0\xff' * len(b)); v[::4] = b; b = bytes(v)
+    if size == 1: v = bytearray(b'\0\0\0\xff' * len(b)); v[::4] = b; b = bytes(v)
     png(path, W, h * 4, b); return 1
 
 def dyed(rows, pal):
     if isinstance(rows, Kept): return rows         # its colours are given when the sheet is written
     tab = [c16(c) for c in pal]; return [b''.join([tab[v] for v in r]) for r in rows]
-def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
+def laid(index, rows): return [(k, rows[n]) for k, n in index[1].items()] + [(k, rows[n], 'over') for over in index[2:] for k, n in over.items()]
+def sheet_job(out, crc, s, mode, pal, put): return os.path.join(out, '%08x-%s.png' % (crc, '00000000' if mode == 2 else 'index' if pal is None else '%08x' % crc_words(pal))), s['w'], s['h'], s['data'], mode, pal, put, pal and s.get('away', {}).get(mode)
 
 def pack_1(arts, sheets, out, say, pool, p0, p1):
     """the index pictures, and one picture for each palette that no index picture serves -> the drawings, as rows of palette indices.
@@ -624,16 +664,17 @@ def pack_1(arts, sheets, out, say, pool, p0, p1):
     rows = say.pool(pool.imap(plain, arts), len(arts), p0, p0 + (p1 - p0) * .8, 'Pass 1: clean-up'); jobs = []
     for crc, s in sheets.items():
         index = s.get('index')
-        if index: jobs.append(sheet_job(out, crc, s, index[0], None, [(k, rows[n]) for k, n in index[1].items()]))
-        jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
+        if index: jobs.append(sheet_job(out, crc, s, index[0], None, laid(index, rows)))
+        jobs += [sheet_job(out, crc, s, m, pal, [(k, dyed(rows[n], pal or arts[n].pal)) for k, n in put.items()]) for (m, pal), put in s['put'].items() if not index or m != index[0]]
     say.pool(pool.imap_unordered(write_sheet, jobs), len(jobs), p0 + (p1 - p0) * .8, p1, 'Pass 1: pictures'); return rows
 
-def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=None):
-    """-> (pictures, damaged drawings, what failed or None, note or None)"""
+def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=None, way=None):
+    """-> (pictures, damaged drawings, what failed or None, note or None). way: DirectML instead of the Vulkan program, which then is not started at all"""
     src = os.path.join(tmp, 'src'); os.makedirs(src); page = pages(arts); name = lambda i: '%04d.png' % i
     n = len(say.pool(pool.imap_unordered(write_page, [(os.path.join(src, name(i)), [(arts[k], x, y) for k, x, y in p]) for i, p in enumerate(page)]), len(page), p0, p1, 'Preparing pass 2'))
-    say(p1, 'Pass 2: testing the graphics card', True); found = cards(exe, say, tmp); what = []
-    if gpu is not None: todo = [(gpu, dict(found).get(gpu, 'graphics card %d' % gpu))]
+    say(p1, 'Pass 2: testing the graphics card', True); found = [] if way else cards(exe, say, tmp); what = []
+    if way: todo = [(way, way.title)]
+    elif gpu is not None: todo = [(gpu, dict(found).get(gpu, 'graphics card %d' % gpu))]
     else: todo = found[:1] + [c for c in found if c[1] != found[0][1]][:1] or [(None, 'the graphics card')]
     for turn, (card, title) in enumerate(todo):
         if turn: say(p1, 'Pass 2: testing ' + title, True)
@@ -649,7 +690,7 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
                 if bad * 20 > max(len(arts), 20): why = 'the graphics card returned damaged pictures (%d of %d)' % (bad, len(arts))
         if not why: break
         what.append((title, why)); print('pass 2 on %s: %s' % (title, why), file=sys.stderr, flush=True)
-    else: return 0, 0, '. '.join('%s: %s' % w for w in what) + '. Pass 2 needs a graphics card with Vulkan or Metal', None
+    else: return 0, 0, '. '.join('%s: %s' % w for w in what) + ('' if way else '. Pass 2 needs a graphics card with Vulkan or Metal'), None
     if tool.blend: tool.blend(arts, hd, say, pool, p2 + (.95 - p2) * .6, p2 + (.95 - p2) * .7)
     note = '%s was used, because %s failed: %s' % (title, what[0][0], what[0][1]) if what else None
     if isinstance(sheets, list):
@@ -659,10 +700,10 @@ def pack_2(tool, exe, arts, sheets, rows, out, say, tmp, pool, p0, p1, p2, gpu=N
         if isinstance(v, Kept): rows[k] = v; hd[k] = None
     def art(k, pal):
         if hd.get(k): return [r.translate(tool.shades) for r in hd[k]] if tool.shades else hd[k]
-        return dyed(rows[k], pal)
+        return dyed(rows[k], pal or arts[k].pal)
     jobs = (sheet_job(out, crc, s, m, pal, [(k, art(q, pal)) for k, q in put.items()]) for crc, s in sheets.items() for (m, pal), put in s['put'].items())
-    again = [(crc, s) for crc, s in sheets.items() if s.get('index') and any(isinstance(rows[n], Kept) for n in s['index'][1].values())]   # their index picture is made from the AI's
-    jobs = itertools.chain(jobs, (sheet_job(out, crc, s, s['index'][0], None, [(k, rows[n]) for k, n in s['index'][1].items()]) for crc, s in again))
+    again = [(crc, s) for crc, s in sheets.items() if s.get('index') and any(isinstance(rows[n], Kept) for places in s['index'][1:] for n in places.values())]   # their index picture is made from the AI's
+    jobs = itertools.chain(jobs, (sheet_job(out, crc, s, s['index'][0], None, laid(s['index'], rows)) for crc, s in again))
     total = sum(len(s['put']) for s in sheets.values()) + len(again); say.pool(pool.imap_unordered(write_sheet, jobs), total, p2 + (.95 - p2) * .7, .98, 'Pass 2: pictures'); say.card = title
     return total, bad, None, note
 
@@ -689,12 +730,13 @@ def write_ini(tool, folder, passes, failed=False, gpu=None, card=None):
 
 def build(tool, a, say, tmp, pool):
     """make the pictures in tmp/new; returns (number of passes, why pass 2 is missing or not complete, or None, worth another try)"""
-    new = os.path.join(tmp, 'new'); os.makedirs(new); exe = why = None; again = False
+    new = os.path.join(tmp, 'new'); os.makedirs(new); exe = why = way = None; again = False; dml = directml() if a.ai else None
     if a.ai:
         try:
-            exe = find_ai(a.ai) if a.ai != 'download' else get_ai(a.ai_cache or os.path.join(a.out, 'tools'), say)
+            cache = a.ai_cache or os.path.join(a.out, 'tools'); exe = find_ai(a.ai) if a.ai != 'download' else get_ai(cache, say)
             if not exe: sys.exit('no realesrgan-ncnn-vulkan with models/%s-x2.bin in %s' % (MODEL, a.ai))
-        except NoAI as e: why = str(e); again = isinstance(e, NoDownload)
+            if dml and (a.directml or a.gpu is None): way = dml.find(cache, a.directml, say)      # --gpu names a card of the Vulkan program
+        except NoAI as e: exe = None; why = str(e); again = isinstance(e, NoDownload)
     if why and a.launcher and is_ours(tool, a.out): return 0, why, again     # a pass 1 pack is already there
     say(.1, 'Reading the disc', True)
     try: arts, sheets = tool.read(a.source, a.only, say)
@@ -702,8 +744,8 @@ def build(tool, a, say, tmp, pool):
     if len(arts) < tool.few and not a.only: sys.exit('only %d drawings found: is this %s (Europe)?' % (len(arts), tool.name))
     rows = pack_1(arts, sheets, new, say, pool, .12, .4 if exe else .97)
     if not exe: return 1, why, again
-    n, bad, err, note = pack_2(tool, exe, arts, sheets, rows, new, say, tmp, pool, .4, .5, .75, a.gpu)
-    if err: return 1, err, False
+    n, bad, err, note = pack_2(tool, exe, arts, sheets, rows, new, say, tmp, pool, .4, .5, .75, a.gpu, way)
+    if err: return 1, (dml.OFFER if dml and not way and dml.nvidia() else '') + err, False
     note = [note] if note else []
     if bad: note.append('%d of %d drawings came back damaged from the graphics card and keep pass 1' % (bad, len(arts)))
     return 2, '. '.join(note) or None, False
@@ -713,6 +755,7 @@ def main(tool):
     p.add_argument('source'); p.add_argument('--out', required=True); p.add_argument('--ai', nargs='?', const='download')
     p.add_argument('--gpu', type=int, help='graphics card for pass 2: 0, 1, 2... (default: the first real one, then another one when that one fails)')
     p.add_argument('--ai-cache', help='where the downloaded Real-ESRGAN is kept (default: <pack dir>/tools)')
+    p.add_argument('--directml', action='store_true', help='Windows with an NVIDIA card: run pass 2 on DirectML; its packages are downloaded once (38 MB), beside Real-ESRGAN')
     if tool.only: p.add_argument(tool.only[0], dest='only', help=tool.only[1])
     p.add_argument('--launcher', action='store_true', help=argparse.SUPPRESS); p.set_defaults(only=None)
     p.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) // 2)); a = p.parse_args(); out = os.path.join(a.out, tool.images); say = Report(a.launcher)

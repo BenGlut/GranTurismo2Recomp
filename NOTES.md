@@ -239,6 +239,8 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   that the shape does not lie inside one upload. One course and one race: the others were not named shape by shape.
 - **For 0.3.0, the figures of the race** (engine change `hd-across-uploads`, not in 0.2.0): tried in a race on the Mac mini M4 at 4x with a pack that holds them: 97.4 % of the shapes, no seam seen between two strips, 648 MB at the
   highest, 0 sound gap. Speed not measured. A few dark dots above some letters are in the pack's drawing.
+- **Common tool of 0.2.0: hdtool 351d52f** (`dualpass.py` and `dualpass_dml.py`, both copied as they are, side by side). It lays what a night skin changes over the drawing it shares with the day: the 21 skins tried have
+  0 square far from the original, 24 before. `--directml` (Windows, NVIDIA, by levraigreg's way) was not tried here.
 - **Night cars and colours** (same run; Tahiti Road with its night flag set in memory): 7 of 7 night skins found, 92.3 % of the shapes, 0 unknown code, 0 sound gap. The Corvette seen in white, black and red on its page.
   Two black squares on the bonnet of the night Corvette were ours: where a night skin shares the drawing of its day skin, the common tool laid the whole drawing over the small ones, so the lit lamps were
   covered (7 of the 21 skins tried, all of the night). `tools/run/skincheck.py` finds it outside the game: 24 squares before, 0 with the change asked for in the common tool (pass 1 only).
