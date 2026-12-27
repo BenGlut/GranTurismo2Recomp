@@ -137,6 +137,9 @@ xcode-select --install
 brew install cmake ninja python
 ```
 
+On macOS, if you use a Python from python.org instead, open its `Install Certificates.command` (Applications, Python folder) once **before** the setup. Without certificates the setup
+cannot download one of its tools, and the game runs a very small part of its code more slowly.
+
 **Ubuntu 24.04** (tried on a fresh one with the kit of Micro Machines V3, which has the same engine: the setup window opens and its first step passes; the whole
 build is not proven yet, and Gran Turismo 2 itself was not tried there):
 
@@ -163,7 +166,10 @@ to the title screen and choose **Save Game**: the menu under the title has more 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.
 
-**Updating: unzip a new version into a new folder; over the old one, the old game would still start.** Then copy your `saves` into it.
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open the program of your disc: the window names the version it
+found. Click **Generate & rebuild…** again, once in each program that you use; your saves, settings and mods stay (tried from 0.2.0). **If you moved or renamed the
+folder after the installation, unzip into a new one**, build there, then copy your memory cards from the old folder.
+With HD on, the first PLAY after an update to 0.2.1 makes the pictures again: 20 to 25 minutes on a Mac mini M4.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
@@ -192,7 +198,7 @@ Every key can be changed in the launcher's **Controller** page.
 
 ## HD textures
 
-The game can draw its races, with their figures and words, and all the menus of the Arcade disc with pictures 4 times larger. **The menus of the
+The game can draw its races, with their rev counter, figures and words, and all the menus of the Arcade disc with pictures 4 times larger. **The menus of the
 Gran Turismo disc stay original in this version.** They are next. In the menus of the Arcade disc, the panels and texts get the clean-up only, not the AI.
 
 <p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment of a race twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>

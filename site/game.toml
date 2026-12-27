@@ -89,11 +89,18 @@ state = "A car bought, licence test B-1, a Sunday Cup race, saved and loaded aga
 area = "Languages"
 state = "English played; French, German, Spanish and Italian: menus seen up to the choice of the car, by a script, on an Apple M4"
 
+[[status]]
+area = "HD textures in a race"
+state = "The rev counter, the speed, the gear, the place, the laps and the times are in HD too, and the light around the lamps is smooth: seen in pictures of the game, by a script, on an Apple M6"
+
+[[known_issues]]
+text = "After the update, with HD on, the first PLAY makes the pictures again: 20 to 25 minutes on a Mac mini M4."
+
 [[known_issues]]
 text = "No person has played it yet: only test scripts."
 
 [[known_issues]]
-text = "HD covers the races and all the menus of the Arcade disc; their panels and texts get the clean-up only, not the AI. The menus of the Gran Turismo disc stay original in this version."
+text = "HD covers the races and all the menus of the Arcade disc. In these menus, the panels and texts get the clean-up only, not the AI. The menus of the Gran Turismo disc stay original in this version."
 
 [[known_issues]]
 text = "Races show 25 pictures a second, as on the console."
