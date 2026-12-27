@@ -193,7 +193,7 @@ Every key can be changed in the launcher's **Controller** page.
 ## HD textures
 
 The game can draw its races, with their figures and words, and all the menus of the Arcade disc with pictures 4 times larger. **The menus of the
-Gran Turismo disc stay original in this version.** They are next.
+Gran Turismo disc stay original in this version.** They are next. In the menus of the Arcade disc, the panels and texts get the clean-up only, not the AI.
 
 <p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment of a race twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>
 <p align="center"><sub>The same moment of a race on Tahiti Road, at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
