@@ -4,7 +4,7 @@ For each course: pictures a second (50 is full speed), sound gaps, shapes in the
 courses (.crsinfo, 24 bytes each, in the order of the names of crsobj/) and takes everything from the place it finds. The test gives Tahiti Road's checksum to another entry, in the memory of the running game only. It stops when
 two courses have the same length and start: on 2026-12-27 a first way of doing it drove one course 29 times (a checksum that is not found is place 0, Autumn Ring). The courses in reverse and for two players use the same pictures and are left out.
 Speed counts only on a computer that does nothing else (shared alone.sh). Names no file of the game. Writes logs/courses-<part>.json."""
-import ctypes, json, re, subprocess
+import ctypes, json, re, struct, subprocess
 from steps import *
 from scene import scene
 import pilot
@@ -27,10 +27,13 @@ def footprint():
 def now():
     h, a = call('hd_textures'), call('audio_stats'); return dict(t=time.time(), f=frame(), q=h.get('draw_queries', 0), m=h.get('matched_draws', 0), gaps=a['underruns'] + a['out']['underruns'], host=a['taps'][2]['frames'], heard=a['taps'][0]['audible'])
 def outline():
-    """the line of the course; the game may still be loading it when the grid is shown"""
-    for _ in range(60):
-        try: return pilot.outline()
-        except StopIteration: frames(10)
+    """the line of the course, once it is read twice the same: the game may still be loading it when the grid is shown"""
+    last = None
+    for _ in range(90):
+        try: line = pilot.outline()
+        except (StopIteration, struct.error, ZeroDivisionError): line = None
+        if line and len(line) > 300 and line == last: return line
+        last = line; frames(20)
     fail('no line of the course in memory')
 def state(op):
     r = call('savestate', op=op, slot=1)
