@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """compare.py: the same menus photographed at 4x, to put the pictures of the disc beside HD: run it once with GAME_HD=<pack> and once without, IR=4x both times.
-DISC=1: the Arcade menu and the choice of the car. DISC=2: the menus of Gran Turismo Mode. English. Pictures: logs/shots/4x."""
+DISC=1: the Arcade menu and the choice of the car. DISC=2: the menus of Gran Turismo Mode. English. Pictures: logs/shots/4x.
+FILTERS=0,3: see photo()."""
 from steps import *
 from scene import scene
 DISC = int(os.environ.get('DISC', 1))
 def go(way):
     for k in way.split(): press(k, after=300 if k in ('CROSS', 'TRIANGLE') else 45)
-def photo(name): frames(200); big(name); say('photo', name)
+FILTERS = os.environ.get('FILTERS')                      # as 0,3: the same screen once with each texture filter of the engine (0 nearest, 1 bilinear, 3 xBR)
+def photo(name):
+    frames(200)
+    if not FILTERS: big(name)
+    for f in (FILTERS or '').split(',') if FILTERS else []:
+        call('texture_filter', mode=int(f)); frames(3); big(f'{name}-filter{f}')
+    say('photo', name)
 def brown():
     d = pixels(shot('look')); n = len(d) // 3
     return sum(abs(d[i] - 0x98) < 20 and abs(d[i + 1] - 0x68) < 20 and abs(d[i + 2] - 0x28) < 20 for i in range(0, 3 * n, 3)) > 0.12 * n

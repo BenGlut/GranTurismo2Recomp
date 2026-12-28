@@ -359,5 +359,8 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   its logos in HD, the two others 450 and 468 shapes (0.3.0: 522).
 - **30 minutes of races with 0.4.0** (2026-12-28, Mac mini M6, the folder updated from 0.3.0 above, HD on, 4x, `tools/run/player.sh ... soak`, other jobs running on the computer): four races to their end, 49.77 pictures a second,
   slowest half minute 49.72, 0 sound gap (silent test device), 0 unknown code, 98.9 % of 63,332,973 shapes in HD, 1.3 GB at the highest.
+- **The texts of the Gran Turismo menus, tried again for 0.5.0** (2026-12-28, not in the game). A scaler that interpolates the letters and pulls their contrast back draws them cleanly on a sheet made from whole screens, but the pack
+  would need hours of the pure Python tool (983 million dots) and about 1.5 GB. The engine's `texture_filtering = "xbr"` hardly changes them. The same scaler as a shader (Mac mini M6, menus of the licences) makes them smoother but
+  leaves a break at the edge of every 16 x 8 tile: the neighbour on screen is the neighbour in video memory for under 1 % of the tiles. The texts stay original. `tools/run/compare.py` takes `FILTERS=0,3` to photograph the filters.
 - **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
