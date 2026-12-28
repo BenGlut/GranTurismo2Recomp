@@ -201,7 +201,12 @@ The game can draw its races, with their rev counter, figures and words, and the 
 logos, car cards and the other drawn screens. **The texts of the Gran Turismo menus stay original**: at their size the AI breaks the letters.
 
 <p align="center"><img src="docs/screenshots/hd-pair.jpg" alt="The same moment of a race twice: on the left the textures of the disc, on the right the HD textures" width="880"></p>
+
 <p align="center"><sub>The same moment of a race on Tahiti Road, at 4x. Left: the textures of the disc. Right: HD textures.</sub></p>
+
+<p align="center"><img src="docs/screenshots/hd-gtmap.jpg" alt="The map of Gran Turismo Mode seen from near, twice: on the left the pictures of the disc, on the right DualPass HD. The streets and the arrow are smooth on the right" width="880"></p>
+
+<p align="center"><sub>The map of Gran Turismo Mode at 4x, seen from near: the disc's own picture on the left, DualPass HD on the right. The texts of these menus stay as on the disc.</sub></p>
 
 The pictures are made on your computer, from your own disc: none is in the kit. One set serves both discs.
 
