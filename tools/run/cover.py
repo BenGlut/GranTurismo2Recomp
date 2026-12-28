@@ -56,7 +56,7 @@ CARS = 2 if KIND == 'two' else 1
 def see(t, d): shot(f'race-{int(t):03d}'); big(f'race-{int(t):03d}'); say('laps', pilot.laps(), 'at', round(t))
 WAYS = None if KIND == 'road' else [pilot.outline(8.0 if KIND == 'two' else 3.5, side) for side in ((-2.5, 2.5) if KIND == 'two' else (0,))]
 if WAYS: say('the road:', len(WAYS[0]), 'metres')
-t = pilot.drive(lambda: min(pilot.laps()[:CARS]) >= 3, limit=540, see=see, every=20, ways=WAYS); say('laps', pilot.laps(), 'after', t)
+t = pilot.drive(lambda: max(pilot.laps()[:CARS]) >= 3, limit=540, see=see, every=20, ways=WAYS); say('laps', pilot.laps(), 'after', t)
 HD1 = call('hd_textures'); q, m, a = (HD1.get(k, 0) - HD0.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws'))
 if q: print(f'HD in the race: {100 * a / q:.1f} % of {q} shapes, {100 * a / max(m, 1):.2f} % of those with a picture', flush=True)
 for k in range(4): frames(200); shot('end')

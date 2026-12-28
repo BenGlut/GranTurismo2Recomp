@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""courses.py <part|rev|name,...> [seconds]: disc 1, with GAME_HD=<pack> IR=4x: a race on every course of the game, one after the other, from one saved state, in one session. part = 1/2, 2/2, 1/1.
+"""courses.py <part|rev|rev:file,...|name,...> [seconds]: disc 1, with GAME_HD=<pack> IR=4x: a race on every course of the game, one after the other, from one saved state, in one session. part = 1/2, 2/2, 1/1.
 For each course: pictures a second (50 is full speed), sound gaps, shapes in the pack, memory. A new player's list has three courses: the game looks for the checksum of the chosen one in its table of 126
 courses (.crsinfo, 24 bytes each, in the order of the names of crsobj/) and takes everything from the place it finds. The test gives Tahiti Road's checksum to another entry, in the memory of the running game only. It stops when
-two courses have the same length and start: on 2026-12-27 a first way of doing it drove one course 29 times (a checksum that is not found is place 0, Autumn Ring). rev: the courses in reverse, named by their files. Two players: cover.py two:1.
+two courses have the same length and start: on 2026-12-27 a first way of doing it drove one course 29 times (a checksum that is not found is place 0, Autumn Ring). rev: the 23 courses in reverse, named by their files (Green Forest Roadway has none, Pikes Peak Downhill is its own course). Two players: cover.py two:1.
 Speed counts only on a computer that does nothing else (shared alone.sh). SHOTS=3: a picture at 4x every 3 seconds as well, to look at (then the speed does not count). Names no file of the game. Writes logs/courses-<part>.json."""
 import ctypes, json, re, struct, subprocess
 from steps import *
@@ -19,10 +19,11 @@ ROAD = bytes.fromhex('5e7ed86a00001b00')          # Tahiti Road: its checksum, i
 import gt2_vol, glob
 ORDER = sorted(f[7:-7] for f in gt2_vol.Disc(glob.glob(f'{W}/ISO/disc1/*.cue')[0]).files if f.startswith('crsobj/') and f.endswith('.tro.gz'))
 WHICH = sys.argv[1]
-if WHICH == 'rev': ALL = {c: c for c in ('tahiti_t_rev parma_rev rev_testline rev_autumn rev_mini rev_circuit rev_short Rhighway Rshortway rev_mountain rev_test_in2 new_parmaS_rev rev_sprint2 lagunareverse '
-                                        'rev_roma rev_roma_night rev_roma_short seattle_r seatt_s_r speedreverse nn_dirt_2_rev no_name_dirt_rev nn_dirt_3_rev tahiti_d_new_rev').split()}
+if WHICH.split(':')[0] == 'rev': ALL = {c: c for c in ('tahiti_t_rev parma_rev rev_testline rev_autumn rev_mini rev_circuit rev_short Rhighway Rshortway rev_mountain rev_test_in2 new_parmaS_rev rev_sprint2 lagunareverse '
+                                        'rev_roma rev_roma_night rev_roma_short seattle_r seatt_s_r speedreverse nn_dirt_2_rev no_name_dirt_rev tahiti_d_new_rev').split()}
 todo = list(ALL)
 if '/' in WHICH: a, b = map(int, WHICH.split('/')); todo = [c for i, c in enumerate(ALL) if i % b == a - 1]
+elif ':' in WHICH: todo = WHICH.split(':')[1].split(',')
 elif WHICH != 'rev': todo = [c for c in ALL if ALL[c] in WHICH.split(',')]
 def footprint():
     """what the game holds now, and the most it ever held, in MB, as macOS counts it"""
