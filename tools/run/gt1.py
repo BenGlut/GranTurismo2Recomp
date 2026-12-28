@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """gt1.py [steps]: disc 2, from an empty memory card: a used car is bought, licence test B-1, one race of the Sunday Cup, the game is saved.
-steps = letters of BLRS (buy, licence, race, save), all by default; load = a second start, with the card that S wrote. The pointer of the menus jumps from button to button, and is back on Home each time the
+steps = letters of BLRCS (buy, licence, first race of the Sunday Cup, the whole cup = its three races, save), BLRS by default; load = a second start, with the card that S wrote: the progress is compared
+with the one that was saved, then the licence list and the cup page are photographed. The pointer of the menus jumps from button to button, and is back on Home each time the
 map opens: every way starts there. PAD=<minutes>: when a step fails, the game stays on and obeys pad.py."""
 import math, runpy, struct, sys
 from steps import *
@@ -55,32 +56,42 @@ def test_b1(tries=3):
         if -420 < old < -409: break
         brake += -411 - old
 
-def race():
-    go('left cross right cross up left left cross up right right right right right'); shot('sunday-cup'); press('CROSS', after=10)
+SUNDAY = 'left cross right cross up left left cross up right right right right right'      # from the map to the Sunday Cup, on the first of its three races
+def cup():
+    for k in range(3): race(k)
+def race(k=0):
+    """The k-th race of the Sunday Cup: Tahiti Road, High-speed Link, Red Rock Valley. The car follows the middle of the road; on Red Rock Valley, where it stays stuck before the line
+    that way, it follows an opponent."""
+    tag = f'{k + 1}-'; go(SUNDAY + ' down' * k); shot(tag + 'sunday-cup'); press('CROSS', after=10)
     wait('race menu', lambda: scene() != 'gtmenu'); say('its code part:', scene()); frames(400); go('down down down down'); shot('race-menu'); go('cross'); press('CROSS', after=10)
     wait('race', lambda: scene() == 'race' and pilot.placed()); frames(50); first = pilot.cars()[0]; k = 0
     while max(math.dist(a[:2], b[:2]) for a, b in zip(pilot.cars()[0][1:], first[1:])) < 3:
         put(1, 'CROSS' if k % 4 < 2 else ''); k += 1; frames(10)
         if k > 400: fail('the cars never started')
     a = call('hd_textures'), frame(), time.time()
-    t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=420, see=lambda t, d: (picture(f'{OUT}/race-{int(t):04d}.png'), big(f'race-{int(t):04d}'))); say('laps', pilot.laps(), 'after', t)
+    t = pilot.drive(lambda: pilot.laps()[0] >= 3, limit=540, ways=[pilot.outline(11.0)] if k < 2 else None, every=30, see=lambda t, d: picture(f'{OUT}/{tag}race-{int(t):04d}.png')); say('laps', pilot.laps(), 'after', t)
     b = call('hd_textures'); q = b.get('draw_queries', 0) - a[0].get('draw_queries', 0); m = b.get('applied_draws', 0) - a[0].get('applied_draws', 0); say(f'HD: {m} of {q} shapes, {100 * m / max(q, 1):.1f} %; {(frame() - a[1]) / (time.time() - a[2]):.2f} pictures a second')
     if t is None: fail('the race did not end')
-    for _ in range(5): frames(100); shot('end')
+    for _ in range(5): frames(100); shot(tag + 'end')
     before = u32(MONEY)
     for key, rest, name in (('CROSS', 700, 'replay'), ('START', 100, 'pause'), ('DOWN', 40, 'exit'), ('CROSS', 700, 'results'), ('CROSS', 900, 'bonus'), ('CROSS', 400, 'championship'),
-                            ('DOWN', 40, 'down'), ('DOWN', 40, 'continue'), ('CROSS', 400, 'after')): press(key, after=rest); shot(name)
+                            ('DOWN', 40, 'down'), ('DOWN', 40, 'continue'), ('CROSS', 400, 'after')): press(key, after=rest); shot(tag + name)
     wait('after the race', lambda: scene() != 'race')
     if scene() != 'gtmenu': reach('gtmenu', lambda: scene() == 'gtmenu', keys='UP CROSS', limit=120)
-    frames(300); say('credits', before, '->', u32(MONEY)); shot('cup-page'); go('triangle triangle triangle'); shot('map')
+    frames(300); say('credits', before, '->', u32(MONEY)); shot(tag + 'cup-page'); go('triangle triangle triangle'); shot(tag + 'map')
 
 def save():
+    open(f'{W}/logs/progress.bin', 'wb').write(ram(*STATE))
     go('right down down right cross'); wait('title', lambda: scene() == 'title'); frames(200); go('down down down'); shot('save-entry')
     go('cross cross left'); shot('save'); press('CROSS', after=1500); shot('saved'); go('cross'); shot('title'); say('saved with', u32(MONEY), 'credits'); open(f'{W}/logs/credits.txt', 'w').write(str(u32(MONEY)))
 def load():
     """After a new start of the program: the saved credits must come back, then the car is looked at in the garage."""
     want = int(open(f'{W}/logs/credits.txt').read()); say('credits before', u32(MONEY), 'wanted', want)
     if u32(MONEY) != want: go('down down down down'); shot('load-entry'); go('cross'); shot('load'); reach('loaded', lambda: u32(MONEY) == want, keys='CROSS LEFT CROSS', limit=90); frames(300); shot('loaded'); go('cross'); shot('title')
+def compare():
+    """The progress in memory against the one that was saved."""
+    was, now = open(f'{W}/logs/progress.bin', 'rb').read(), ram(*STATE); d = [STATE[0] + i for i in range(len(was)) if was[i] != now[i]]
+    say('progress block:', len(d), 'bytes of', len(was), 'differ from the saved one', [hex(a) for a in d[:40]])
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'BLRS'
@@ -88,9 +99,11 @@ if __name__ == '__main__':
         reach('title', lambda: scene() == 'title', keys='START CROSS')
         if what == 'load': frames(300); load()
         reach('gtmenu', lambda: scene() == 'gtmenu', keys='UP UP UP UP CROSS' if what == 'load' else 'CROSS'); frames(400); shot('map')
-        if what == 'load': go('cross'); shot('home'); go('cross'); shot('garage')
+        if what == 'load':
+            compare(); go('cross'); shot('home'); go('cross'); shot('garage'); go('triangle triangle'); shot('map-again')
+            go('right cross cross'); shot('licences'); go('triangle triangle'); shot('map-licences'); go(SUNDAY); shot('cup-after-load')
         else:
-            for k in what: say('step', k); dict(B=buy, L=licence, R=race, S=save)[k]()
+            for k in what: say('step', k); {'B': buy, 'L': licence, 'R': race, '3': lambda: race(2), 'C': cup, 'S': save}[k]()
         report()
     except SystemExit as e:
         print(e, flush=True)
