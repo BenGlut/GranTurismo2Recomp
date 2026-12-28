@@ -345,6 +345,10 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   100 %, the menus themselves 0.5 to 1.5 %.
 - **30 courses in one session with that pack** (same machine, build-64, 4x, `tools/run/courses.py 1/1 15`, 2026-12-27, `docs/hd/courses-30.json`; 15 s driven on each; 30 pictures looked at: 30 different courses): 49.68 to 49.82 pictures a second
   (full speed is 49.75), 0 sound gap (silent test device, 0.93 to 0.95 of the sound taken), 0 unknown code. Memory after each: 1,089 MB after the first, 1,197 at most, 1,088 after the last; the last ten add nothing (98 MB less); 1,236 MB at
-  the highest. HD: 84.6 % (Special Stage Route 5) to 94.8 % (Smokey Mountain North). Not driven: the same courses in reverse and for two players, Max Speed Attack.
+  the highest. HD: 84.6 % (Special Stage Route 5) to 94.8 % (Smokey Mountain North). Not driven then: the same courses in reverse and for two players (below), Max Speed Attack.
+- **The courses in reverse and two players** (2026-12-28, Mac mini M6, engine 042dc5e4, the pack of 0.3.0, 4x, by script, silent test device; for 0.4.0, not released). The 23 courses in reverse (Green Forest Roadway has none;
+  Pikes Peak Downhill is its own course, driven with the 30): 99.0 to 100 % of the shapes in HD, 49.68 to 49.86 frames a second, 0 sound gap, 0 unknown code, 1,243 MB at the highest. A 2 Player Battle on Tahiti Road to the arrival of
+  the first car, both views in HD: 99.3 % of 9,360,831 shapes, 0 sound gap, 0 unknown code. The black and red boxes behind the figures of the race are the game's own (same picture without HD). The texts of the Gran Turismo menus stay
+  original in 0.4.0: the sheet made for 0.3.0 shows the AI breaking their letters, and nothing has changed there.
 - **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.

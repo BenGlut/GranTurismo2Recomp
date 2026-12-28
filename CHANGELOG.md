@@ -4,7 +4,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.4.0 - not released yet
 
-- Another pressing of the disc with the same game program is accepted.
+- Another pressing of a disc with the same game program is accepted (not tried: we have one pressing of each disc).
 - Engine brought up to date: with HD on, less work each time the game writes its video memory.
 
 ## 0.3.0 - 2026-12-28
