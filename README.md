@@ -93,7 +93,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | English was played. In French, Italian, German and Spanish the title, the options and the menus were seen up to the choice of the car, no race |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **HD textures** | 30 minutes of Arcade races with HD on, alone on a Mac mini M4: 49.77 pictures a second sent to the screen, 49.72 in the slowest half minute, no gap in the sound (silent test device). In another run of the same 30 minutes, on a computer busy with other work, the sound stopped twice for a moment in the first half minute; we have not found why. 15 seconds on each of 30 courses, on a Mac mini M6: 49.7 to 49.9, no gap. The courses in reverse and for two players were not measured |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **HD textures** | 30 minutes of Arcade races with HD on, alone on a Mac mini M4: 49.77 pictures a second sent to the screen, 49.72 in the slowest half minute, no gap in the sound (silent test device). In another run of the same 30 minutes, on a computer busy with other work, the sound stopped twice for a moment in the first half minute; we have not found why. 15 seconds on each of 30 courses, on a Mac mini M6: 49.7 to 49.9, no gap. With the 0.4.0 engine, on the same Mac mini M6: the 23 courses in reverse, 49.7 to 49.9, and a race for two players to its end, no gap |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Windows** | Built and checked, not played. The program starts on a clean Windows, without a disc |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Linux** | Installed from the 0.2.1 kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a graphics card were not tested there. Arcade disc only |
 
@@ -168,7 +168,7 @@ settings in the setup window. Keep a copy of them before you change version.
 
 **To update:** close the game, unzip the new kit over the same folder and replace the files, then open the program of your disc: the window names the version it
 found. Click **Generate & rebuild…** again, once in each program that you use. The whole game is compiled again, some minutes; your saves, settings and mods stay.
-This holds also for a folder that you moved or renamed since the installation. With HD on, the first PLAY after an update to 0.3.0 makes the pictures again.
+This holds also for a folder that you moved or renamed since the installation. With HD on, the pictures made by 0.3.0 are kept; after an update from 0.2.1 or older, the first PLAY makes them again.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
@@ -239,7 +239,8 @@ Good to know:
 <details>
 <summary><b>The build does not accept my disc</b></summary>
 
-Only the European discs are supported: SCES-02380 and SCES-12380. Open the program that belongs to the disc (see step 2), choose the
+Only the European discs are supported: SCES-02380 and SCES-12380. Another pressing of one of them with the same game program is
+accepted too (we have one pressing of each, so this is not tried). Open the program that belongs to the disc (see step 2), choose the
 `.cue` file, not the `.bin`, and keep the `.bin` file in the same folder with its name unchanged.
 </details>
 

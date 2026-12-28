@@ -2,10 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.4.0 - not released yet
+## 0.4.0 - 2026-12-28
+
+Engine brought up to date.
 
 - Another pressing of a disc with the same game program is accepted (not tried: we have one pressing of each disc).
-- Engine brought up to date: with HD on, less work each time the game writes its video memory.
+- With HD on, the engine has less to do each time the game changes its video memory.
+- Checked with HD, by script: the 23 courses in reverse (99 to 100 % of the shapes use an HD picture) and a race for two players.
+- From 0.3.0, the HD pictures already made are kept.
 
 ## 0.3.0 - 2026-12-28
 
