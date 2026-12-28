@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - not released yet
+
+- **An update may be unzipped over the old folder again**, whatever the day the older version was installed, and also after the folder was moved or renamed: the update
+  compiles the whole game again (some minutes).
+- Engine brought up to date: a code file made while you play is loaded once before the game uses it (macOS), which removes one cause of a short gap in the sound;
+  two text functions of OpenBIOS corrected; the setup downloads also with a Python that has no certificates.
+
 ## 0.2.1 - 2026-12-28
 
 HD textures for what was left in a race.
