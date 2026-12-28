@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""coverage.py [--both <folder>] <disc 1 .cue> <disc 2 .cue> <version> <where> [courses-*.json...]: writes docs/hd-coverage.json (what the release needs: how much of what is drawn has an HD picture, scene by scene, and which files
+"""coverage.py [--both <folder> | --passes-from <older hd-coverage.json>] <disc 1 .cue> <disc 2 .cue> <version> <where> [courses-*.json...]: writes docs/hd-coverage.json (what the release needs: how much of what is drawn has an HD picture, scene by scene, and which files
 of the two discs are read) from docs/hd/hdscenes-*.json and the files of courses.py. Counts only. What counts is what was drawn in HD (applied_draws); a shape that only has a picture in the pack
 (matched_draws) stands beside it, under "compared". The engine's counters are read a moment apart: a scene may find a few more shapes than it asked for; it is then written as all of them.
 --both <folder>: the same counts made with the pack of passes.py, which has no picture that was made without the AI. Written under "shares": the share of the shapes drawn with both
@@ -8,6 +8,8 @@ passes, and with the first one only (all that is in HD, less those). The two cou
 import glob, json, os, re, sys
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, W + '/tools/assets'); BOTH = None
 if sys.argv[1:2] == ['--both']: BOTH = sys.argv[2]; del sys.argv[1:3]
+OLD = None
+if sys.argv[1:2] == ['--passes-from']: OLD = json.load(open(sys.argv[2])); del sys.argv[1:3]      # the same pack tool and pictures: say so in <where>
 import gt2_vol as g
 LANG = dict(zip('12345', ('English', 'French', 'German', 'Italian', 'Spanish')))
 def count(folder, courses):
@@ -42,6 +44,7 @@ def pictures_each_way():
                     "Also the strips of the Gran Turismo menus that hold only small text (histories of the makers, legal notices, credits under the city map, subtitle of the logo): the AI draws holes, false accents and merged lines in them, seen on sheets; in a strip counted in both, the tiles of such text are pass 1 too. Of the pictures that have no other drawing, 93 are such strips, one is the sheet of letters of Gran Turismo Mode (gtmode_font.tim: the AI bends its accents, seen on a sheet), one a sheet of the Arcade menus without a language for which no palette is known (topmenu_panels.tim), one a skin of a car in one flat colour. "
                     "original: the %d texts of the Gran Turismo menus (the AI breaks their letters, seen on a sheet; the first pass alone changes almost nothing there and would add about 1.5 GB and an hour, measured), %d drawings in direct colour and %d pictures of the programs." % (TEXTS, DIRECT, PROGRAM))
 if BOTH: more = dict(passes=pictures_each_way(), shares=passes(scenes, count(BOTH, glob.glob(BOTH + '/courses-*.json'))[0]), shares_are='of the shapes drawn, in %: with both passes, with the first pass only (no AI), original')
+if OLD: more = {k: OLD[k] for k in ('passes', 'shares', 'shares_are')}
 READ = ('arcade/', 'carlogo/', 'carwheel/', 'crsmap/'); files = dict(looked_at=0, with_pictures=0, read_by_the_tool=0)
 def pictures(n):
     """does this file hold pictures? from docs/hd/survey-disc*.txt, and the forms without a header that NOTES.md names"""
