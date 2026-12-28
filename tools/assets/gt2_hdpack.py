@@ -10,10 +10,10 @@ Files read by psxrecomp: Hashes.ini + gt2-texture-replacements/TTTTTTTT-*.png, T
   T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette).
   T-index.png     red = palette index: one picture follows every palette. For the cars (up to 30 colours each), and for pictures that the disc gives
                   without a palette: of these, only the figures and the panel of a race have pass 2."""
-import os, struct, sys, zlib
+import argparse, array, os, re, shutil, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dualpass as d, gt2_cars as cars, gt2_survey as s, gt2_vol as g
-VERSION = 3      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 4      # raise it when the pictures change: the launcher then makes the pack again
 SQUARE = 256     # a larger picture is cut in squares, each with what lies around it: the AI's page holds 488 at most
 APART = tuple(1 + (n * 7 & 31 | (n * 13 + 5 & 31) << 5 | (n * 19 + 11 & 31) << 10) % 32767 for n in range(256))   # no palette known: colours that never look alike
 
@@ -110,8 +110,55 @@ def soft(a):
             rows.append(b''.join(bytes((c, c, c, 255 if a.px[y * w + x // 4] else 127)) if c > 3 else bytes(4) for x, c in enumerate(line)))
     return rows
 def blend(arts, hd, say, pool, p0, p1):
+    tiles(arts, hd, say, pool, p0, p1)
     for n, a in enumerate(arts):
         if a.more == 'glow' and hd.get(n): hd[n] = soft(a)
+
+# The pictures of the Arcade menus come without a palette in their header: their palettes lie in their own last lines. Which part of a picture the game draws with which of them was read off its
+# menus: (x, y, width, height, line of the palette, its first word), the same in every language. What is not listed keeps pass 1.
+PANELS = {'arc_panels': [(256 * c, y, 256, h, 255, 16 * k) for k, (c, y, h) in enumerate([(c, 85 * r, 85) for c in (0, 1) for r in range(3)] + [(c, 63 * r, 48 if (c, r) == (4, 3) else 63) for c in (2, 3, 4) for r in range(4)])],
+          'topmenu_panels': [(0, 63 * r, 256, 63, 252, 16 * r) for r in range(4)],
+          'arc_key_config': [(32 * (k % 8), 24 * (k // 8), 32, 24, 120 + k // 4, 16 * (k % 4)) for k in range(36)],
+          'langsel': [(44 * k, 0, 44, 50, 50 + k // 4, 16 * (k % 4)) for k in range(5)],
+          'title_item': [(0, 93, 72, 21, 252, 80), (88, 111, 52, 23, 249, 112), (0, 114, 88, 23, 249, 96), (140, 114, 72, 21, 250, 0)],
+          'arc_goodies': [(256, 0, 252, 24, 246, 96), (256, 24, 252, 24, 246, 96), (212, 32, 36, 20, 247, 96), (256, 72, 252, 22, 246, 112), (256, 94, 252, 20, 247, 0)],
+          'arc_maker': [(256, 42, 92, 42, 246, 224), (632, 42, 108, 32, 247, 240), (0, 74, 164, 32, 246, 64), (0, 180, 60, 42, 246, 144)],
+          'arc_other': [(0, 1, 128, 123, 216, 0), (200, 96, 36, 32, 219, 0), (0, 128, 36, 32, 219, 16), (36, 128, 36, 32, 219, 32)],
+          # Gran Turismo Mode's: the palette of each drawing is the one of its last lines that shows it (the pointer's was seen in the running game)
+          'gtmode_font': [(0, 0, 256, 238, 245, 48)], 'gt_items': [(0, 0, 256, 149, 156, 32)], 'setting': [(0, 0, 256, 228, 229, 0)], 'champtim': [(0, 0, 128, 128, 128, 0)],
+          'license_tim': [(x, y, w, h, 168, 16) for x, y, w, h in ((0, 0, 80, 24), (80, 0, 128, 84), (256, 0, 84, 84), (0, 84, 128, 84), (128, 84, 128, 84))]}
+PANELS['gt_cursor'] = PANELS['gt_cur'] = [(0, 0, 128, 60, 152, 0), (128, 0, 24, 32, 152, 16), (152, 0, 24, 32, 152, 32), (176, 0, 40, 72, 152, 48), (216, 0, 40, 72, 153, 0), (128, 32, 40, 72, 153, 16),
+                                          (168, 72, 40, 72, 153, 32), (208, 72, 40, 72, 153, 48), (128, 104, 24, 24, 154, 0)] + [(x, 128, 24, 24, 154, 32) for x in (0, 24, 48, 72)]
+SHARP = {'gtmode_font'}      # sheets of letters whose accents the AI breaks and whose joined letters it pierces (seen on a sheet): the first pass alone
+def cells_of(pack, data, w, h, cells, small=False):
+    """-> {place: art} for these cells of a picture of 4 bits a dot, w x h 16 bit words, each drawn in the palette that lies at its (line, word) of the same picture, by both passes (small: the first alone) and written back
+    as entries: the one picture still follows every palette (a button that lights up, a fade)"""
+    W = 4 * w; px = bytes(v for c in data for v in (c & 15, c >> 4)); over = {}
+    for x, y, cw, ch, line, at in cells:
+        if x + cw > W or y + ch > h or line >= h or at + 16 > w: continue
+        pal = struct.unpack_from('<16H', data, 2 * (line * w + at)); part = b''.join(px[r * W + x:r * W + x + cw] for r in range(y, y + ch))
+        if len({pal[v] for v in set(part)}) < 2: continue
+        over[x, y, cw, ch] = len(pack.arts); pack.arts.append(d.Art(cw, ch, part, pal, small=small, flat=False, follow=16))
+    return over
+
+def panels(pack, name, b):
+    """the parts of a picture of the Arcade menus that have a palette of their own, over the whole picture by pass 1"""
+    base = re.sub(r'(_(uk|us|fr|gr|it|sp|jp))?\.tim(\.gz)?$', '', name.split('/')[1]); cells = PANELS.get(base)
+    if not cells: return
+    for o, kind, _, _, w, h in s.tims(b):
+        data = b[o + 20:o + 20 + 2 * w * h]; sh = pack.sheets.get(zlib.crc32(data))
+        if kind & 11 or not sh or not sh['index']: continue
+        over = cells_of(pack, data, w, h, cells, base in SHARP)
+        if over: sh['index'] = sh['index'][:2] + (over,)
+
+# gtmenu/<language>/iconimg.dat.gz: the pointer and small drawings of the Gran Turismo menus, 256 x 256 dots in 4 bits without a header, the palettes in its own last lines: what the menus draw
+ICONS = [(212, 0, 28, 32, 252, 16), (212, 32, 28, 32, 252, 32), (212, 64, 24, 17, 251, 16), (212, 193, 28, 32, 251, 0), (188, 193, 28, 32, 252, 48)]
+def icons(pack, disc):
+    """the pointer and the small drawings of the Gran Turismo menus; the rest of the picture stays as on the disc"""
+    for n in sorted(disc.files):
+        if n.startswith('gtmenu/') and n.endswith('/iconimg.dat.gz'):
+            data = disc.read(n); over = cells_of(pack, data, 64, 256, ICONS)
+            if over: pack.sheet(64, 256, data)['index'] = 0, {}, over
 
 def grey(v): return v << 10 | v << 5 | v
 def faint(px, W, H, top):
@@ -160,6 +207,94 @@ def letters(pack, b):
             put[x, 0, half, tall] = len(pack.arts); pack.arts.append(d.Art(half, tall, bytes(v for r in range(y, y + tall) for v in px[r * W + x:r * W + x + half]), pal, near, flat=False, follow=16))
         pack.sheet(W // 4, tall, part)['index'] = 0, put
 
+def areas(cells):
+    """the used tiles (column, row) of a screen -> rectangles (x0, y0, x1, y1) of tiles that touch each other, none larger than a page of the AI takes"""
+    left = set(cells); out = []; side = d.PAGE // 2 - 2 * d.REACH
+    while left:
+        one = [left.pop()]
+        for c, r in one:
+            for q in [(c + i, r + j) for i in (-1, 0, 1) for j in (-2, -1, 0, 1, 2)]:
+                if q in left: left.remove(q); one.append(q)
+        for x in range(min(c for c, _ in one), max(c for c, _ in one) + 1, side // 16):
+            for y in range(min(r for _, r in one), max(r for _, r in one) + 1, side // 8):
+                part = [q for q in one if x <= q[0] < x + side // 16 and y <= q[1] < y + side // 8]
+                if part: out.append((min(c for c, _ in part), min(r for _, r in part), max(c for c, _ in part) + 1, max(r for _, r in part) + 1))
+    return out
+
+# the small letters that the AI draws wrong, seen on sheets: holes in the credits under the city map and in the subtitle of the logo; false accents, lines that run into each
+# other and lost crossbars in the histories of the makers (the legal notices keep pass 1 with them, so that all these texts read alike).
+# A tile that touches one of these boxes (screen: x0, y0, x1, y1) keeps pass 1; the rest of the screen has the AI
+SMALL_LETTERS = {k: [v] for k, v in ((21, (104, 147, 234, 158)), (22, (88, 148, 214, 160)), (24, (26, 180, 200, 194)), (63, (38, 162, 156, 174)), (443, (36, 358, 470, 446)),
+    (66, (30, 60, 480, 382)), (138, (28, 58, 490, 366)), (139, (28, 58, 490, 366)), (141, (29, 130, 222, 228)), (154, (30, 138, 248, 252)), (155, (30, 120, 470, 192)), (172, (30, 120, 230, 232)),
+    (182, (30, 272, 482, 328)), (196, (32, 128, 236, 244)), (213, (226, 118, 482, 226)), (224, (78, 264, 450, 324)), (232, (60, 256, 456, 334)), (238, (30, 118, 248, 232)),
+    (258, (36, 118, 478, 192)), (264, (90, 262, 440, 334)), (270, (28, 118, 240, 258)), (276, (30, 136, 270, 240)), (281, (66, 256, 450, 308)), (286, (30, 114, 244, 236)),
+    (297, (66, 284, 446, 336)), (303, (82, 266, 430, 320)), (313, (72, 266, 442, 342)), (319, (30, 160, 224, 282)), (324, (94, 268, 432, 346)), (330, (84, 262, 446, 340)),
+    (336, (72, 272, 448, 346)), (344, (82, 272, 438, 324)), (352, (82, 258, 444, 310)), (371, (38, 156, 252, 292)), (382, (88, 260, 438, 330)), (387, (30, 120, 262, 240)),
+    (393, (88, 264, 436, 318)), (398, (92, 268, 438, 324)), (407, (74, 260, 446, 338)), (413, (90, 262, 440, 336)), (419, (94, 260, 438, 326)), (425, (84, 264, 440, 342)),
+    (431, (100, 260, 456, 340)), (437, (88, 260, 434, 324)), (444, (50, 248, 466, 312)))}
+
+def screens(pack, disc, only, say):
+    """Gran Turismo Mode: the pictures of the menus (gtmenu/commonpic.dat, 458 screens of 512 x 504 dots in tiles of 16 x 8, the places in commonpic.idx). The tiles of a screen lie in any order
+    in what the game sends, strips of 32 tiles: the AI draws the new part of each screen whole, and blend() cuts each tile out of it and gives it its own palette of 256"""
+    c = disc.read('gtmenu/commonpic.dat'); idx = disc.read('gtmenu/commonpic.idx'); at = struct.unpack('<%dI' % (len(idx) // 4), idx)[1:]; M = d.REACH; W = 512 + 2 * M; done = set()
+    for k, (a, b) in enumerate(zip(at, at[1:])):
+        if only and str(k) not in only: continue
+        say(.06 + .05 * k / len(at), 'Reading the menus'); q = c[a:b]; pals = [struct.unpack_from('<256H', q, 8068 + 512 * i) for i in range(16)]; data = q[16384:]
+        plane = [0] * (W * (504 + 2 * M)); tiles = {}
+        for e in struct.unpack_from('<2016I', q, 4):
+            x, y, v = (e & 31) * 16, (e >> 8 & 63) * 8, e >> 16
+            if e & 0x80: rows = [[v] * 16] * 8                                                # a tile of one colour: the game draws it without a picture
+            else:
+                n = v & 0xfff; o = (n >> 5) * 4096 + (n & 31) * 16; px = b''.join(data[o + r * 512:o + r * 512 + 16] for r in range(8)); tiles.setdefault(n, (x, y, v >> 12, px))
+                col = [pals[v >> 12][i] for i in px]; rows = [col[r * 16:r * 16 + 16] for r in range(8)]
+            for r in range(8): s = (y + M + r) * W + M + x; plane[s:s + 16] = rows[r]
+        new = {n: v for n, v in tiles.items() if data[(n >> 5) * 4096:][:4096] not in done}; big = {}
+        for x0, y0, x1, y1 in areas({(v[0] // 16, v[1] // 8) for v in new.values()}):
+            w, h = (x1 - x0) * 16, (y1 - y0) * 8; X, Y = x0 * 16, y0 * 8; num = len(pack.arts)
+            pack.arts.append(d.Art(w, h, bytes(w * h), (0x4210,), array.array('H', [v for y in range(Y, Y + h + 2 * M) for v in plane[y * W + X:y * W + X + w + 2 * M]]), M, flat=False, more='whole'))
+            for col in range(x0, x1):
+                for row in range(y0, y1): big.setdefault((col * 16, row * 8), (num, col * 16 - X, row * 8 - Y))
+        put = {}; dot = lambda u, v: plane[(v + M) * W + u + M]
+        for n, (x, y, pal, px) in new.items():
+            near = array.array('H', [dot(u, v) for v in range(y - 2, y + 10) for u in range(x - 2, x + 18)])   # two dots around: all that pass 1 looks at
+            put.setdefault(n >> 5, {})[(n & 31) * 16, 0, 16, 8] = len(pack.arts)
+            letters = any(x < x1 and x + 16 > x0 and y < y1 and y + 8 > y0 for x0, y0, x1, y1 in SMALL_LETTERS.get(k, ()))
+            pack.arts.append(d.Art(16, 8, px, pals[pal], near, 2, small=True, flat=False, more=None if letters else big[x, y], follow=1))
+        for s, v in put.items(): part = data[4096 * s:][:4096]; done.add(part); pack.sheet(256, 8, part)['index'] = 1, v
+
+def cut(job): return [(n, d.Kept(a, d.back(a, rows))) for n, a, rows in job]
+# the pack of a whole disc holds some hundred million dots of the AI's drawings until the end, and pass 1 would draw every screen that is only cut into tiles: without these two the program takes 10 GB
+class Rows:
+    """the rows of a picture, compressed while they wait"""
+    def __init__(self, rows): self.n, self.data = len(rows[0]), zlib.compress(b''.join(rows), 1)
+    def __iter__(self):
+        b = zlib.decompress(self.data); return (b[i:i + self.n] for i in range(0, len(b), self.n))
+plain_, after_ = d.plain, d.after
+def plain(a): return [] if a.more == 'whole' else plain_(a)
+def after(job):
+    rows = after_(job); return rows if job[0].follow else Rows(rows)
+d.plain, d.after = plain, after
+# the AI answers in RGBA and dualpass.read_page drops the fourth channel with one object a dot: 300 MB in each worker for one screen of the menus, kept until the end
+read_png_ = d.read_png
+def read_png(path):
+    w, h, c, b = read_png_(path)
+    if c != 4: return w, h, c, b
+    o = bytearray(w * h * 3)
+    for k in range(3): o[k::3] = b[k::4]
+    return w, h, 3, bytes(o)
+d.read_png = read_png
+def tiles(arts, hd, say, pool, p0, p1):
+    """the tiles of the Gran Turismo menus, out of the AI's drawings of the screens"""
+    by = {}
+    for n, a in enumerate(arts):
+        if isinstance(a.more, tuple) and hd.get(a.more[0]): by.setdefault(a.more[0], []).append(n)
+    def jobs():
+        for b, v in by.items():
+            big = list(hd[b]); yield [(n, arts[n], [r[arts[n].more[1] * 16:arts[n].more[1] * 16 + 256] for r in big[arts[n].more[2] * 4:arts[n].more[2] * 4 + 32]]) for n in v]
+    for part in say.pool(pool.imap_unordered(cut, jobs()), len(by), p0, p1, 'Cutting the tiles'): hd.update(part)
+    for n, a in enumerate(arts):
+        if a.more == 'whole': hd[n] = None
+
 def bodies(pack, disc, only, say):
     """the skins of the cars, one picture each for all their colours; what two skins share is drawn once"""
     W, H, R = cars.W, cars.H, range(d.REACH); names = [n[:-7] for n in sorted(disc.files) if n.endswith('.cdp.gz') and (not only or n[7:-7] in only)]
@@ -176,7 +311,7 @@ def bodies(pack, disc, only, say):
 
 def read(source, only, say):
     disc = g.Disc(source); pack = Pack(); left = 0
-    want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; some = [v for v in want if not v.startswith('car:') and v not in ('menus', 'race')]
+    want = only.split(',') if only else []; few = {v[4:] for v in want if v.startswith('car:')}; shown = {v[7:] for v in want if v.startswith('screen:')}; some = [v for v in want if not v.startswith(('car:', 'screen:')) and v not in ('menus', 'gtmenus', 'race')]
     if not only or some: scenery(pack, disc, some)
     if not only or few: bodies(pack, disc, few, say)
     if not only or 'menus' in want:
@@ -185,11 +320,56 @@ def read(source, only, say):
                 b = disc.read(n); left += framed(pack, b)
                 if n == 'crstim.arc': glow(pack, b)
                 if n.startswith(('arcade/', 'crstim')):
-                    for q in s.packed(b, 0): left += framed(pack, q)
+                    for q in s.packed(b, 0): left += framed(pack, q); panels(pack, n, q) if n.startswith('arcade/') else None
+                if n.startswith('arcade/'): panels(pack, n, b)
     panel(pack)
+    if (not only or 'menus' in want or 'gtmenus' in want or shown) and 'gtmenu/commonpic.dat' in disc.files: screens(pack, disc, shown, say); icons(pack, disc)
     if (not only or 'race' in want) and 'font/racefont.dat' in disc.files: letters(pack, disc.read('font/racefont.dat'))
     say(.11, '%d drawings; %d in direct colour are left as they are' % (len(pack.arts), left), True)
     return pack.arts, pack.sheets
 
+# One pack serves both programs, and the launcher gives this tool the disc of the program that is started. The menus of Gran Turismo Mode are on disc 2 only: a pack made from disc 1 gets them, and
+# only them, the first time Gran Turismo Mode is started. The line MENUS in Hashes.ini says that a pack has them; mods/plugins/gt2_hd_textures.cpp reads it.
+MENUS = 'gtmenus'
+def arguments(argv):
+    p = argparse.ArgumentParser(add_help=False); p.add_argument('source'); p.add_argument('--out'); p.add_argument('--only'); p.add_argument('--ai', nargs='?', const='download'); p.add_argument('--gpu')
+    for v in ('--ai-cache', '--jobs'): p.add_argument(v)
+    for v in ('--directml', '--launcher'): p.add_argument(v, action='store_true')
+    return p.parse_known_args(argv)[0]
+
+def has_menus_to_add(tool, a):
+    """true when the pack of --out is up to date as the plugin reads it (up_to_date there) and lacks only the menus that this disc has"""
+    head = d.head(tool, a.out); version, passes = d.info(tool, a.out); gpu = a.gpu or 'auto'; chosen = re.search(r'gpu=(\S+)', head)
+    if version != VERSION or MENUS in head: return False
+    if a.ai and not (chosen and chosen[1] == gpu and (passes == 2 or 'ai=failed' in head) or passes == 2 and gpu == 'auto'): return False
+    try: return 'gtmenu/commonpic.dat' in g.Disc(a.source).files
+    except (OSError, ValueError, struct.error): return False
+
+def mark(out):
+    path = os.path.join(out, 'Hashes.ini')
+    with open(path, encoding='utf-8') as f: head = f.read()
+    if MENUS not in head:
+        with open(path, 'w', encoding='utf-8') as f: f.write(head + '; %s\n' % MENUS)
+
+def main():
+    tool = d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the menus, screens of the Gran Turismo menus, the figures of the race: tahiti_t,parma,car:ccrcn,car:t002n,menus,gtmenus,screen:443,race'), blend=blend)
+    argv = sys.argv[1:]; a = arguments(argv) if any(not v.startswith('-') for v in argv) else None
+    if not a or not a.out or a.only: return d.run(tool)
+    began = time.time(); path = os.path.join(a.out, 'Hashes.ini')
+    if not has_menus_to_add(tool, a):
+        d.run(tool)
+        if os.path.getmtime(path) >= began - 2 and 'gtmenu/commonpic.dat' in g.Disc(a.source).files: mark(a.out)
+        return
+    more = os.path.join(a.out, 'menus-to-add'); rest = list(argv)
+    rest[rest.index('--out') + 1] = more
+    if a.ai and not a.ai_cache: rest += ['--ai-cache', os.path.join(a.out, 'tools')]
+    sys.argv[1:] = rest + ['--only', MENUS]; d.run(tool)
+    new, old = os.path.join(more, tool.images), os.path.join(a.out, tool.images)
+    for f in os.listdir(new): os.replace(os.path.join(new, f), os.path.join(old, f))
+    shutil.rmtree(more, ignore_errors=True)
+    with open(path, encoding='utf-8') as f: head = f.read()
+    with open(path, 'w', encoding='utf-8') as f: f.write(head + '; %s\n' % MENUS)        # written last: a picture newer than this file would be taken for the player's
+    with open(os.path.join(a.out, 'status.txt'), 'w') as f: f.write('%d HD pictures, the menus of Gran Turismo Mode with them\n' % len(os.listdir(old)))
+
 if __name__ == '__main__':
-    d.run(d.Tool('Gran Turismo 2', 'gt2_hdpack.py', VERSION, 'gt2-texture-replacements', read, __doc__, only=('--only', 'for a test, only these courses (with the skies and boards), cars, the menus, the figures of the race: tahiti_t,parma,car:ccrcn,car:t002n,menus,race'), blend=blend))
+    main()

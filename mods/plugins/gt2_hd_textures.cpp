@@ -28,10 +28,10 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "gt2_hdpack.py";
-constexpr int kToolVersion = 3; /* VERSION in gt2_hdpack.py */
+constexpr int kToolVersion = 4; /* VERSION in gt2_hdpack.py */
 
 struct Pack {
-    bool present = false, ours = false, ai_failed = false;
+    bool present = false, ours = false, ai_failed = false, gt_menus = false; /* the menus of Gran Turismo Mode are in it */
     int version = 0, passes = 0;
     std::string gpu; /* the card chosen for pass 2, or "auto" */
 };
@@ -49,6 +49,7 @@ Pack read_pack(const fs::path& dir) {
         if (version != std::string::npos) pack.version = std::atoi(line.c_str() + version + 8);
         if (passes != std::string::npos) pack.passes = std::atoi(line.c_str() + passes + 7);
         if (line.find("ai=failed") != std::string::npos) pack.ai_failed = true;
+        if (line.find("gtmenus") != std::string::npos) pack.gt_menus = true;
         const size_t gpu = line.find("gpu=");
         if (gpu != std::string::npos) pack.gpu = line.substr(gpu + 4, line.find_first_of(" \r", gpu) - gpu - 4);
     }
@@ -74,6 +75,10 @@ bool up_to_date(const Pack& pack, bool want_ai, const std::string& gpu) {
     if (!pack.present) return false;
     if (!pack.ours) return true; /* the player's own pack: never touched */
     if (pack.version != kToolVersion) return false;
+#ifdef GT2_GT_MODE
+    /* The menus of this program are on its disc only: a pack made from disc 1 gets them, and only them. */
+    if (!pack.gt_menus) return false;
+#endif
     if (!want_ai) return true;
     if (pack.gpu == gpu) return pack.passes == 2 || pack.ai_failed;
     return pack.passes == 2 && gpu == "auto"; /* another card was chosen: make it again there */

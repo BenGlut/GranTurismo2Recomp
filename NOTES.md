@@ -101,7 +101,10 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
     picture before, 8.49 and 8.51 now, of 20 ms; 49.75 to 49.76 pictures a second, 0 sound gap; memory 1,298 and 1,346 MB before, 1,384 and 1,383 now; 89.7 % of the shapes in HD before, 98.8 % now.
   - **The pictures of 0.2.0 are renewed**: with the switch on and that pack in place, PLAY alone made the new one (Hashes.ini from version 2 to 3, 10,768 pictures), 1,080 s from the start of the launcher to the end of a first race
     (others beside), 98.7 % in HD, 0 sound gap.
-  - Windows: the kit's program starts on a clean Windows without a disc (run 52177280924). The game was not built or played there, nor on Linux.
+  - Windows: the kit's program starts on a clean Windows without a disc (run 52177280924). The game was not built or played there.
+  - Linux (2026-12-28): the public 0.2.1 kit installed from its zip on a fresh Ubuntu 24.04 (x86-64, in Docker, no graphics card) with the README's packages: set-up done, the Arcade program starts and shows the opening film.
+  - Save states across versions (2026-12-28, Mac mini M6, disc 1): two states made by the public 0.2.1 kit set up as a player does, one in the Arcade menu and one in a race, both loaded by the 0.3.0 build and the game went on in the same scene. Nothing else was tried (disc 2, Windows, Linux).
+    Speed, sound, a graphics card and disc 2 were not tested. The small yellow piece at the right of the film in those pictures is in the disc's own film (frames 697 to 700, outside the filmed part).
 - **Engine 64014b5e (0.2.0), no HD, 4x, Mac mini M4, 2026-12-27**, our own build, silent test device: disc 1, six races of three laps on one course in 40 minutes: 289.9 MB after the first, 300.6 after each of the
   five others, highest moment 363.0 MB. Four races on three courses (`tools/run/memory_tour.py 4 36`, normal speed): 298.3, 304.0, 316.8, 305.0 MB, highest moment 393.4 MB. No unknown code, no sound gap in either.
   Before them one race of disc 1 and disc 2's way (licence, race, prize, save) were played to the end: no unknown code, no sound gap.
@@ -303,6 +306,17 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   entries, 1,024 bytes of palettes, then one picture of 512 dots in 4 bits, sent whole. Checked: the pictures that the game sent for its home menu are strips of screen 443. The common pictures: 8,600 different strips, 349 pages of the AI
   (the whole pack of 0.2.0: 769). The texts: about 3,095 different pictures in each language, about 5,000 pages each: too long for the AI. The home menu, a list of cars and a list of races made with both passes and looked at outside
   the game: no joint between tiles. All 458 screens, both passes, Mac mini M4, 3 processes, other jobs beside: 838 s, 8,600 pictures, 139 MB on disk, 7,272 MB of memory at the highest (to be brought down before it goes in a kit).
+- **The menus of the Gran Turismo disc, in the kit (0.3.0)** (`screens()`, `tiles()`, `icons()` in `gt2_hdpack.py`). The screens are drawn whole by the AI and cut back into the game's tiles (`follow=1`: each tile takes its own 256 colours
+  again, so no joint between them). The texts stay original (15,361 different pictures in the five languages): the AI breaks their letters (a sheet), pass 1 alone changes almost nothing there and would add about 1.5 GB and an hour. Small letters that
+  the AI also draws wrong keep pass 1 (`SMALL_LETTERS`: boxes by screen): the credits under the city map and the subtitle of the logo (holes), the histories of the makers (false accents, lines that run into each other, lost crossbars: Nissan,
+  Shelby) and, so that they read alike, the legal notices. A mask computed from the drawings (distance per dot, mean per block, density of edges) was tried and dropped: none keeps the AI on the map's thin streets and pass 1 on the letters.
+  The pointer, the drivetrain drawings, the badges and parts of Gran Turismo Mode and the Arcade menu panels have the AI: their palettes lie in their own last lines (`PANELS`).
+- **The sheet of letters of Gran Turismo Mode** (`arcade/gtmode_font.tim`) keeps the first pass alone (`SHARP` in `gt2_hdpack.py`): seen on a sheet (original, pass 1, both passes), the AI bends the accents and
+  pierces the joined letters. It is drawn in the home menu and the menus after it (0.3 % of the shapes counted there: it was missing from the count
+  without the first-pass pictures); the headings and the lists seen there stay as on the disc.
+- **Making the menus**: the whole screens' surroundings are held as 16-bit arrays (read phase peak 1.1 GB). Measured on a Mac mini M6 (12 cores, 6 programs at once, 2026-12-28): disc 1 with the AI 746 and 880 s, then the
+  menus added from disc 2 424 to 579 s; most memory of all the programs together 5.6 GB (disc 1, last step) and 4.7 GB (the add, 3.9 GB with 4 programs at once, 540 s against 441). Before `gt2_hdpack.py` dropped the fourth
+  channel of the AI's answers itself, the add took 9.4 GB: the common tool drops it with one object a dot.
 - **Drawn in HD, or only in the pack?** Up to 0.2.0 our counts read `matched_draws` (the pack has a picture for the shape); since 2026-12-27 they read `applied_draws` (it was drawn with it). Both go up once at most for a shape. The pack of
   0.2.0 counted again with both (Mac mini M4, 4x, build-64, disc 1 in English, 40 s of each race, other jobs beside): Tahiti Road 91.6 % drawn in HD, Red Rock Valley 90.4 %, Rome Night (night) 87.8 %; in the races at least 99.99 % of the shapes with
   a picture were drawn with it. Options and Arcade menu 100 %, choice of the car 99.95 %. The gap passes 1 % in two places: loading before a race (99,229 of 100,874) and the start (486 of 558). In the engine a shape with a picture stays

@@ -4,6 +4,15 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.3.0 - not released yet
 
+HD for the menus of the Gran Turismo disc, and the AI for the drawings of the Arcade menus that had the clean-up only.
+
+- The menus of the Gran Turismo disc are in HD: maps, logos, car cards and the other drawn screens. Its texts stay original: the AI breaks their letters. The
+  small letters of some screens (the histories of the makers, the legal notices, the names under the map of the town and under the logo) have the clean-up only,
+  like one sheet of letters of Gran Turismo Mode.
+- In the Arcade menus, the panels, the pointer and the drawings of Gran Turismo Mode now have the AI as well as the clean-up: 99.8 % of the shapes drawn there have
+  both (88 % in 0.2.1). In the menus seen on the Gran Turismo disc 62 % have both, the rest being mostly its texts. In a race 98.9 to 100 % of the shapes use an HD picture,
+  on 30 courses (by script, on a Mac mini M6).
+- With HD on, the first PLAY makes the pictures again; the first PLAY of Gran Turismo Mode then adds its menus, once.
 - **An update may be unzipped over the old folder again**, whatever the day the older version was installed, and also after the folder was moved or renamed: the update
   compiles the whole game again (some minutes).
 - Engine brought up to date: a code file made while you play is loaded once before the game uses it (macOS), which removes one cause of a short gap in the sound;

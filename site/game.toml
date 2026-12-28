@@ -41,9 +41,9 @@ method = "switch"
 switch = "HD Textures (from your disc)"
 command = "python3 tools/assets/gt2_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SCES-02380-dualpass --ai"
 ai_pass = true
-time = "20 to 25 minutes on a Mac mini M4; about 50 on an M1 (an estimate)"
-size = "about 700 MB"
-needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "up to 6.6 GB of memory while the pictures are made"]
+time = "13 to 15 minutes on a Mac mini M6, then 7 to 10 more at the first start of Gran Turismo Mode"
+size = "about 820 MB"
+needs = ["OpenGL", "internal resolution 4x or more", "a graphics card with Vulkan or Metal for the second pass", "up to 5.6 GB of memory while the pictures are made"]
 
 [[adds]]
 id = "disc"
@@ -78,6 +78,10 @@ pad = "Start"
 action = "Pause"
 
 [[status]]
+area = "Linux"
+state = "Installed from the 0.2.1 kit on a fresh Ubuntu 24.04 (x86-64): the Arcade program starts. Speed, sound, a graphics card and the Gran Turismo disc were not tested there"
+
+[[status]]
 area = "Arcade Mode"
 state = "Races on three courses, two laps of a rally course and a race for two players, by a script, on an Apple M4"
 
@@ -94,13 +98,13 @@ area = "HD textures in a race"
 state = "The rev counter, the speed, the gear, the place, the laps and the times are in HD too, and the light around the lamps is smooth: seen in pictures of the game, by a script, on an Apple M6"
 
 [[known_issues]]
-text = "After the update, with HD on, the first PLAY makes the pictures again: 20 to 25 minutes on a Mac mini M4."
+text = "After the update, with HD on, the first PLAY makes the pictures again, and the first start of Gran Turismo Mode adds its menus."
 
 [[known_issues]]
 text = "No person has played it yet: only test scripts."
 
 [[known_issues]]
-text = "HD covers the races and all the menus of the Arcade disc. In these menus, the panels and texts get the clean-up only, not the AI. The menus of the Gran Turismo disc stay original in this version."
+text = "HD covers the races and the menus of both discs. The texts of the Gran Turismo menus stay original, and the small letters of a few of its screens get the clean-up only, not the AI."
 
 [[known_issues]]
 text = "Races show 25 pictures a second, as on the console."

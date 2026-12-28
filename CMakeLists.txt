@@ -51,6 +51,9 @@ function(gt2_program target exe title config out boot recipe setup)
         CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${setup}"
     )
     target_sources(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/gt2_hd_textures.cpp")
+    if(boot STREQUAL "SCES_123.80")
+        target_compile_definitions(${target} PRIVATE GT2_GT_MODE=1)
+    endif()
     foreach(_cfg ${config} game_options.toml)
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different

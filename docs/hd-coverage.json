@@ -1,62 +1,62 @@
 {
- "version": "0.2.1",
- "where": "Mac mini M6, OpenGL 4x, whole pack, engine 95c5969d, scripts",
+ "version": "0.3.0",
+ "where": "Mac mini M6, OpenGL 4x, whole pack, engine a10dd7b4, scripts",
  "counter": "applied_draws",
  "scenes": {
   "disc 1, English, start and intro": [
-   486,
-   4242
+   522,
+   4296
   ],
   "disc 1, English, title": [
    7174,
    7192
   ],
   "disc 1, English, options": [
-   184908,
-   184908
+   184400,
+   184930
   ],
   "disc 1, English, arcade menu": [
-   27122,
-   27122
+   26718,
+   26730
   ],
   "disc 1, English, choice of the car": [
-   332646,
-   332804
+   332846,
+   332852
   ],
   "disc 1, English, choice of the course": [
-   360424,
-   361226
+   360341,
+   361143
   ],
   "disc 1, English, loading": [
-   59374,
-   61234
+   57134,
+   59011
   ],
   "disc 1, English, course 1 grid": [
-   244591,
-   246146
+   242511,
+   244097
   ],
   "disc 1, English, course 1 race": [
-   1417864,
-   1437482
+   1409971,
+   1429672
   ],
   "disc 1, English, course 2 grid": [
-   213919,
-   214021
+   234354,
+   234608
   ],
   "disc 1, English, course 2 race": [
-   1681768,
-   1681876
+   1712003,
+   1712086
   ],
   "disc 1, English, course 3 grid": [
-   259579,
-   259938
+   222352,
+   222662
   ],
   "disc 1, English, course 3 race": [
-   1711830,
-   1714641
+   1589398,
+   1591600
   ],
   "disc 1, French, start and intro": [
-   540,
+   522,
    4296
   ],
   "disc 1, French, title": [
@@ -64,277 +64,277 @@
    8074
   ],
   "disc 1, French, options": [
-   210938,
-   210938
+   209738,
+   210412
   ],
   "disc 1, French, arcade menu": [
-   28138,
-   28138
+   28162,
+   28174
   ],
   "disc 1, French, choice of the car": [
-   367271,
-   367419
+   367487,
+   367493
   ],
   "disc 1, German, start and intro": [
-   558,
-   4314
+   540,
+   4296
   ],
   "disc 1, German, title": [
    8992,
    9010
   ],
   "disc 1, German, options": [
-   207628,
-   207628
+   206460,
+   207110
   ],
   "disc 1, German, arcade menu": [
-   32952,
-   32964
+   32468,
+   32468
   ],
   "disc 1, German, choice of the car": [
-   358586,
-   358620
+   358507,
+   358626
   ],
   "disc 1, Italian, start and intro": [
    540,
-   4314
-  ],
-  "disc 1, Italian, title": [
-   9874,
-   9892
-  ],
-  "disc 1, Italian, options": [
-   206314,
-   206314
-  ],
-  "disc 1, Italian, arcade menu": [
-   29510,
-   29510
-  ],
-  "disc 1, Italian, choice of the car": [
-   325938,
-   325950
-  ],
-  "disc 1, Spanish, start and intro": [
-   540,
    4296
   ],
+  "disc 1, Italian, title": [
+   9910,
+   9928
+  ],
+  "disc 1, Italian, options": [
+   205630,
+   206296
+  ],
+  "disc 1, Italian, arcade menu": [
+   29514,
+   29526
+  ],
+  "disc 1, Italian, choice of the car": [
+   325306,
+   325425
+  ],
+  "disc 1, Spanish, start and intro": [
+   504,
+   4278
+  ],
   "disc 1, Spanish, title": [
-   10846,
-   10864
+   10792,
+   10810
   ],
   "disc 1, Spanish, options": [
-   216672,
-   216672
+   215474,
+   216150
   ],
   "disc 1, Spanish, arcade menu": [
-   28458,
-   28458
+   28074,
+   28086
   ],
   "disc 1, Spanish, choice of the car": [
-   341962,
-   342231
+   342653,
+   342774
   ],
   "disc 2, English, start and intro": [
-   558,
-   4314
+   522,
+   4278
   ],
   "disc 2, English, title": [
-   7066,
-   7084
+   7048,
+   7066
   ],
   "disc 2, English, home menu": [
-   2590,
-   938310
+   841663,
+   932382
   ],
   "disc 2, English, menu after RIGHT CROSS": [
-   4686,
-   1530518
+   1081640,
+   1533500
   ],
   "disc 2, English, menu after CROSS": [
-   5712,
-   841602
+   57308,
+   848710
   ],
   "disc 2, English, menu after TRIANGLE": [
-   5440,
+   1095824,
    1614728
   ],
   "race on Tahiti Road": [
-   611222,
-   618465
+   657288,
+   664494
   ],
   "race on Midfield Raceway": [
-   774819,
-   774821
+   767612,
+   767630
   ],
   "race on High Speed Ring": [
-   665455,
-   666263
+   699897,
+   700674
   ],
   "race on Autumn Ring": [
-   684870,
-   684914
+   762459,
+   762638
   ],
   "race on Autumn Ring Mini": [
-   549548,
-   549554
+   666640,
+   666652
   ],
   "race on Grand Valley Speedway": [
-   675338,
-   675348
+   837786,
+   837814
   ],
   "race on Grand Valley East": [
-   751911,
-   751911
+   752212,
+   752212
   ],
   "race on Special Stage Route 5": [
-   674124,
-   674142
+   718885,
+   718987
   ],
   "race on Clubman Stage Route 5": [
-   718752,
-   718752
+   713824,
+   713824
   ],
   "race on Trial Mountain": [
-   674814,
-   674861
+   660730,
+   660994
   ],
   "race on Deep Forest": [
-   575907,
-   577394
+   701656,
+   701779
   ],
   "race on Apricot Hill": [
-   640538,
-   640558
+   821301,
+   821337
   ],
   "race on Red Rock Valley": [
-   869363,
-   869369
+   746724,
+   746736
   ],
   "race on Super Speedway": [
-   571416,
-   571547
+   578052,
+   578332
   ],
   "race on Laguna Seca": [
-   569504,
-   569609
+   645610,
+   645705
   ],
   "race on Grindelwald": [
-   669564,
-   669593
+   809998,
+   810069
   ],
   "race on Rome Full Course": [
-   712200,
-   712213
+   697868,
+   697878
   ],
   "race on Rome Night": [
-   784217,
-   784239
+   800933,
+   800967
   ],
   "race on Rome Short Course": [
-   750873,
-   750889
+   746746,
+   746761
   ],
   "race on Seattle Full Course": [
-   714741,
-   714784
+   724474,
+   724500
   ],
   "race on Seattle Short Course": [
-   659970,
-   659972
+   652210,
+   652210
   ],
   "race on Test Course": [
-   729732,
-   729758
+   704354,
+   704398
   ],
   "race on Motor Sports Land": [
-   660285,
-   660349
+   593592,
+   593641
   ],
   "race on Tahiti Dirt Route 3": [
-   735531,
-   742835
+   923501,
+   930649
   ],
   "race on Tahiti Maze": [
-   852612,
-   859878
+   956259,
+   963502
   ],
   "race on Smokey Mountain South": [
-   884803,
-   884876
+   759690,
+   759690
   ],
   "race on Smokey Mountain North": [
-   961235,
-   961434
+   931691,
+   931977
   ],
   "race on Green Forest Roadway": [
-   672551,
-   676217
+   688478,
+   692056
   ],
   "race on Pikes Peak Hill Climb": [
-   838258,
-   838258
+   880790,
+   880790
   ],
   "race on Pikes Peak Downhill": [
-   644783,
-   644783
+   659347,
+   659347
   ]
  },
  "compared": {
   "disc 1, English, start and intro": [
-   486,
-   522
+   522,
+   576
   ],
   "disc 1, English, title": [
    7174,
    7192
   ],
   "disc 1, English, options": [
-   184908,
-   184908
+   184400,
+   184930
   ],
   "disc 1, English, arcade menu": [
-   27122,
-   27122
+   26718,
+   26730
   ],
   "disc 1, English, choice of the car": [
-   332646,
-   332804
+   332846,
+   332852
   ],
   "disc 1, English, choice of the course": [
-   360424,
-   360430
+   360341,
+   360347
   ],
   "disc 1, English, loading": [
-   59374,
-   61060
+   57134,
+   58835
   ],
   "disc 1, English, course 1 grid": [
-   244591,
-   244684
+   242511,
+   242595
   ],
   "disc 1, English, course 1 race": [
-   1417864,
-   1417950
+   1409971,
+   1410086
   ],
   "disc 1, English, course 2 grid": [
-   213919,
-   214021
+   234354,
+   234608
   ],
   "disc 1, English, course 2 race": [
-   1681768,
-   1681876
+   1712003,
+   1712086
   ],
   "disc 1, English, course 3 grid": [
-   259579,
-   259694
+   222352,
+   222428
   ],
   "disc 1, English, course 3 race": [
-   1711830,
-   1711887
+   1589398,
+   1589456
   ],
   "disc 1, French, start and intro": [
-   540,
+   522,
    576
   ],
   "disc 1, French, title": [
@@ -342,232 +342,238 @@
    8074
   ],
   "disc 1, French, options": [
-   210938,
-   210938
+   209738,
+   210412
   ],
   "disc 1, French, arcade menu": [
-   28138,
-   28138
+   28162,
+   28174
   ],
   "disc 1, French, choice of the car": [
-   367271,
-   367419
+   367487,
+   367493
   ],
   "disc 1, German, start and intro": [
-   558,
-   594
+   540,
+   576
   ],
   "disc 1, German, title": [
    8992,
    9010
   ],
   "disc 1, German, options": [
-   207628,
-   207628
+   206460,
+   207110
   ],
   "disc 1, German, arcade menu": [
-   32952,
-   32964
+   32468,
+   32468
   ],
   "disc 1, German, choice of the car": [
-   358586,
-   358620
+   358507,
+   358626
   ],
   "disc 1, Italian, start and intro": [
    540,
-   594
-  ],
-  "disc 1, Italian, title": [
-   9874,
-   9892
-  ],
-  "disc 1, Italian, options": [
-   206314,
-   206314
-  ],
-  "disc 1, Italian, arcade menu": [
-   29510,
-   29510
-  ],
-  "disc 1, Italian, choice of the car": [
-   325938,
-   325950
-  ],
-  "disc 1, Spanish, start and intro": [
-   540,
    576
   ],
+  "disc 1, Italian, title": [
+   9910,
+   9928
+  ],
+  "disc 1, Italian, options": [
+   205630,
+   206296
+  ],
+  "disc 1, Italian, arcade menu": [
+   29514,
+   29526
+  ],
+  "disc 1, Italian, choice of the car": [
+   325306,
+   325425
+  ],
+  "disc 1, Spanish, start and intro": [
+   504,
+   558
+  ],
   "disc 1, Spanish, title": [
-   10846,
-   10864
+   10792,
+   10810
   ],
   "disc 1, Spanish, options": [
-   216672,
-   216672
+   215474,
+   216150
   ],
   "disc 1, Spanish, arcade menu": [
-   28458,
-   28458
+   28074,
+   28086
   ],
   "disc 1, Spanish, choice of the car": [
-   341962,
-   342231
+   342653,
+   342774
   ],
   "disc 2, English, start and intro": [
-   558,
-   594
+   522,
+   558
   ],
   "disc 2, English, title": [
-   7066,
-   7084
+   7048,
+   7066
   ],
   "disc 2, English, home menu": [
-   2590,
-   2590
+   841663,
+   842526
   ],
   "disc 2, English, menu after RIGHT CROSS": [
-   4686,
-   4686
+   1081640,
+   1083224
   ],
   "disc 2, English, menu after CROSS": [
-   5712,
-   5712
+   57308,
+   57364
   ],
   "disc 2, English, menu after TRIANGLE": [
-   5440,
-   5440
+   1095824,
+   1095824
   ],
   "race on Tahiti Road": [
-   611222,
-   611259
+   657288,
+   657302
   ],
   "race on Midfield Raceway": [
-   774819,
-   774821
+   767612,
+   767630
   ],
   "race on High Speed Ring": [
-   665455,
-   665483
+   699897,
+   699926
   ],
   "race on Autumn Ring": [
-   684870,
-   684914
+   762459,
+   762638
   ],
   "race on Autumn Ring Mini": [
-   549548,
-   549554
+   666640,
+   666652
   ],
   "race on Grand Valley Speedway": [
-   675338,
-   675348
+   837786,
+   837814
   ],
   "race on Grand Valley East": [
-   751911,
-   751911
+   752212,
+   752212
   ],
   "race on Special Stage Route 5": [
-   674124,
-   674142
+   718885,
+   718987
   ],
   "race on Clubman Stage Route 5": [
-   718752,
-   718752
+   713824,
+   713824
   ],
   "race on Trial Mountain": [
-   674814,
-   674831
+   660730,
+   660774
   ],
   "race on Deep Forest": [
-   575907,
-   575914
+   701656,
+   701665
   ],
   "race on Apricot Hill": [
-   640538,
-   640558
+   821301,
+   821337
   ],
   "race on Red Rock Valley": [
-   869363,
-   869369
+   746724,
+   746736
   ],
   "race on Super Speedway": [
-   571416,
-   571451
+   578052,
+   578096
   ],
   "race on Laguna Seca": [
-   569504,
-   569609
+   645610,
+   645705
   ],
   "race on Grindelwald": [
-   669564,
-   669593
+   809998,
+   810069
   ],
   "race on Rome Full Course": [
-   712200,
-   712213
+   697868,
+   697878
   ],
   "race on Rome Night": [
-   784217,
-   784239
+   800933,
+   800967
   ],
   "race on Rome Short Course": [
-   750873,
-   750889
+   746746,
+   746761
   ],
   "race on Seattle Full Course": [
-   714741,
-   714784
+   724474,
+   724500
   ],
   "race on Seattle Short Course": [
-   659970,
-   659972
+   652210,
+   652210
   ],
   "race on Test Course": [
-   729732,
-   729736
+   704354,
+   704364
   ],
   "race on Motor Sports Land": [
-   660285,
-   660349
+   593592,
+   593641
   ],
   "race on Tahiti Dirt Route 3": [
-   735531,
-   735537
+   923501,
+   923531
   ],
   "race on Tahiti Maze": [
-   852612,
-   852636
+   956259,
+   956266
   ],
   "race on Smokey Mountain South": [
-   884803,
-   884814
+   759690,
+   759690
   ],
   "race on Smokey Mountain North": [
-   961235,
-   961252
+   931691,
+   931729
   ],
   "race on Green Forest Roadway": [
-   672551,
-   672559
+   688478,
+   688502
   ],
   "race on Pikes Peak Hill Climb": [
-   838258,
-   838258
+   880790,
+   880790
   ],
   "race on Pikes Peak Downhill": [
-   644783,
-   644783
+   659347,
+   659347
   ]
  },
  "passes": {
+  "both": 15033,
+  "first_only": 4340,
+  "original": 15387,
+  "why": "first_only: pictures that hold palette entries, for the palettes that the discs do not name (fades, lights); the AI works on colours, so these keep the first pass, and the pictures with their own colours have both. Also the strips of the Gran Turismo menus that hold only small text (histories of the makers, legal notices, credits under the city map, subtitle of the logo): the AI draws holes, false accents and merged lines in them, seen on sheets; in a strip counted in both, the tiles of such text are pass 1 too. Of the pictures that have no other drawing, 93 are such strips, one is the sheet of letters of Gran Turismo Mode (gtmode_font.tim: the AI bends its accents, seen on a sheet), one a sheet of the Arcade menus without a language for which no palette is known (topmenu_panels.tim), one a skin of a car in one flat colour. original: the 15361 texts of the Gran Turismo menus (the AI breaks their letters, seen on a sheet; the first pass alone changes almost nothing there and would add about 1.5 GB and an hour, measured), 24 drawings in direct colour and 2 pictures of the programs."
+ },
+ "shares": {
   "start of the game": [
-   4.9,
-   7.6,
-   87.5
+   11.5,
+   0.8,
+   87.8
   ],
   "menus of the Arcade disc": [
-   87.7,
-   12.2,
-   0.1
+   99.8,
+   0.0,
+   0.2
   ],
   "races": [
    99.7,
@@ -575,20 +581,20 @@
    0.2
   ],
   "menus of the Gran Turismo disc": [
-   0.0,
-   0.4,
-   99.6
+   62.1,
+   0.3,
+   37.6
   ]
  },
- "passes_are": "of the shapes drawn, in %: with both passes, with the first pass only (no AI), original",
+ "shares_are": "of the shapes drawn, in %: with both passes, with the first pass only (no AI), original",
  "files": {
   "looked_at": 22882,
   "with_pictures": 12199,
-  "read_by_the_tool": 12186
+  "read_by_the_tool": 12192
  },
  "left_out": [
-  "The menus of the Gran Turismo disc (gtmenu: commonpic.dat, and gtmenudat.dat and iconimg.dat.gz of each language): not in the pack yet. Nearly all of what is drawn there stays original.",
-  "First pass only, not the AI: 38 pictures with the panels, texts and pointers of the Arcade menus (docs/hd/pass1-only.txt), and the arrows and small drawings of the panel of a race. \"passes\" says how much of what is drawn that is.",
+  "The texts of the Gran Turismo menus (gtmenu/<language>/gtmenudat.dat, 15,361 different pictures of small letters): original. The AI breaks their letters (seen on a sheet of the original, pass 1 and both), pass 1 alone changes almost nothing there and would add about 1.5 GB to the pack and more than an hour to its making (measured on 80 of them). Headings stand in the same pictures as the small letters.",
+  "First pass only, not the AI: the pictures named in docs/hd/pass1-only.txt, and the arrows and small drawings of the panel of a race. \"passes\" says how much of what is drawn that is.",
   "The program of each disc holds two small pictures: not in the pack.",
   "180 files of the licence tests on the Gran Turismo disc (license/*.lgf.gz): a form that we have not read; counted as files without pictures.",
   "An empty picture of 4,096 bytes at zero that the game draws in a race: nothing to redraw.",
