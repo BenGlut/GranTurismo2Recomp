@@ -97,6 +97,8 @@ tools/heavy_lock.sh gt2-first tools/run/run.sh build-release tools/run/first_run
   - **30 minutes of races with HD, 4x** (that kit set up in a new folder, Mac mini M4, 2026-12-28), alone on the computer: 49.77 pictures a second, slowest half minute 49.72, 0 sound gap, 0 unknown code, 98.9 % of 62,936,062 shapes in HD, 1.2 GB.
     The first try, beside other jobs (load 17 at its start), had 2 sound gaps in its first half minute (23:56:20 to 23:56:50 on 27 December) and none after: 49.76 pictures a second, slowest 49.42, 1.3 GB. Not explained: macOS checked no new
     code file then (`stalls.py`). Both runs have a late picture of about 0.9 s when the title gives way to the Arcade menu; only the first lost sound. Reading the memory with `vmmap` cost no gap this time.
+  - **Speed against 0.2.0** (our own builds, engines 309fed69 and 95c5969d, each with its own pictures, 4x, alone on a Mac mini M4, first 90 s of a race on Tahiti Road, twice each, in turn; `cost.py 90`): 8.58 and 8.58 ms of processor for a
+    picture before, 8.49 and 8.51 now, of 20 ms; 49.75 to 49.76 pictures a second, 0 sound gap; memory 1,298 and 1,346 MB before, 1,384 and 1,383 now; 89.7 % of the shapes in HD before, 98.8 % now.
   - **The pictures of 0.2.0 are renewed**: with the switch on and that pack in place, PLAY alone made the new one (Hashes.ini from version 2 to 3, 10,768 pictures), 1,080 s from the start of the launcher to the end of a first race
     (others beside), 98.7 % in HD, 0 sound gap.
   - Windows: the kit's program starts on a clean Windows without a disc (run 52177280924). The game was not built or played there, nor on Linux.
