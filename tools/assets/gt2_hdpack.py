@@ -274,15 +274,6 @@ def plain(a): return [] if a.more == 'whole' else plain_(a)
 def after(job):
     rows = after_(job); return rows if job[0].follow else Rows(rows)
 d.plain, d.after = plain, after
-# the AI answers in RGBA and dualpass.read_page drops the fourth channel with one object a dot: 300 MB in each worker for one screen of the menus, kept until the end
-read_png_ = d.read_png
-def read_png(path):
-    w, h, c, b = read_png_(path)
-    if c != 4: return w, h, c, b
-    o = bytearray(w * h * 3)
-    for k in range(3): o[k::3] = b[k::4]
-    return w, h, 3, bytes(o)
-d.read_png = read_png
 def tiles(arts, hd, say, pool, p0, p1):
     """the tiles of the Gran Turismo menus, out of the AI's drawings of the screens"""
     by = {}

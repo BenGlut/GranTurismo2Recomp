@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - not released yet
+
+- Another pressing of the disc with the same game program is accepted.
+- Engine brought up to date: with HD on, less work each time the game writes its video memory.
+
 ## 0.3.0 - 2026-12-28
 
 HD for the menus of the Gran Turismo disc, and the AI for the drawings of the Arcade menus that had the clean-up only.

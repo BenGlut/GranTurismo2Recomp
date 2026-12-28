@@ -20,6 +20,8 @@ out_dir = "disc"
 bin_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).bin"
 cue_name = "Gran Turismo 2 (Europe) (En,Fr,De,Es,It) (Disc 1) (Arcade Mode).cue"
 boot_exe = "SCES_023.80"
+# another pressing of the disc with the same game program is accepted
+known_boot_sha256 = ["4dcb921dfcc485e2e0fcb2e7393411fb102887f8b752a83e6948bc094f66d978"]
 known_sizes = [667965648]
 known_md5 = [
   "fb8bb09bd8d8bb1eaf517ee8587305c1",
