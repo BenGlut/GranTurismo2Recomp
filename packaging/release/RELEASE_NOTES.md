@@ -24,7 +24,9 @@ sound. Races show 25 new pictures a second, as on the console.
 **Install:** one kit serves both discs. Unpack it, start the program of your disc, choose your own `.cue` in the setup window, then "Generate & rebuild". Do the same with the other
 program for the other disc; one disc is enough to play its own mode. No game data and no PlayStation BIOS is included or needed (OpenBIOS is bundled).
 
-**Tried by test scripts on a Mac mini M6:** the 23 courses in reverse and a race for two players, with HD, built with the 0.4.0 engine.
+**Tried by test scripts on a Mac mini M6:** a 0.3.0 folder with both discs updated to this version (memory card, settings, switches, save states and HD pictures kept, the old states load), then a race
+in Arcade Mode and, in Gran Turismo Mode, a used car bought, a licence test, a race, a save and a load. On that folder, 30 minutes of races with HD: 49.77 pictures a second, no gap in the sound. The 23 courses
+in reverse and a race for two players, with HD.
 
 **Not tested:** play by a person, a real controller, another pressing of a disc.
 The Windows and Linux kits are built and checked, not played; the 0.2.1 kit was installed on a fresh Ubuntu 24.04 (x86-64), where the Arcade program starts.

@@ -350,5 +350,14 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   Pikes Peak Downhill is its own course, driven with the 30): 99.0 to 100 % of the shapes in HD, 49.68 to 49.86 frames a second, 0 sound gap, 0 unknown code, 1,243 MB at the highest. A 2 Player Battle on Tahiti Road to the arrival of
   the first car, both views in HD: 99.3 % of 9,360,831 shapes, 0 sound gap, 0 unknown code. The black and red boxes behind the figures of the race are the game's own (same picture without HD). The texts of the Gran Turismo menus stay
   original in 0.4.0: the sheet made for 0.3.0 shows the AI breaking their letters, and nothing has changed there.
+- **0.3.0 updated to 0.4.0** (2026-12-28, Mac mini M6, macOS kit of 7277102 built on our own Macs, by script, silent test device): 0.3.0 (kit of 1da4c09, the released program) set up by clicks for both discs, a race saved, one save
+  state in the Arcade menu and one in a race, HD on; the new zip over the folder. Generate & rebuild updated each program (100 and 90 s) and the second start goes straight to the game. Memory card, switches, pack (19,373 pictures)
+  and states unchanged; in `settings.toml` only the path of the disc. Both 0.3.0 states loaded by 0.4.0. PLAY with HD on kept the pictures. Then disc 1: a race, 98.7 % in HD; Gran Turismo Mode: a used car bought, licence B-1
+  driven, a race of three laps (98.8 % in HD, 49.75 pictures a second), saved with 3,677 credits and loaded again. 0 sound gap, 0 unknown code.
+- **The 30 courses and the menus again for 0.4.0** (2026-12-28, Mac mini M6, engine 042dc5e4, the pack of 0.3.0, 4x, by script): `courses.py 1/1 15`: 98.9 to 100 % of the shapes in HD, 49.67 to 49.84 pictures a second, 0 sound
+  gap, 0 unknown code, 1,232 MB at the highest. The screens of both discs counted again (`docs/hd-coverage.json`): as for 0.3.0, within the timing of the screens. At the start of the Gran Turismo disc, one run of three drew none of
+  its logos in HD, the two others 450 and 468 shapes (0.3.0: 522).
+- **30 minutes of races with 0.4.0** (2026-12-28, Mac mini M6, the folder updated from 0.3.0 above, HD on, 4x, `tools/run/player.sh ... soak`, other jobs running on the computer): four races to their end, 49.77 pictures a second,
+  slowest half minute 49.72, 0 sound gap (silent test device), 0 unknown code, 98.9 % of 63,332,973 shapes in HD, 1.3 GB at the highest.
 - **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
