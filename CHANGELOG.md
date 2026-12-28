@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.3.0 - not released yet
+## 0.3.0 - 2026-12-28
 
 HD for the menus of the Gran Turismo disc, and the AI for the drawings of the Arcade menus that had the clean-up only.
 
