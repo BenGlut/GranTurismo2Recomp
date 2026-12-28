@@ -21,20 +21,18 @@ One set serves both discs.
 - **Original in this version:** the menus of the Gran Turismo disc and the opening film.
 - **To make the pictures, once:** 20 to 25 minutes on a Mac mini M4 (about 50 expected on an M1: an estimate), 700 MB of disk and up to 6.6 GB of memory. A computer
   with 8 GB may be too small for that.
-- **To play with them:** 1.4 GB of memory at the highest, over four whole races. With HD off, 393 MB. It needs OpenGL and four times the console's resolution,
+- **To play with them:** 1.4 GB of memory at the highest, over four whole races on three courses (0.2.0); 1.3 GB over 30 minutes on one course. With HD off, 393 MB. It needs OpenGL and four times the console's resolution,
   the kit's own settings.
 
-**Speed with HD on:** the console sends 49.75 pictures a second to the screen. On a Mac mini M4, 15 seconds on each of 30 courses: 49.7 to 49.8. On a MacBook M1,
-30 seconds on each of six courses (Special Stage Route 5, Clubman Stage Route 5, Rome Night, Red Rock Valley, Smokey Mountain North, Tahiti Maze): 49.8, no gap in the
-sound. Races show 25 new pictures a second, as on the console.
-
-**Also changed:** "Playable Replays" of the launcher is now off by default; it recorded every session. The files already in `saves/replays` are yours.
+**Speed with HD on:** the console sends 49.75 pictures a second to the screen. 30 minutes of races alone on a Mac mini M4: 49.77, 49.72 in the slowest
+half minute, no gap in the sound. In another run of the same 30 minutes, on a computer busy with other work, the sound stopped twice for a moment in the first half minute; we have not found why.
+15 seconds on each of 30 courses, Mac mini M6: 49.7 to 49.9, no gap. On a MacBook M1, measured with 0.2.0, 30 seconds on each of six courses: 49.8, no gap. Races show 25 new pictures a second, as on the console.
 
 **Install:** one kit serves both discs. Unpack it, start the program of your disc, choose your own `.cue` in the setup window, then "Generate & rebuild": about
 2 minutes on an M4 Mac, 4 to 5 on an M1. Do the same with the other program for the other disc; one disc is enough to play its own mode. No game data and no
 PlayStation BIOS is included or needed (OpenBIOS is bundled).
 
 **Played with this kit by test scripts, on a Mac:** Arcade races, and on the Gran Turismo disc a used car bought, licence test B-1, a Sunday Cup race, the game saved
-and loaded again.
+and loaded again. Also the update from 0.2.0, the pictures made from the start, the button Cancel, and the pictures of 0.2.0 made again.
 
 **Not tested:** play by a person, a real controller, the first download of the AI (the tests used a copy already on the computer), the courses in reverse, HD with two players. The Windows and Linux kits passed a start test without a disc; the game was not built or played there.

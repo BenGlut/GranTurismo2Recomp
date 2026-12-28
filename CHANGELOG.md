@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.2.1 - not released yet
+## 0.2.1 - 2026-12-28
 
 HD textures for what was left in a race.
 
@@ -11,6 +11,7 @@ HD textures for what was left in a race.
 - The light around the lamps, by night, is smooth: its edge had visible steps.
 - Said too shortly in 0.2.0: the panels and texts of the Arcade menus have the clean-up pass only, not the AI: 12 % of the shapes drawn in
   these menus, 0.1 % in the races. This has not changed.
+- In a race 98.8 to 100 % of the shapes drawn use an HD picture, on 30 courses (85 to 95 % in 0.2.0).
 - With HD on, the first PLAY makes the pictures again: the launcher sees that they come from an older version.
 - The button **Cancel** while the pictures are made was tried, on a Mac: the launcher comes back with "Preparation canceled.", no program is left at
   work, and the pictures that the AI had finished are kept for the next time.

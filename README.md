@@ -93,7 +93,7 @@ Everything below was played by a script on an Apple M4. No person has played it 
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | English was played. In French, Italian, German and Spanish the title, the options and the menus were seen up to the choice of the car, no race |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed and sound** | 30 minutes of Arcade races at the console's speed: 49.7 pictures a second sent to the screen, 49.2 in the slowest half minute, 25 of them new in a race, as on the console. No gap in the sound, there with a silent test device, nor in 10 minutes with the Mac's real one. The race's music is as loud as on the disc; it was not compared with a real console |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **HD textures** | Arcade disc, 15 seconds on each of 30 courses, HD on, on a Mac mini M4: 49.7 to 49.8 pictures a second sent to the screen, no gap in the sound (silent test device). The courses in reverse and for two players were not measured |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **HD textures** | 30 minutes of Arcade races with HD on, alone on a Mac mini M4: 49.77 pictures a second sent to the screen, 49.72 in the slowest half minute, no gap in the sound (silent test device). In another run of the same 30 minutes, on a computer busy with other work, the sound stopped twice for a moment in the first half minute; we have not found why. 15 seconds on each of 30 courses, on a Mac mini M6: 49.7 to 49.9, no gap. The courses in reverse and for two players were not measured |
 | <img src="docs/readme/i-systems.svg" width="24" height="24" alt=""> | **Windows and Linux** | The kits are built. The Windows program starts on a clean Windows, without a disc. The game was not played there yet |
 
 ## Play in four steps
@@ -225,8 +225,8 @@ The AI program stays in `~/.cache/psxrecomp/imports` (Windows: `%LOCALAPPDATA%\p
 
 Good to know:
 
-- With HD on the game took 1.4 GB of memory at the highest, over four whole races in one session, and 1,236 MB over 15 seconds on each of 30
-  courses, one after the other: it does not grow from course to course (Mac mini M4, four times the console's resolution, silent test sound output). With HD off: 393 MB
+- With HD on the game took 1.4 GB of memory at the highest, over four whole races on three courses in one session (0.2.0), 1.3 GB over 30 minutes of races on one course, and 1,182 MB over
+  15 seconds on each of 30 courses: it does not grow from course to course (Mac mini M4 and M6, four times the console's resolution). With HD off: 393 MB
   at the highest, over four races on three courses.
 - In a race 98.8 to 100 % of the shapes drawn use an HD picture, depending on the course (15 seconds on each of 30 courses, Mac mini M6).
 - With both passes, or with the first one only: in the races 99.7 % of the shapes have both, 0.1 % the first only. In the menus of the Arcade disc 88 % have
