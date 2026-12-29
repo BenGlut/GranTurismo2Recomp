@@ -389,4 +389,8 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   pause). With `on`, the engine's default, the 4 x 4 pattern lies on the console's grid: every dot of it is 4 dots wide at 4x and covers sky, walls, road and the rear-view mirror. `fine` leaves a grain of one dot.
   `off` draws in true colour: smooth, no bands seen in these scenes, the pause as it should. Both `game.toml` now say `off`; the player's choice (F10, Dithering) still comes first. Gran Turismo Mode's screens were not
   compared. 0 unknown code, 0 sound gap.
+- **The final 0.4.1 kit** (2026-12-29, Mac mini M6, kit of 936efe9 built on our own Macs, by script, silent test device): over a new 0.4.0 installation of both discs with the memory cards, settings and save states of the
+  test above, HD off. Both programs asked for Generate & rebuild and were updated (126 and 116 s), then start straight; cards and states unchanged, `dithering = "off"` in both installed `game.toml` and at run time, two
+  old states load, the saved Gran Turismo game loads with its 3,677 credits. F10 opens the game's menu (a sample of the process shows its loop drawing the panel). The debug commands get no answer while it is open, so
+  nothing was chosen in it and it was not closed by script.
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.

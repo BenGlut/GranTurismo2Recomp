@@ -32,5 +32,5 @@ states load, the saved Gran Turismo game loads, the first PLAY with HD makes the
 a second without a gap in the sound, the HD counted again on 30 courses, and the three dithering settings compared in a menu, on three courses and in the pause. With
 0.4.0, on the same engine: 30 minutes of races at 49.77 pictures a second without a gap, the 23 courses in reverse and a race for two players.
 
-**Not tested:** play by a person, a real controller, another pressing of a disc.
+**Not tested:** play by a person, a real controller, another pressing of a disc, choosing **Dithering** in the game's menu (by script the menu opens; nothing was chosen in it).
 The Windows and Linux kits are built and checked, not played; the 0.2.1 kit was installed on a fresh Ubuntu 24.04 (x86-64), where the Arcade program starts.
