@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.1 - 2026-12-29
+
+With HD on, small letters keep their shapes.
+
+- In a race, "Lap" read "LaD": both passes filled the corner between a small letter and its tail of one dot, and the f and the t looked like arrows. The small
+  signs of the race font are now enlarged with their own shapes; the large figures keep the AI.
+- The words on the licence badges and the timekeeper's name on the dashboard are drawn by the first pass only: the AI pierced their letters.
+- With HD on, the first PLAY makes the pictures again, and the first PLAY of Gran Turismo Mode then adds its menus.
+
 ## 0.4.0 - 2026-12-28
 
 Engine brought up to date.

@@ -1,13 +1,12 @@
-Gran Turismo 2 Recompiled 0.4.0: engine brought up to date, for the two European discs, Arcade Mode (SCES-02380) and Gran Turismo Mode (SCES-12380).
+Gran Turismo 2 Recompiled 0.4.1: with HD on, small letters keep their shapes. For the two European discs, Arcade Mode (SCES-02380) and Gran Turismo Mode (SCES-12380).
 
 **Updating:** close the game, unzip this kit over the same folder and replace the files, then open the program of your disc and click **Generate & rebuild**, once in
 each program that you use. The whole game is compiled again, about 2 minutes for each disc on a Mac mini M6. Your saves, settings and mods stay, also for a folder that you moved
-or renamed. With HD on, the pictures made by 0.3.0 are kept; after an update from 0.2.1 or older, the first PLAY makes them again.
+or renamed. With HD on, the first PLAY makes the pictures again, and the first PLAY of Gran Turismo Mode then adds its menus: see the times below.
 
-**New in 0.4.0**
-- Engine brought up to date. With HD on, it has less to do each time the game changes its video memory.
-- Another pressing of a disc with the same game program is accepted. We have one pressing of each disc: this is not tried.
-- Checked with HD: the courses in reverse and a race for two players.
+**New in 0.4.1**, with HD on:
+- In a race, "Lap" read "LaD", and the small f and t looked like arrows. The small signs of the race font now keep their shapes; the large figures are redrawn by the AI as before.
+- The words on the licence badges and the timekeeper's name on the dashboard had pierced letters: the first pass alone draws them now.
 
 **HD textures, made on your computer from your own disc.** In the launcher, open **MODS** and turn on **HD Textures (from your disc)**; it is off by
 default. The pictures become 4 times larger, in two passes: a clean-up that rounds the outlines, then an AI, Real-ESRGAN, that the launcher downloads once.
