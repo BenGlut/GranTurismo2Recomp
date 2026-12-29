@@ -168,7 +168,7 @@ settings in the setup window. Keep a copy of them before you change version.
 
 **To update:** close the game, unzip the new kit over the same folder and replace the files, then open the program of your disc: the window names the version it
 found. Click **Generate & rebuild…** again, once in each program that you use. The whole game is compiled again, some minutes; your saves, settings and mods stay.
-This holds also for a folder that you moved or renamed since the installation. With HD on, the pictures made by 0.3.0 are kept; after an update from 0.2.1 or older, the first PLAY makes them again.
+This holds also for a folder that you moved or renamed since the installation. With HD on, the first PLAY after an update to 0.4.1 makes the pictures again, and the first PLAY of Gran Turismo Mode then adds its menus.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once

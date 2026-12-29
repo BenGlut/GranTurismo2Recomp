@@ -11,8 +11,9 @@
 #         HD_AGAIN=1: then close, open again and PLAY a second time
 #  hdstop as hd, but the program is closed HDSTOP seconds (600) after the click; start hd after it: the AI continues where it was
 #  hdcancel as hd, but the button Cancel (CANCEL_CLICK="x,y", 402,506 in a window of 1100x880) is pressed HDSTOP seconds after the click: no program may stay, and no pack; says where the switch is; start hd after it
+# logs/shots is emptied first, as run.sh does: a picture left by an earlier run would be copied into this one's results and read as its own.
 # The new folder goes under remote/, which git and shared/remote.sh leave alone. KIT_PATH: the PATH of a computer whose build tools a login shell does not see.
-source "$(dirname "$0")/env.sh"; PORT="${GT_PORT:=4376}"; export GT_PORT; Z="$1"; K="$2"; L="$W/logs/player$DISC"; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
+source "$(dirname "$0")/env.sh"; PORT="${GT_PORT:=4376}"; export GT_PORT; Z="$1"; K="$2"; L="$W/logs/player$DISC"; rm -rf logs/shots; mkdir -p "$L" logs/shots; CUE="$W/$CUE"; B="$K/build-release"; : "${SETUP_CLICK:=374,783}"; [ "$SETUP_CLICK" = none ] && SETUP_CLICK=""
 export SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_VSYNC=0 LNG_FORCE_USABLE_BOUNDS="${LNG_FORCE_USABLE_BOUNDS:-1920x1080}"     # the launcher makes its window smaller on a small or upright screen: the places to click would move
 R=""; trap '[ -n "$R" ] && kill $R 2>/dev/null' EXIT
 # the option --hidden-window would skip the launcher and every click with it, without a word (rule C57): the variable PSX_HIDDEN_WINDOW hides the window and keeps the launcher
@@ -54,7 +55,7 @@ hd|hdstop|hdcancel) P="$B/mods/texture-packs/SCES-02380-dualpass"; : "${HD_CLICK
   S="wait:120;view:mods;wait:60;"; on || S="${S}click:$HD_CLICK;"; [ "$3" = hdstop ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdstop.png;quit" || E="wait:900;shot:$L/hd1.png;wait-ready;wait:60;shot:$L/hd2.png;play"
   [ "$3" = hdcancel ] && E="wait:$(( ${HDSTOP:-600} * 60 ));shot:$L/hdcancel1.png;click:${CANCEL_CLICK:-402,506};wait:600;shot:$L/hdcancel2.png;quit"
   if [ "$3" = hd ]; then
-    port && { echo "port $PORT is in use"; exit 1; }; export PSX_INTERNAL_RESOLUTION="${IR:-4x}" PSX_X_INPUT_INJECT_FULL=1
+    port && { echo "port $PORT is in use"; exit 1; }; export IR="${IR:-4x}" PSX_X_INPUT_INJECT_FULL=1; export PSX_INTERNAL_RESOLUTION="$IR"
     ( cd "$B" && PSX_DEBUG_SERVER=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S$E" exec env PSX_HIDDEN_WINDOW=1 ./$EXE --debug-port $PORT --disc "$CUE" ) > "$L/hd.log" 2>&1 & R=$!
     for _ in $(seq "${HD_WAIT:-2400}"); do pressed "$L/hd.log" && port && break; kill -0 $R 2>/dev/null || break; sleep 1; done; echo "from the click to the game: $(( $(date +%s) - T )) s"; say after; echo "files under mods: $(find "$B/mods" | wc -l)"
     pressed "$L/hd.log" && port || { echo "FAILED: PLAY after the pack did not start the game"; tail -5 "$L/hd.log" | cut -c1-300; exit 1; }

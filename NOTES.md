@@ -368,4 +368,16 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   device), 0 unknown code. The cup is three separate races: the game's only series with points, the GT World League, asks for the IA licence and was not tried. On Red Rock Valley the script drives behind an opponent: along the middle of the road its car stays
   stuck in a bend before the line.
 - **Night race with that pack** (same machine, engine 64014b5e, 4x, Tahiti Road): 7 of 7 night skins, 89.9 % of 1,504,343 shapes, 1,194 MB in the race (305 without HD), 0 unknown code, 0 sound gap (silent test device).
+- **"Lap" read "LaD" with HD** (0.4.0, found on a still of 2026-12-28; fixed for 0.4.1). The race font (`font/racefont.dat`, 512 x 256 in 4 bits, sent in strips of 8 lines) holds every alphabet in one picture, and nothing
+  was cut or given a wrong neighbour: both passes themselves filled the corner between a small letter and its tail of one dot (the p became a D), and drew the bars of f and t as slopes. A sign lower than 20 lines now keeps
+  the disc's shapes, 4 times larger, only its corners cut (`small_signs`, `true_shapes`); the large figures keep both passes. A sheet of every HD letter and digit of both discs beside its original found two more damaged
+  places, the words on the licence badges and the timekeeper's name on the dashboard: the first pass alone draws them. Checks: `tools/assets/selftest_gt2_letters.py` (fails 5 ways on the 0.4.0 tool) and
+  `selftest_gt2_packversion.py`. The pack's version is 5, and the number in `mods/plugins/gt2_hd_textures.cpp` must follow it: the first update test kept the old pictures because the launcher still expected 4.
+- **0.4.0 updated to 0.4.1** (2026-12-29, Mac mini M6, macOS kit of 1771da4 built on our own Macs, by script, silent test device): the 0.4.0 kit set up by clicks for both discs, given the memory cards, settings, save
+  states and pack of the folder of the 0.3.0 update above, then the 0.4.1 zip over it. Each program asked for Generate & rebuild and was updated (85 and 65 s) and the second start goes straight to the game. Card, switches
+  and states unchanged, in `settings.toml` only the path of the disc; two old states load, the saved Gran Turismo game loads with its 3,677 credits. The first PLAY with HD made the pictures again (about 15 minutes, a race
+  98.7 % in HD), the first start of Gran Turismo Mode added its menus (8 minutes, 19,373 pictures). Replayed once more from the race letters that the 0.4.0 tool makes: after PLAY the 32 strips are those of this version and
+  the race reads "Lap", "Lap Time", "Best Lap".
+- **A picture of another run read as the new one** (2026-12-29): a race photo with the old "D" after that update was a leftover: `tools/run/player.sh` did not empty `logs/shots` before a run, and `cp` gave the old file
+  the time of the copy. It empties the folder now, as `run.sh` does.
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.

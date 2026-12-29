@@ -95,14 +95,14 @@ state = "English played; French, German, Spanish and Italian: menus seen up to t
 
 [[status]]
 area = "HD textures in a race"
-state = "The rev counter, the speed, the gear, the place, the laps and the times are in HD too, and the light around the lamps is smooth: seen in pictures of the game, by a script, on an Apple M6"
+state = "The rev counter, the speed, the gear, the place, the laps and the times are in HD too, and the light around the lamps is smooth: seen in pictures of the game, by a script, on an Apple M6. Since 0.4.1 the word \"Lap\" reads as on the disc"
 
 [[status]]
 area = "HD textures in reverse and for two players"
 state = "99 to 100 % of the shapes use an HD picture on the 23 courses in reverse and in a race for two players, by a script, on an Apple M6"
 
 [[known_issues]]
-text = "After an update from 0.2.1 or older, with HD on, the first PLAY makes the pictures again, and the first start of Gran Turismo Mode adds its menus."
+text = "After an update from 0.4.0 or older, with HD on, the first PLAY makes the pictures again, and the first start of Gran Turismo Mode adds its menus."
 
 [[known_issues]]
 text = "No person has played it yet: only test scripts."
