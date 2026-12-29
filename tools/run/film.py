@@ -53,11 +53,14 @@ while not pilot.placed(): frames(5)
 if OF:
     t = json.load(open(f'{OF}/inputs.json')); keys, before = t['keys'], t['before']; ok(call('pause')); step(50, '')
     slot('load'); step(100, ''); slot('load')                                             # the first load of a run does not always play the same
+    def hd():                                              # the engine's own count of textured draws, and of those that took an HD picture
+        r = call('hd_textures'); return {k: r.get(k, 0) for k in ('draw_queries', 'matched_draws', 'applied_draws')}
+    h0 = hd()
     for i, k in enumerate(keys):
         step(1, k)
         if i == before - 1: native(f'{STILLS}/grid.png')
         if i >= before: native(f'{OUT}/f{i - before:04d}.png')
-    [j.result() for j in JOBS]; end = [list(c) for c in places()]; say(len(keys) - before, 'pictures at', IR, '; end', end[0], 'wanted', t['end'][0]); report()
+    [j.result() for j in JOBS]; end = [list(c) for c in places()]; say(len(keys) - before, 'pictures at', IR, '; end', end[0], 'wanted', t['end'][0]); say('HD draws in these pictures:', {k: v - h0[k] for k, v in hd().items()}); report()
     if end != t['end']: fail('not the same play')
     print('the same play'); sys.exit(0)
 ok(call('pause')); step(50, ''); pilot.put, pilot.advance = hold, advance
