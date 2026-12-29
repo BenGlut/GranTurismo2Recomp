@@ -33,4 +33,5 @@ a second without a gap in the sound, the HD counted again on 30 courses, and the
 0.4.0, on the same engine: 30 minutes of races at 49.77 pictures a second without a gap, the 23 courses in reverse and a race for two players.
 
 **Not tested:** play by a person, a real controller, another pressing of a disc, choosing **Dithering** in the game's menu (by script the menu opens; nothing was chosen in it).
-The Windows and Linux kits are built and checked, not played; the 0.2.1 kit was installed on a fresh Ubuntu 24.04 (x86-64), where the Arcade program starts.
+The Windows and Linux kits of this version are not played. The 0.4.0 kit was built on a Windows 11 PC with disc 1: menus, choice of the car and the start of a race,
+without a measure of speed or sound; the 0.2.1 kit was installed on a fresh Ubuntu 24.04 (x86-64), where the Arcade program starts.
