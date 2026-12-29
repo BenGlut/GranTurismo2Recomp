@@ -10,10 +10,10 @@ Files read by psxrecomp: Hashes.ini + gt2-texture-replacements/TTTTTTTT-*.png, T
   T-PPPPPPPP.png  colours, for one palette (P = CRC-32 of the palette).
   T-index.png     red = palette index: one picture follows every palette. For the cars (up to 30 colours each), and for pictures that the disc gives
                   without a palette: of these, only the figures and the panel of a race have pass 2."""
-import argparse, array, os, re, shutil, struct, sys, time, zlib
+import argparse, array, functools, os, re, shutil, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dualpass as d, gt2_cars as cars, gt2_survey as s, gt2_vol as g
-VERSION = 4      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 5      # raise it when the pictures change: the launcher then makes the pack again
 SQUARE = 256     # a larger picture is cut in squares, each with what lies around it: the AI's page holds 488 at most
 APART = tuple(1 + (n * 7 & 31 | (n * 13 + 5 & 31) << 5 | (n * 19 + 11 & 31) << 10) % 32767 for n in range(256))   # no palette known: colours that never look alike
 
@@ -129,7 +129,7 @@ PANELS = {'arc_panels': [(256 * c, y, 256, h, 255, 16 * k) for k, (c, y, h) in e
           'license_tim': [(x, y, w, h, 168, 16) for x, y, w, h in ((0, 0, 80, 24), (80, 0, 128, 84), (256, 0, 84, 84), (0, 84, 128, 84), (128, 84, 128, 84))]}
 PANELS['gt_cursor'] = PANELS['gt_cur'] = [(0, 0, 128, 60, 152, 0), (128, 0, 24, 32, 152, 16), (152, 0, 24, 32, 152, 32), (176, 0, 40, 72, 152, 48), (216, 0, 40, 72, 153, 0), (128, 32, 40, 72, 153, 16),
                                           (168, 72, 40, 72, 153, 32), (208, 72, 40, 72, 153, 48), (128, 104, 24, 24, 154, 0)] + [(x, 128, 24, 24, 154, 32) for x in (0, 24, 48, 72)]
-SHARP = {'gtmode_font'}      # sheets of letters whose accents the AI breaks and whose joined letters it pierces (seen on a sheet): the first pass alone
+SHARP = {'gtmode_font', 'gt_items'}      # sheets of letters that the AI breaks (seen on sheets): accents, joined letters, the words of the licence badges: the first pass alone
 def cells_of(pack, data, w, h, cells, small=False):
     """-> {place: art} for these cells of a picture of 4 bits a dot, w x h 16 bit words, each drawn in the palette that lies at its (line, word) of the same picture, by both passes (small: the first alone) and written back
     as entries: the one picture still follows every palette (a button that lights up, a fade)"""
@@ -180,6 +180,7 @@ def faint(px, W, H, top):
 PANEL = 0x3e2cf20b   # arcade/game_status_files.gz, 256 x 234 dots: the same on both discs
 CELLS = [(80 * x, 80 * y, 80, 80, 0) for y in (0, 1) for x in (0, 1, 2)] + [(240, 16 * n, 16, 16, 0) for n in range(10)] + [(16 * n, 160, 16, 16, 0) for n in range(12)] + \
         [(192, 160, 40, 16, 1), (216, 176, 40, 16, 1)] + [(36 * n, 176, 36, 24, 1) for n in range(6)] + [(0, 200, 28, 28, 0), (28, 200, 28, 28, 0), (56, 200, 60, 14, 1), (116, 200, 60, 14, 0)]
+LETTERING = {(56, 200), (116, 200)}      # the timekeeper's name and words under it: the AI pierces them, the first pass alone
 def panel(pack):
     """the rev counters, the speed, the gear, the place, km/h: one picture without a palette, in levels as the letters below. Each cell is drawn alone, so that nothing of its neighbour comes in.
     Last value 1: written the other way round, 0 the letter, 14 the dark edge, 15 see-through or nothing. The figures of the rev counters stop at 2"""
@@ -189,15 +190,60 @@ def panel(pack):
     up = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3)] + [grey(31)] * 14); down = tuple([grey(1 + 3 * v // 2) for v in range(15)] + [grey(31)])
     for x, y, w, h, other in CELLS:
         dots = [r * W + c for r in range(y, y + h) for c in range(x, x + w)]
-        over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, bytes(px[p] + (0 if other else 16 * pale[p]) for p in dots), down if other else up, flat=False, follow=16))
+        over[x, y, w, h] = len(pack.arts); pack.arts.append(d.Art(w, h, bytes(px[p] + (0 if other else 16 * pale[p]) for p in dots), down if other else up, small=(x, y) in LETTERING, flat=False, follow=16))
     sh['index'] = sh['index'][:2] + (over,)
+
+SMALL = 20   # lines: a sign of the race font lower than this keeps the disc's shapes. Both passes turn its tails and bars of one dot into slopes ("Lap" read "LaD", f and t were arrows)
+def small_signs(px, W, H):
+    """-> the dots of the race font that are given the disc's shapes: all but the signs SMALL lines high or more, with the two dots around them. Signs are told apart by their dots of level 6 and more:
+    the faint ones of small signs that lie close touch each other"""
+    mine = bytearray(b'\1' * (W * H)); seen = bytearray(W * H)
+    for at in range(W * H):
+        if px[at] < 6 or seen[at]: continue
+        seen[at] = 1; one = [at]
+        for p in one:
+            for q in (p - W - 1, p - W, p - W + 1, p - 1, p + 1, p + W - 1, p + W, p + W + 1):
+                if 0 <= q < W * H and abs(q % W - p % W) < 2 and px[q] >= 6 and not seen[q]: seen[q] = 1; one.append(q)
+        if (max(one) // W) - (min(one) // W) + 1 >= SMALL:
+            for p in one:
+                for v in range(max(p // W - 2, 0), min(p // W + 3, H)):
+                    for u in range(max(p % W - 2, 0), min(p % W + 3, W)): mine[v * W + u] = 0
+    return mine
+
+def true_shapes(px, W, H):
+    """a picture of levels, 4 times larger, that keeps the shape of every sign. An outer corner is cut (3 dots of 16; 1 on a dot that stands alone). An inner corner is filled by as much only where it is
+    one step of a 45 degree stair: a lone one, as between a letter and its tail, stays. No corner changes where two dots of each kind lie cross-wise: a line one dot wide stays whole -> its 4 H rows"""
+    on = lambda x, y: 0 <= x < W and 0 <= y < H and px[y * W + x] > 1
+    def corner(x, y, i, j): k = on(x, y); return on(x + i, y) != k and on(x, y + j) != k
+    out = [bytearray(v for v in px[y // 4 * W:(y // 4 + 1) * W] for _ in range(4)) for y in range(4 * H)]
+    for y in range(H):
+        for x in range(W):
+            k = on(x, y); alone = not any(on(x + i, y + j) == k for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1)))
+            for i in (-1, 1):
+                for j in (-1, 1):
+                    if not corner(x, y, i, j) or on(x + i, y + j) == k: continue
+                    if not k and not any(not on(u, v) and corner(u, v, i, j) for u, v in ((x + i, y - j), (x - i, y + j))): continue
+                    other = px[y * W + x + i] if 0 <= x + i < W else 0
+                    for u, v in ((0, 0),) if k and alone else ((0, 0), (1, 0), (0, 1)):
+                        out[4 * y + (3 - v if j > 0 else v)][4 * x + (3 - u if i > 0 else u)] = other
+    return out
+
+def redraw(rows, mine, path):
+    """an index picture of a strip of the race font, W x 8 dots: the dots in mine take the rows made by true_shapes (the others keep what the passes drew)"""
+    w, h, c, raw = d.read_png(path); raw = bytearray(raw); rows = zlib.decompress(rows); W = w // 4
+    for at, own in enumerate(mine):
+        if not own: continue
+        for r in range(at // W * 4, at // W * 4 + 4):
+            o = r * w + at % W * 4; raw[o * c:(o + 4) * c:c] = rows[o:o + 4]
+    d.png(path, w, h, bytes(raw))
 
 def letters(pack, b):
     """the figures and words of a race (font/racefont.dat): one picture of 512 dots in 4 bits, four alphabets, sent in strips of 8 lines. The entries are levels: 0 nothing, 1 the dark edge,
-    15 the letter; the palest alphabet, below on the right, stops at 3. The game colours them with many palettes, so one picture follows them all. Each strip is drawn with the lines above and below it"""
+    15 the letter; the palest alphabet, below on the right, stops at 3. The game colours them with many palettes, so one picture follows them all. Each strip is drawn with the lines above and below it, by both passes; the small signs are then given their own shapes back (true_shapes)"""
     W, tall, half = 512, 8, 256; H = len(b) * 2 // W; px = [v for q in b for v in (q & 15, q >> 4)]; pale = faint(px, W, H, 3)
     pal = tuple([0] + [grey(1 + 2 * v) for v in range(1, 16)] + [0, grey(3), grey(17), grey(31)] + [grey(31)] * 12)
     px = [v + 16 * o for v, o in zip(px, pale)]; col = [pal[v] for v in px]; dot = lambda x, y, x0: col[y * W + x] if x0 <= x < x0 + half and 0 <= y < H else 0; R = range(d.REACH)
+    levels = bytes(v % 16 for v in px); mine = small_signs(levels, W, H); shapes = true_shapes(levels, W, H)
     for y in range(0, H, tall):
         part = b[y * W // 2:(y + tall) * W // 2]
         if not any(part): continue
@@ -205,7 +251,8 @@ def letters(pack, b):
         for x in (0, half):
             near = [None, None, [[dot(q, y - 1 - k, x) for q in range(x, x + half)] for k in R], [[dot(q, y + tall + k, x) for q in range(x, x + half)] for k in R]]
             put[x, 0, half, tall] = len(pack.arts); pack.arts.append(d.Art(half, tall, bytes(v for r in range(y, y + tall) for v in px[r * W + x:r * W + x + half]), pal, near, flat=False, follow=16))
-        pack.sheet(W // 4, tall, part)['index'] = 0, put
+        sh = pack.sheet(W // 4, tall, part); sh['index'] = 0, put
+        sh['finish'] = functools.partial(redraw, zlib.compress(b''.join(shapes[4 * y:4 * (y + tall)]), 1), bytes(mine[W * y:W * (y + tall)]))
 
 def areas(cells):
     """the used tiles (column, row) of a screen -> rectangles (x0, y0, x1, y1) of tiles that touch each other, none larger than a page of the AI takes"""
