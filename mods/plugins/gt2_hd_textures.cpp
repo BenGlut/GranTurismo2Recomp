@@ -28,7 +28,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "gt2_hdpack.py";
-constexpr int kToolVersion = 4; /* VERSION in gt2_hdpack.py */
+constexpr int kToolVersion = 5; /* VERSION in gt2_hdpack.py */
 
 struct Pack {
     bool present = false, ours = false, ai_failed = false, gt_menus = false; /* the menus of Gran Turismo Mode are in it */
