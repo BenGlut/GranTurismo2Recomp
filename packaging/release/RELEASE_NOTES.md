@@ -1,10 +1,14 @@
-Gran Turismo 2 Recompiled 0.4.1: with HD on, small letters keep their shapes. For the two European discs, Arcade Mode (SCES-02380) and Gran Turismo Mode (SCES-12380).
+Gran Turismo 2 Recompiled 0.4.1: a cleaner picture, and with HD on, small letters keep their shapes. For the two European discs, Arcade Mode (SCES-02380) and Gran Turismo Mode (SCES-12380).
 
 **Updating:** close the game, unzip this kit over the same folder and replace the files, then open the program of your disc and click **Generate & rebuild**, once in
 each program that you use. The whole game is compiled again, about 2 minutes for each disc on a Mac mini M6. Your saves, settings and mods stay, also for a folder that you moved
 or renamed. With HD on, the first PLAY makes the pictures again, and the first PLAY of Gran Turismo Mode then adds its menus: see the times below.
 
-**New in 0.4.1**, with HD on:
+**New in 0.4.1:**
+- A checker of large dots covered the sky, the walls and the road: the console's dithering, 4 dots wide at four times its resolution. It is off now, with HD or
+  without, and the picture is drawn in true colour. **F10** (Back + L3 on a controller) opens the game's menu, where **Dithering** brings it back.
+
+With HD on:
 - In a race, "Lap" read "LaD", and the small f and t looked like arrows. The small signs of the race font now keep their shapes; the large figures are redrawn by the AI as before.
 - The words on the licence badges and the timekeeper's name on the dashboard had pierced letters: the first pass alone draws them now.
 
@@ -23,9 +27,10 @@ sound. Races show 25 new pictures a second, as on the console.
 **Install:** one kit serves both discs. Unpack it, start the program of your disc, choose your own `.cue` in the setup window, then "Generate & rebuild". Do the same with the other
 program for the other disc; one disc is enough to play its own mode. No game data and no PlayStation BIOS is included or needed (OpenBIOS is bundled).
 
-**Tried by test scripts on a Mac mini M6:** a 0.3.0 folder with both discs updated to this version (memory card, settings, switches, save states and HD pictures kept, the old states load), then a race
-in Arcade Mode and, in Gran Turismo Mode, a used car bought, a licence test, a race, a save and a load. On that folder, 30 minutes of races with HD: 49.77 pictures a second, no gap in the sound. The 23 courses
-in reverse and a race for two players, with HD.
+**Tried by test scripts on a Mac mini M6:** a 0.4.0 folder with both discs updated to this version (memory card, settings, switches and save states kept, the old
+states load, the saved Gran Turismo game loads, the first PLAY with HD makes the pictures again), a race in Arcade Mode with HD, five minutes of races at 49.79 pictures
+a second without a gap in the sound, the HD counted again on 30 courses, and the three dithering settings compared in a menu, on three courses and in the pause. With
+0.4.0, on the same engine: 30 minutes of races at 49.77 pictures a second without a gap, the 23 courses in reverse and a race for two players.
 
 **Not tested:** play by a person, a real controller, another pressing of a disc.
 The Windows and Linux kits are built and checked, not played; the 0.2.1 kit was installed on a fresh Ubuntu 24.04 (x86-64), where the Arcade program starts.

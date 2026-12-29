@@ -383,4 +383,10 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
 - **The 30 courses and the menus again for 0.4.1** (2026-12-29, Mac mini M6, engine 042dc5e4, the pack that the update above made, 4x, by script): `courses.py 1/1 15`: 98.9 to 100 % of the shapes in HD, 49.68 to 49.86 pictures
   a second, 0 sound gap (silent test device), 0 unknown code, 1,237 MB at the highest (`docs/hd/courses-30-0.4.1.json`). The screens of both discs counted again (`docs/hd-coverage.json`): as for 0.4.0, except two that move
   with the timing of the screen: loading 96.5 % (0.4.0: 98.2; 0.3.0: 96.8) and the start of the game 42.3 % (0.4.0: about 12). The shares by pass are still those of the 0.3.0 count.
+- **5 minutes of races with 0.4.1** (2026-12-29, Mac mini M6, the folder updated from 0.4.0 above, kit of 1771da4, HD on, `tools/run/player.sh ... soak`, nothing else running): 49.79 pictures a second, slowest half
+  minute 49.72, 0 sound gap (silent test device), 0 unknown code, 98.8 % of 9,014,720 shapes in HD, 1.2 GB at the highest.
+- **Dithering off** (2026-12-29, for 0.4.1; Mac mini M6, 4x, HD on, the debug command `dithering` in one run: the Arcade menu, the grid and the road of Special Stage Route 5 (night), Red Rock Valley and Grindelwald, and the
+  pause). With `on`, the engine's default, the 4 x 4 pattern lies on the console's grid: every dot of it is 4 dots wide at 4x and covers sky, walls, road and the rear-view mirror. `fine` leaves a grain of one dot.
+  `off` draws in true colour: smooth, no bands seen in these scenes, the pause as it should. Both `game.toml` now say `off`; the player's choice (F10, Dithering) still comes first. Gran Turismo Mode's screens were not
+  compared. 0 unknown code, 0 sound gap.
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.

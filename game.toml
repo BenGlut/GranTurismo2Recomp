@@ -48,6 +48,8 @@ overlay_region_floor = "0x10000"
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's 4x4 dither pattern stays on the console's own grid: 4 dots wide at 4x, it covered the sky, walls and road. "off" draws in true colour; the player can choose again in the game's menu.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

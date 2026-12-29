@@ -4,8 +4,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.4.1 - 2026-12-29
 
-With HD on, small letters keep their shapes.
+With HD on, small letters keep their shapes. The picture is no longer covered by a checker of large dots.
 
+- The console's dithering is off: its 4 x 4 pattern stayed on the console's own grid, 4 dots wide at four times the console's resolution, over the sky, the walls
+  and the road. The picture is drawn in true colour, with HD or without. F10 opens the game's menu, where Dithering brings it back.
 - In a race, "Lap" read "LaD": both passes filled the corner between a small letter and its tail of one dot, and the f and the t looked like arrows. The small
   signs of the race font are now enlarged with their own shapes; the large figures keep the AI.
 - The words on the licence badges and the timekeeper's name on the dashboard are drawn by the first pass only: the AI pierced their letters.

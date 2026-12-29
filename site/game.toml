@@ -94,6 +94,10 @@ area = "Languages"
 state = "English played; French, German, Spanish and Italian: menus seen up to the choice of the car, by a script, on an Apple M4"
 
 [[status]]
+area = "Colours"
+state = "Drawn in true colour: the console's pattern of dots, 4 dots wide at four times its resolution, is off since 0.4.1. Compared in a menu, on three courses and in the pause, by a script, on an Apple M6. F10 opens the game's menu, where Dithering brings it back"
+
+[[status]]
 area = "HD textures in a race"
 state = "The rev counter, the speed, the gear, the place, the laps and the times are in HD too, and the light around the lamps is smooth: seen in pictures of the game, by a script, on an Apple M6. Since 0.4.1 the word \"Lap\" reads as on the disc"
 
