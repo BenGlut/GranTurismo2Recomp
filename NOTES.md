@@ -380,4 +380,7 @@ places; how much of the 2 VBlanks a full grid of six cars leaves for a second dr
   the race reads "Lap", "Lap Time", "Best Lap".
 - **A picture of another run read as the new one** (2026-12-29): a race photo with the old "D" after that update was a leftover: `tools/run/player.sh` did not empty `logs/shots` before a run, and `cp` gave the old file
   the time of the copy. It empties the folder now, as `run.sh` does.
+- **The 30 courses and the menus again for 0.4.1** (2026-12-29, Mac mini M6, engine 042dc5e4, the pack that the update above made, 4x, by script): `courses.py 1/1 15`: 98.9 to 100 % of the shapes in HD, 49.68 to 49.86 pictures
+  a second, 0 sound gap (silent test device), 0 unknown code, 1,237 MB at the highest (`docs/hd/courses-30-0.4.1.json`). The screens of both discs counted again (`docs/hd-coverage.json`): as for 0.4.0, except two that move
+  with the timing of the screen: loading 96.5 % (0.4.0: 98.2; 0.3.0: 96.8) and the start of the game 42.3 % (0.4.0: about 12). The shares by pass are still those of the 0.3.0 count.
 - **30 s pair** (disc 1, Tahiti Road, same buttons, same end position): `work/film-hd/`, original pictures and HD at 4x, with the game's sound; 1,502 pictures. The HD take is made picture by picture: it says nothing of the speed.
